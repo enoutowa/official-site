@@ -1,4 +1,5 @@
 const galleryItems = [
+  "gallery22.png",
   "gallery21.png",
   "gallery20.png",
   "gallery19.png",
