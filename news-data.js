@@ -1,6 +1,11 @@
 const newsItems = [
 
 {
+  date: "2026.11.27",
+  text: "新キャラクター『蜂メルヴェル』が新しい住民としてラベンダー畑にきました。"
+},
+
+{
   date: "2026.11.26",
   text: "新曲『可愛いのは君の方！』をYouTubeにアップロードしました。",
   url: "https://youtu.be/opE7Afj0XiM?si=4H_E_V0F-At7Gpzs"
