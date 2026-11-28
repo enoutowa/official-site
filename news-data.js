@@ -1,6 +1,12 @@
 const newsItems = [
 
 {
+  date: "2026.11.28",
+  text: "新曲『蜜と言葉の物語』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/TxH7GQV4zqc?si=RnlNIzTCj2mg1_aA"
+},
+
+{
   date: "2026.11.27",
   text: "新曲『本日も糖度異常です。』をYouTubeにアップロードしました。",
   url: "https://youtu.be/VElNTGweRak?si=_8TH4qOf3t7pzfQG"
