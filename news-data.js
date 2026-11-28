@@ -2,6 +2,12 @@ const newsItems = [
 
 {
   date: "2026.11.28",
+  text: "新曲『僕も、いいの？』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/R62Pq0V7aao?si=J17p1f8b6QSUCCv9"
+},
+
+{
+  date: "2026.11.28",
   text: "新曲『蜜と言葉の物語』をYouTubeにアップロードしました。",
   url: "https://youtu.be/TxH7GQV4zqc?si=RnlNIzTCj2mg1_aA"
 },
