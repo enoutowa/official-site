@@ -8,7 +8,7 @@ const newsItems = [
 
 {
   date: "2026.11.29",
-  text: "新曲『GUARD DOG』をYouTubeにアップロードしました。",
+  text: "新曲『GUARD DOG－番犬－』をYouTubeにアップロードしました。",
   url: "https://youtu.be/oKkDhNYz_fU?si=u0bEkwfoHzkQn1sD"
 },
 
