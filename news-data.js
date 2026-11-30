@@ -2,6 +2,12 @@ const newsItems = [
 
 {
   date: "2026.12.01",
+  text: "新曲『大喝采』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/GiXeprRL0ho?si=xsj8hvTX0rLEr6ly"
+},
+
+{
+  date: "2026.12.01",
   text: "🎉オリジナル楽曲が200超えました🎉"
 },
 
