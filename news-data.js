@@ -1,6 +1,12 @@
 const newsItems = [
 
 {
+  date: "2026.12.01",
+  text: "新曲『BLACK QUEEN－黒の女王－』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/DBKrZQ-UQmM?si=xzjOwT_ObXIl_3tk"
+},
+
+{
   date: "2026.11.29",
   text: "新曲『GUARD DOG』をYouTubeにアップロードしました。",
   url: "https://youtu.be/oKkDhNYz_fU?si=u0bEkwfoHzkQn1sD"
