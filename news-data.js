@@ -2,6 +2,11 @@ const newsItems = [
 
 {
   date: "2026.12.01",
+  text: "🎉オリジナル楽曲が200超えました🎉"
+},
+
+{
+  date: "2026.12.01",
   text: "新曲『BLACK QUEEN－黒の女王－』をYouTubeにアップロードしました。",
   url: "https://youtu.be/DBKrZQ-UQmM?si=xzjOwT_ObXIl_3tk"
 },
