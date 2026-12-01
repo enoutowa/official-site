@@ -2,6 +2,12 @@ const newsItems = [
 
 {
   date: "2026.12.02",
+  text: "新曲『大火災』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/gUY6zVoebTA?si=Vj27rsaY2K1AFzT3"
+},
+
+{
+  date: "2026.12.02",
   text: "新曲『歩』をYouTubeにアップロードしました。",
   url: "https://youtu.be/N1CU7BZqmik?si=QR5Liu_HY0FqmcSV"
 },
