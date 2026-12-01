@@ -1,6 +1,12 @@
 const newsItems = [
 
 {
+  date: "2026.12.02",
+  text: "新曲『歩』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/N1CU7BZqmik?si=QR5Liu_HY0FqmcSV"
+},
+
+{
   date: "2026.12.01",
   text: "新曲『大喝采』をYouTubeにアップロードしました。",
   url: "https://youtu.be/GiXeprRL0ho?si=xsj8hvTX0rLEr6ly"
