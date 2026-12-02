@@ -2,6 +2,11 @@ const newsItems = [
 
 {
   date: "2026.12.02",
+  text: "フリーBGMの公開を始めました。"
+},
+
+{
+  date: "2026.12.02",
   text: "新曲『大火災』をYouTubeにアップロードしました。",
   url: "https://youtu.be/gUY6zVoebTA?si=Vj27rsaY2K1AFzT3"
 },
