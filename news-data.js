@@ -2,6 +2,12 @@ const newsItems = [
 
 {
   date: "2026.12.02",
+  text: "【フリーBGM】の『月下雀遊』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/m0ko-Tm2jfg?si=6nNGr-8A20WUgI7Y"
+},
+
+{
+  date: "2026.12.02",
   text: "【フリーBGM】の『Aurora Symphony』をYouTubeにアップロードしました。",
   url: "https://youtu.be/TRSyNo2Pwfk?si=kYJbK5sTsuz-F8FP"
 },
