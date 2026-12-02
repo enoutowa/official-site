@@ -2,6 +2,12 @@ const newsItems = [
 
 {
   date: "2026.12.02",
+  text: "新曲『初紅』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/4e9GqwxUYdA?si=hh1ngJBJ-jhbV5zM"
+},
+
+{
+  date: "2026.12.02",
   text: "【フリーBGM】の『月下雀遊』をYouTubeにアップロードしました。",
   url: "https://youtu.be/m0ko-Tm2jfg?si=6nNGr-8A20WUgI7Y"
 },
