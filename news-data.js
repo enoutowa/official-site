@@ -2,6 +2,12 @@ const newsItems = [
 
 {
   date: "2026.12.02",
+  text: "【フリーBGM】の『Aurora Symphony』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/TRSyNo2Pwfk?si=kYJbK5sTsuz-F8FP"
+},
+
+{
+  date: "2026.12.02",
   text: "新キャラクター 『アウラ』と『ルーキドゥス』が新しい住 民としてラベンダー畑にきました。"
 },
 
