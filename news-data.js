@@ -1,6 +1,12 @@
 const newsItems = [
 
 {
+  date: "2026.12.03",
+  text: "新曲『MV▶愛欠損症候群』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/Zj12w43mZdc?si=p2zDdAUjjcX2Ibbo"
+},
+
+{
   date: "2026.12.02",
   text: "新曲『初紅』をYouTubeにアップロードしました。",
   url: "https://youtu.be/4e9GqwxUYdA?si=hh1ngJBJ-jhbV5zM"
