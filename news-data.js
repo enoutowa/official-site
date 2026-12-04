@@ -1,6 +1,12 @@
 const newsItems = [
 
 {
+  date: "2026.12.05",
+  text: "新規『MV▶あかいお花とあおいお花』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/NunKnfqbOy0?si=nA8BDgFqqzgGsgZe"
+},
+
+{
   date: "2026.12.03",
   text: "新曲『MV▶愛欠損症候群』をYouTubeにアップロードしました。",
   url: "https://youtu.be/Zj12w43mZdc?si=p2zDdAUjjcX2Ibbo"
