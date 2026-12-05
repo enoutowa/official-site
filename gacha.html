@@ -4,11 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#24152f">
-
   <title>トワガチャ | 鴛鴦トワ</title>
-
-  <link rel="stylesheet" href="gacha.css?v=6">
-  <script src="gacha-v2.js?v=2" defer></script>
+  <link rel="stylesheet" href="gacha.css?v=20">
+  <script src="gacha-v2.js?v=20" defer></script>
 </head>
 
 <body>
@@ -64,9 +62,7 @@
       BGM：OFF
     </button>
 
-    <label for="bgm-volume">
-      BGM音量
-    </label>
+    <label for="bgm-volume">BGM音量</label>
 
     <input id="bgm-volume"
            type="range"
@@ -79,9 +75,7 @@
       効果音：ON
     </button>
 
-    <label for="se-volume">
-      効果音量
-    </label>
+    <label for="se-volume">効果音量</label>
 
     <input id="se-volume"
            type="range"
@@ -96,56 +90,39 @@
 
 <main>
 
-  <!-- 鴛鴦王国・爵位 -->
-
   <section id="kingdom" hidden>
 
     <h2>鴛鴦王国</h2>
 
-    <p class="subtitle">
-      OSHIDORI KINGDOM
-    </p>
+    <p class="subtitle">ROYAL RANK</p>
 
-    <div id="rank-panel">
+    <div class="rank-card">
 
       <div id="rank-emblem"
-           aria-hidden="true">
-        ♔
-      </div>
+           class="rank-emblem">♧</div>
 
-      <p class="rank-label">
-        現在の爵位
-      </p>
-
-      <h3 id="rank-name">
-        旅人
-      </h3>
+      <h3 id="rank-name">旅人</h3>
 
       <p id="rank-description">
         鴛鴦王国へようこそ
       </p>
 
-      <div class="rank-summary">
+      <p id="rank-next">
+        次の爵位：王国の住民
+      </p>
 
-        <span id="rank-next">
-          次の爵位：王国の住民
-        </span>
+      <p id="rank-count">0 / 10 曲</p>
 
-        <span id="rank-count">
-          0 / 10 曲
-        </span>
-
-      </div>
-
-      <div class="progress-track"
-           id="rank-progress"
+      <div id="rank-progress"
+           class="progress-track"
            role="progressbar"
            aria-label="爵位昇格進捗"
            aria-valuemin="0"
            aria-valuemax="100"
            aria-valuenow="0">
 
-        <div id="rank-progress-fill"></div>
+        <div id="rank-progress-fill"
+             class="progress-fill"></div>
 
       </div>
 
@@ -153,56 +130,40 @@
         昇格まであと10曲
       </p>
 
-      <div class="kingdom-stats">
+    </div>
 
-        <div class="kingdom-stat">
+    <div class="kingdom-stats">
 
-          <span>正式獲得</span>
-
-          <strong id="kingdom-owned">
-            0
-          </strong>
-
-          <small>曲</small>
-
-        </div>
-
-        <div class="kingdom-stat">
-
-          <span>未視聴</span>
-
-          <strong id="kingdom-pending">
-            0
-          </strong>
-
-          <small>曲</small>
-
-        </div>
-
-        <div class="kingdom-stat">
-
-          <span>特殊称号</span>
-
-          <strong id="kingdom-title-count">
-            0
-          </strong>
-
-          <small>個</small>
-
-        </div>
-
+      <div>
+        <strong id="kingdom-owned">0</strong>
+        <p>正式獲得</p>
       </div>
 
-      <a class="kingdom-link"
-         href="#titles">
-        特殊称号を見る
+      <div>
+        <strong id="kingdom-pending">0</strong>
+        <p>未視聴</p>
+      </div>
+
+      <div>
+        <strong id="kingdom-title-count">0</strong>
+        <p>特殊称号</p>
+      </div>
+
+    </div>
+
+    <div class="kingdom-links">
+
+      <a class="back-top" href="#pending">
+        未視聴の楽曲
+      </a>
+
+      <a class="back-top" href="#titles">
+        特殊称号一覧
       </a>
 
     </div>
 
   </section>
-
-  <!-- 今日のおすすめ -->
 
   <section id="daily">
 
@@ -212,37 +173,34 @@
 
   </section>
 
-  <!-- 楽曲ガチャ -->
-
   <section id="gacha">
 
     <h2>楽曲ガチャ</h2>
-
-    <p class="gacha-description">
-      音の欠片を集めよう。
-      <br>
-      楽曲を80％以上再生すると、
-      カードを正式に獲得できます。
-    </p>
 
     <div class="type-buttons">
 
       <button class="image-button"
               id="type-vocal">
+
         <img src="images/gacha/button-vocal.png"
              alt="歌あり">
+
       </button>
 
       <button class="image-button"
               id="type-instrumental">
+
         <img src="images/gacha/button-instrumental.png"
              alt="インスト">
+
       </button>
 
       <button class="image-button"
               id="type-bgm">
+
         <img src="images/gacha/button-bgm.png"
              alt="フリーBGM">
+
       </button>
 
     </div>
@@ -339,8 +297,6 @@
       楽曲読み込み中……
     </p>
 
-    <!-- ガチャ演出 -->
-
     <div id="reveal-stage" hidden>
 
       <img id="reveal-capsule"
@@ -353,59 +309,11 @@
 
     <div id="ten-results"></div>
 
-    <!-- 楽曲再生 -->
-
     <div id="result"></div>
 
     <div id="player"></div>
 
-    <!-- 視聴進捗 -->
-
-    <div id="listening-panel" hidden>
-
-      <h3>楽曲視聴ミッション</h3>
-
-      <p id="listening-status"
-         role="status"
-         aria-live="polite">
-        楽曲を再生してカードを獲得しよう！
-      </p>
-
-      <div class="listening-summary">
-
-        <span>視聴達成率</span>
-
-        <strong id="listening-percent">
-          0%
-        </strong>
-
-      </div>
-
-      <div class="progress-track"
-           id="listening-progress"
-           role="progressbar"
-           aria-label="楽曲視聴達成率"
-           aria-valuemin="0"
-           aria-valuemax="100"
-           aria-valuenow="0">
-
-        <div id="listening-progress-fill"></div>
-
-      </div>
-
-      <p id="listening-time">
-        00:00 / 00:00
-      </p>
-
-      <p id="listening-help">
-        楽曲の80％以上を再生すると正式獲得！
-        <br>
-        早送りで飛ばした部分は加算されません。
-        <br>
-        視聴進捗は端末に保存されます。
-      </p>
-
-    </div>
+    <div id="listening-panel" hidden></div>
 
     <button id="favorite-button" hidden>
       お気に入りに追加
@@ -413,59 +321,11 @@
 
   </section>
 
-  <!-- 未視聴カード -->
-
-  <section id="pending" hidden>
-
-    <h2>未視聴の楽曲</h2>
-
-    <p class="subtitle">
-      WAITING MUSIC
-    </p>
-
-    <p class="section-description">
-      あなたとの出会いを待っている音楽たち。
-      <br>
-      楽曲を聴いてカードを完成させよう！
-    </p>
-
-    <p id="pending-count">
-      0 曲
-    </p>
-
-    <div id="pending-list"></div>
-
-    <div class="pagination">
-
-      <button id="pending-prev" disabled>
-        ‹ 前へ
-      </button>
-
-      <span id="pending-page-info">
-        1 / 1
-      </span>
-
-      <button id="pending-next" disabled>
-        次へ ›
-      </button>
-
-    </div>
-
-    <a class="back-top" href="#top">
-      トップへ戻る
-    </a>
-
-  </section>
-
-  <!-- 楽曲コレクション -->
-
   <section id="collection">
 
     <h2>楽曲コレクション</h2>
 
-    <p class="subtitle">
-      COLLECTION BOOK
-    </p>
+    <p class="subtitle">COLLECTION BOOK</p>
 
     <div class="collection-summary">
 
@@ -473,9 +333,7 @@
         0 / 0 曲獲得
       </p>
 
-      <p id="collection-percent">
-        0%
-      </p>
+      <p id="collection-percent">0%</p>
 
     </div>
 
@@ -507,7 +365,7 @@
       </option>
 
       <option value="locked">
-        未獲得
+        未発見
       </option>
 
       <option value="favorites">
@@ -524,9 +382,7 @@
         ‹ 前へ
       </button>
 
-      <span id="page-info">
-        1 / 1
-      </span>
+      <span id="page-info">1 / 1</span>
 
       <button id="next-page" disabled>
         次へ ›
@@ -540,15 +396,46 @@
 
   </section>
 
-  <!-- 獲得履歴 -->
+  <section id="pending" hidden>
+
+    <h2>未視聴の楽曲</h2>
+
+    <p class="subtitle">LISTENING MISSION</p>
+
+    <p id="pending-count">0 曲</p>
+
+    <p class="section-description">
+      楽曲を80％以上聴いて、
+      カードを正式獲得しよう！
+    </p>
+
+    <div id="pending-list"></div>
+
+    <div class="pagination">
+
+      <button id="pending-prev" disabled>
+        ‹ 前へ
+      </button>
+
+      <span id="pending-page-info">1 / 1</span>
+
+      <button id="pending-next" disabled>
+        次へ ›
+      </button>
+
+    </div>
+
+    <a class="back-top" href="#top">
+      トップへ戻る
+    </a>
+
+  </section>
 
   <section id="history">
 
     <h2>獲得履歴</h2>
 
-    <p class="subtitle">
-      GACHA HISTORY
-    </p>
+    <p class="subtitle">GACHA HISTORY</p>
 
     <div id="history-list"></div>
 
@@ -558,9 +445,7 @@
         ‹ 前へ
       </button>
 
-      <span id="history-page-info">
-        1 / 1
-      </span>
+      <span id="history-page-info">1 / 1</span>
 
       <button id="history-next" disabled>
         次へ ›
@@ -574,15 +459,11 @@
 
   </section>
 
-  <!-- お気に入り -->
-
   <section id="favorites">
 
     <h2>お気に入り</h2>
 
-    <p class="subtitle">
-      FAVORITE MUSIC
-    </p>
+    <p class="subtitle">FAVORITE MUSIC</p>
 
     <div id="favorite-list"></div>
 
@@ -592,9 +473,7 @@
         ‹ 前へ
       </button>
 
-      <span id="favorite-page-info">
-        1 / 1
-      </span>
+      <span id="favorite-page-info">1 / 1</span>
 
       <button id="favorite-next" disabled>
         次へ ›
@@ -608,24 +487,13 @@
 
   </section>
 
-  <!-- 特殊称号 -->
-
   <section id="titles" hidden>
 
     <h2>特殊称号</h2>
 
-    <p class="subtitle">
-      ACHIEVEMENTS
-    </p>
+    <p class="subtitle">ROYAL ACHIEVEMENTS</p>
 
-    <p class="section-description">
-      音楽との出会いが、
-      あなただけの物語になる。
-    </p>
-
-    <p id="title-count">
-      0 / 0 個解放
-    </p>
+    <p id="title-count">0 / 7 個解放</p>
 
     <div id="title-list"></div>
 
@@ -635,9 +503,7 @@
         ‹ 前へ
       </button>
 
-      <span id="title-page-info">
-        1 / 1
-      </span>
+      <span id="title-page-info">1 / 1</span>
 
       <button id="title-next" disabled>
         次へ ›
@@ -653,39 +519,28 @@
 
 </main>
 
-<!-- 正式獲得・爵位昇格・称号解放演出 -->
-
 <div id="achievement-overlay"
+     class="achievement-overlay"
      role="dialog"
      aria-modal="true"
      aria-labelledby="achievement-heading"
      hidden>
 
-  <div id="achievement-dialog">
+  <div class="achievement-content">
 
-    <p id="achievement-type">
-      ACHIEVEMENT UNLOCKED
-    </p>
+    <p id="achievement-type"></p>
+
+    <h2 id="achievement-heading"></h2>
 
     <div id="achievement-emblem"
-         aria-hidden="true">
-      ♔
-    </div>
+         class="achievement-emblem"></div>
 
-    <h2 id="achievement-heading">
-      爵位昇格！
-    </h2>
+    <h3 id="achievement-name"></h3>
 
-    <h3 id="achievement-name">
-      王国の住民
-    </h3>
-
-    <p id="achievement-message">
-      おめでとうございます！
-    </p>
+    <p id="achievement-message"></p>
 
     <button id="achievement-close">
-      受け取る
+      閉じる
     </button>
 
   </div>
