@@ -2400,3 +2400,130 @@ async function init() {
 }
 
 init();
+// ===== カード表示・演出修正 =====
+
+const originalMakeVisualCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = originalMakeVisualCard(song, locked);
+
+  if (!locked) {
+    const name = song.title
+      .replace(/【[^】]*】/g, "")
+      .trim() || song.title;
+
+    const title = element(
+      "div",
+      "visual-card-title",
+      name
+    );
+
+    card.append(title);
+  }
+
+  return card;
+};
+
+const originalCreateListeningPanel =
+  createListeningPanel;
+
+createListeningPanel = function() {
+  const panel = originalCreateListeningPanel();
+  const help = panel.querySelector(".listening-help");
+
+  if (help) {
+    help.replaceChildren(
+      element("span", "", "スキップ・重複再生は加算されません。"),
+      element("span", "", "視聴進捗は端末に保存されます。")
+    );
+  }
+
+  return panel;
+};
+
+const correctionStyle = element("style");
+
+correctionStyle.textContent = `
+#card-modal .visual-card {
+  container-type: inline-size;
+}
+
+#card-modal .visual-card-title {
+  position: absolute;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  left: 15%;
+  top: 76%;
+  width: 70%;
+  height: 8%;
+  padding: 0 4%;
+  color: #392448;
+  font-size: 5cqw;
+  font-weight: bold;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  z-index: 5;
+}
+
+#card-modal .visual-card-title.long-title {
+  font-size: 3.8cqw;
+}
+
+#achievement-overlay,
+#achievement-overlay * {
+  text-align: center;
+}
+
+#achievement-overlay {
+  align-items: center;
+  justify-content: center;
+}
+
+#achievement-dialog {
+  margin: auto;
+}
+
+#achievement-type,
+#achievement-heading,
+#achievement-name,
+#achievement-message {
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#achievement-emblem {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#achievement-close {
+  display: block;
+  margin: 15px auto 0;
+}
+
+.listening-help span {
+  display: block;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.9;
+}
+`;
+
+document.head.append(correctionStyle);
+
+const originalVisualCardWithTitle = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = originalVisualCardWithTitle(song, locked);
+  const title = card.querySelector(".visual-card-title");
+
+  if (title && title.textContent.length > 12) {
+    title.classList.add("long-title");
+  }
+
+  return card;
+};
