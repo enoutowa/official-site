@@ -1,0 +1,41 @@
+name: Towa Gacha YouTube Sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test YouTube API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+
+          params = urllib.parse.urlencode({
+              "part": "snippet,contentDetails",
+              "id": "UC8sKg9IId5zHjA3URUjr-lQ",
+              "key": os.environ["YOUTUBE_API_KEY"]
+          })
+
+          url = "https://www.googleapis.com/youtube/v3/channels?" + params
+
+          with urllib.request.urlopen(url) as response:
+              data = json.load(response)
+
+          if not data.get("items"):
+              raise SystemExit("Channel not found")
+
+          channel = data["items"][0]
+          print("Connected successfully!")
+          print("Channel:", channel["snippet"]["title"])
+          print("Uploads:", channel["contentDetails"]["relatedPlaylists"]["uploads"])
+          PY
