@@ -2,10 +2,15 @@ const $ = id => document.getElementById(id);
 
 let songs = [];
 let current = null;
+let collectionPage = 1;
+let drawing = false;
+
+const PAGE_SIZE = 24;
 
 function load(key) {
   try {
-    return JSON.parse(localStorage.getItem(key)) || [];
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
   } catch {
     return [];
   }
@@ -20,6 +25,7 @@ function save() {
       "towa-collection",
       JSON.stringify(collection)
     );
+
     localStorage.setItem(
       "towa-favorites",
       JSON.stringify(favorites)
@@ -147,6 +153,80 @@ function makeCard(song) {
   button.onclick = () => showSong(song, true);
 
   card.append(img, title, info, button);
+
+  return card;
+}
+
+function makeCollectionCard(song, index) {
+  const owned = collection.includes(song.id);
+
+  const card = document.createElement("div");
+
+  card.className = owned
+    ? "collection-card"
+    : "collection-card locked";
+
+  const number = document.createElement("div");
+  number.className = "card-number";
+
+  number.textContent =
+    "No." + String(index + 1).padStart(3, "0");
+
+  const art = document.createElement("div");
+  art.className = "card-art";
+
+  const title = document.createElement("p");
+  title.className = "card-title";
+
+  const state = document.createElement("div");
+  state.className = "card-state";
+
+  if (owned) {
+    const img = document.createElement("img");
+
+    img.src = song.thumbnail;
+    img.alt = song.title;
+    img.loading = "lazy";
+
+    art.append(img);
+
+    title.textContent = song.title;
+    state.textContent = "獲得済み";
+
+    card.append(number, art, title, state);
+
+    if (favorites.includes(song.id)) {
+      const heart = document.createElement("span");
+      heart.className = "card-heart";
+      heart.textContent = "♥";
+      card.append(heart);
+    }
+
+    const button = document.createElement("button");
+    button.textContent = "聴く";
+    button.onclick = () => showSong(song, true);
+
+    card.append(button);
+
+  } else {
+    art.classList.add("locked-art");
+
+    const secret = document.createElement("span");
+    secret.className = "secret-mark";
+    secret.textContent = "？";
+
+    const lock = document.createElement("span");
+    lock.className = "lock-mark";
+    lock.textContent = "🔒";
+
+    art.append(secret, lock);
+
+    title.textContent = "？？？";
+    state.textContent = "未獲得";
+
+    card.append(number, art, title, state);
+  }
+
   return card;
 }
 
@@ -159,6 +239,7 @@ function showSong(song, scroll = false) {
   title.textContent = song.title;
 
   const info = document.createElement("p");
+
   info.textContent =
     typeLabel(song) + " / " +
     genres(song).join(" / ");
@@ -201,27 +282,124 @@ function updateFavoriteButton() {
       : "♡ お気に入りに追加";
 }
 
-function renderLists() {
-  $("collection-list").replaceChildren();
-  $("favorite-list").replaceChildren();
+function emptyMessage(target, message) {
+  const p = document.createElement("p");
+  p.className = "empty-message";
+  p.textContent = message;
+  target.append(p);
+}
 
-  const owned = songs.filter(
+function renderCollection() {
+  const list = $("collection-list");
+  list.replaceChildren();
+
+  const ownedCount = songs.filter(
     song => collection.includes(song.id)
-  );
+  ).length;
+
+  const percent = songs.length
+    ? ownedCount / songs.length * 100
+    : 0;
 
   $("collection-count").textContent =
-    owned.length + " / " +
+    ownedCount + " / " +
     songs.length + " 曲獲得";
 
-  for (const song of owned) {
-    $("collection-list").append(makeCard(song));
+  $("collection-percent").textContent =
+    percent.toFixed(1) + "%";
+
+  $("progress-fill").style.width =
+    percent + "%";
+
+  $("collection-progress").setAttribute(
+    "aria-valuenow",
+    percent.toFixed(1)
+  );
+
+  const filter = $("collection-filter").value;
+
+  const indexed = songs.map(
+    (song, index) => ({ song, index })
+  );
+
+  const filtered = indexed.filter(({ song }) => {
+    const owned = collection.includes(song.id);
+
+    if (filter === "owned") return owned;
+    if (filter === "locked") return !owned;
+
+    if (filter === "favorites") {
+      return owned && favorites.includes(song.id);
+    }
+
+    return true;
+  });
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filtered.length / PAGE_SIZE)
+  );
+
+  collectionPage = Math.max(
+    1,
+    Math.min(collectionPage, totalPages)
+  );
+
+  const start =
+    (collectionPage - 1) * PAGE_SIZE;
+
+  const pageItems = filtered.slice(
+    start,
+    start + PAGE_SIZE
+  );
+
+  for (const { song, index } of pageItems) {
+    list.append(
+      makeCollectionCard(song, index)
+    );
   }
 
-  for (const song of songs) {
-    if (favorites.includes(song.id)) {
-      $("favorite-list").append(makeCard(song));
-    }
+  if (!pageItems.length) {
+    emptyMessage(
+      list,
+      "該当するカードがありません"
+    );
   }
+
+  $("page-info").textContent =
+    collectionPage + " / " + totalPages;
+
+  $("prev-page").disabled =
+    collectionPage <= 1;
+
+  $("next-page").disabled =
+    collectionPage >= totalPages;
+}
+
+function renderFavorites() {
+  const list = $("favorite-list");
+
+  list.replaceChildren();
+
+  const favoriteSongs = songs.filter(
+    song => favorites.includes(song.id)
+  );
+
+  for (const song of favoriteSongs) {
+    list.append(makeCard(song));
+  }
+
+  if (!favoriteSongs.length) {
+    emptyMessage(
+      list,
+      "お気に入りの楽曲を登録しよう！"
+    );
+  }
+}
+
+function renderLists() {
+  renderCollection();
+  renderFavorites();
 }
 
 function dailySong() {
@@ -308,23 +486,28 @@ function updatePoolCount() {
     ? count + " 曲から抽選できます！"
     : "該当する楽曲がありません";
 
-  $("draw-button").disabled = count === 0;
+  $("draw-button").disabled =
+    drawing || count === 0;
 }
 
 function draw() {
+  if (drawing) return;
+
   const pool = getPool();
 
   if (!pool.length) {
-    $("status").textContent =
-      "該当する楽曲がありません";
+    updatePoolCount();
     return;
   }
+
+  drawing = true;
 
   $("draw-button").disabled = true;
   $("song-type").disabled = true;
   $("genre").disabled = true;
 
   $("status").textContent = "抽選中……";
+
   $("gacha-machine").classList.add("shake");
 
   setTimeout(() => {
@@ -348,9 +531,12 @@ function draw() {
     save();
     renderLists();
 
+    drawing = false;
+
     $("draw-button").disabled = false;
     $("song-type").disabled = false;
     $("genre").disabled = false;
+
   }, 900);
 }
 
@@ -358,6 +544,21 @@ $("draw-button").onclick = draw;
 
 $("song-type").onchange = updatePoolCount;
 $("genre").onchange = updatePoolCount;
+
+$("collection-filter").onchange = () => {
+  collectionPage = 1;
+  renderCollection();
+};
+
+$("prev-page").onclick = () => {
+  collectionPage--;
+  renderCollection();
+};
+
+$("next-page").onclick = () => {
+  collectionPage++;
+  renderCollection();
+};
 
 $("favorite-button").onclick = () => {
   if (!current) return;
@@ -426,6 +627,12 @@ async function init() {
       ].join(" ");
 
       return !/#shorts\b|ショート動画/i.test(text);
+    });
+
+    songs.sort((a, b) => {
+      return String(a.publishedAt || "")
+        .localeCompare(String(b.publishedAt || ""))
+        || a.id.localeCompare(b.id);
     });
 
     if (!songs.length) {
