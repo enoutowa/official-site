@@ -1,3 +1,10 @@
+// ===== ブラウザの自動ダークモード抑制 =====
+const lightSchemeMeta = document.querySelector('meta[name="color-scheme"]') || document.createElement("meta");
+lightSchemeMeta.name = "color-scheme";
+lightSchemeMeta.content = "only light";
+if (!lightSchemeMeta.isConnected) document.head.append(lightSchemeMeta);
+document.documentElement.style.setProperty("color-scheme", "only light", "important");
+
 const $ = id => document.getElementById(id);
 const ASSET = "images/gacha/";
 const PAGE_SIZE = 6;
@@ -52,7 +59,7 @@ if (!listening || typeof listening !== "object") {
 }
 
 let settings = {
-  bgm: "off",
+  bgm: "normal",
   bgmVolume: 0.3,
   se: true,
   seVolume: 0.5,
@@ -2399,7 +2406,6 @@ async function init() {
   }
 }
 
-init();
 // ===== カード表示・演出修正 =====
 
 const originalMakeVisualCard = makeVisualCard;
@@ -2530,15 +2536,6 @@ makeVisualCard = function(song, locked = false) {
 
 // ===== カード曲名の位置調整 =====
 
-const titlePositionFix = document.createElement("style");
-
-titlePositionFix.textContent = `
-#card-modal .visual-card-title {
-  top: 72%;
-}
-`;
-
-document.head.append(titlePositionFix);
 // ===== 図鑑フィルター・完全ランダムガチャ =====
 
 const collectionType = $("song-type");
@@ -2820,11 +2817,6 @@ collectionFilterStyle.textContent = `
 
 document.head.append(collectionFilterStyle);
 
-if (songs.length) {
-  setupFilters();
-  renderCollection();
-  updatePoolCount();
-}
 // ===== 楽曲カード最終デザイン =====
 
 const royalCardFont = element("link");
@@ -2983,9 +2975,6 @@ makeVisualCard = function(song, locked = false) {
   return card;
 };
 
-if (songs.length) {
-  renderLists();
-}
 // ===== 鴛鴦王国・爵位と特殊称号の画像実装 =====
 
 const RANK_IMAGES = [
@@ -3411,16 +3400,9 @@ kingdomImageStyle.textContent = `
 
 document.head.append(kingdomImageStyle);
 
-if (songs.length) {
-  renderKingdom();
-  renderTitles();
-}
 // ===== 表示・BGM修正 Ver.24 =====
 
-settings.bgm = "normal";
-updateSoundSettings();
-playBGM();
-save();
+
 
 const fixedSeriesNames = seriesNames;
 
@@ -3521,10 +3503,6 @@ body #settings-button img {
 
 document.head.append(navFix);
 
-if (songs.length) {
-  setupFilters();
-  renderLists();
-}
 
 // ===== リボン位置・設定ボタン修正 V25 =====
 
@@ -3552,7 +3530,7 @@ makeVisualCard = function(song, locked = false) {
     2.3;
 
   const styles = {
-    left: "50%",
+    left: gold ? "52.5%" : "50%",
     top: gold ? "80%" : "75%",
     width: "60%",
     height: "6%",
@@ -3578,20 +3556,6 @@ makeVisualCard = function(song, locked = false) {
   return card;
 };
 
-const settingsSizeFix = element("style");
-
-settingsSizeFix.textContent = `
-body .gacha-nav #settings-button img {
-  transform: scale(.93, .77) !important;
-  transform-origin: center !important;
-}
-`;
-
-document.head.append(settingsSizeFix);
-
-if (songs.length) {
-  renderLists();
-}
 
 // ===== 設定ボタンのサイズ調整 V26 =====
 
@@ -3627,3 +3591,6 @@ makeVisualCard = function(song, locked = false) {
 
   return card;
 };
+
+// 全修正の登録後に初期化
+init();
