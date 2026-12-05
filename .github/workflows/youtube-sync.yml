@@ -33,8 +33,11 @@ jobs:
           import urllib.parse
 
           key = os.environ["YOUTUBE_API_KEY"]
+
           playlist = "UU8sKg9IId5zHjA3URUjr-lQ"
           exclude_playlist = "PLGj1NoE9GK8k"
+          artcore_playlist = "PLMGg2H__7sXU"
+          bgm_playlist = "PLc_faLUok9Uw"
 
           def api(endpoint, params):
               params["key"] = key
@@ -83,6 +86,8 @@ jobs:
 
           ids = get_playlist_ids(playlist)
           excluded_ids = set(get_playlist_ids(exclude_playlist))
+          artcore_ids = set(get_playlist_ids(artcore_playlist))
+          bgm_ids = set(get_playlist_ids(bgm_playlist))
 
           print("Total uploads:", len(ids))
 
@@ -96,6 +101,9 @@ jobs:
 
           videos = []
           short_count = 0
+          artcore_count = 0
+          bgm_count = 0
+          unknown_count = 0
 
           for i in range(0, len(ids), 50):
               data = api("videos", {
@@ -119,16 +127,35 @@ jobs:
                       continue
 
                   snippet = item["snippet"]
+                  video_id = item["id"]
+
+                  song_type = "unknown"
+                  genre = "unknown"
+
+                  if video_id in bgm_ids:
+                      song_type = "instrumental"
+                      genre = "bgm"
+                      bgm_count += 1
+
+                  elif video_id in artcore_ids:
+                      song_type = "instrumental"
+                      genre = "artcore"
+                      artcore_count += 1
+
+                  else:
+                      unknown_count += 1
 
                   videos.append({
-                      "id": item["id"],
+                      "id": video_id,
                       "title": snippet["title"],
                       "publishedAt": snippet["publishedAt"],
                       "thumbnail": snippet["thumbnails"]["high"]["url"]
                           if "high" in snippet["thumbnails"]
                           else snippet["thumbnails"]["default"]["url"],
                       "duration": duration,
-                      "tags": snippet.get("tags", [])
+                      "tags": snippet.get("tags", []),
+                      "type": song_type,
+                      "genre": genre
                   })
 
           if not videos:
@@ -139,6 +166,9 @@ jobs:
 
           print("Collaboration videos excluded:", collaboration_count)
           print("Videos up to 60 seconds excluded:", short_count)
+          print("Artcore:", artcore_count)
+          print("Free BGM:", bgm_count)
+          print("Unclassified:", unknown_count)
           print("Videos collected:", len(videos))
           PY
 
