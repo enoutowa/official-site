@@ -8,12 +8,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: towa-gacha-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Fetch YouTube videos
         env:
@@ -27,6 +33,7 @@ jobs:
 
           key = os.environ["YOUTUBE_API_KEY"]
           playlist = "UU8sKg9IId5zHjA3URUjr-lQ"
+          exclude_playlist = "PLGj1NoE9GK8k"
 
           def api(endpoint, params):
               params["key"] = key
@@ -35,27 +42,32 @@ jobs:
               with urllib.request.urlopen(url) as response:
                   return json.load(response)
 
-          ids = []
-          token = ""
+          def get_playlist_ids(playlist_id):
+              ids = []
+              token = ""
+              while True:
+                  params = {
+                      "part": "contentDetails",
+                      "playlistId": playlist_id,
+                      "maxResults": 50
+                  }
+                  if token:
+                      params["pageToken"] = token
+                  data = api("playlistItems", params)
+                  for item in data["items"]:
+                      ids.append(item["contentDetails"]["videoId"])
+                  token = data.get("nextPageToken")
+                  if not token:
+                      break
+              return ids
 
-          while True:
-              params = {
-                  "part": "contentDetails",
-                  "playlistId": playlist,
-                  "maxResults": 50
-              }
+          ids = get_playlist_ids(playlist)
+          excluded_ids = set(get_playlist_ids(exclude_playlist))
 
-              if token:
-                  params["pageToken"] = token
+          print("Total uploads:", len(ids))
+          print("Collaboration videos:", len(excluded_ids))
 
-              data = api("playlistItems", params)
-
-              for item in data["items"]:
-                  ids.append(item["contentDetails"]["videoId"])
-
-              token = data.get("nextPageToken")
-              if not token:
-                  break
+          ids = [v for v in ids if v not in excluded_ids]
 
           videos = []
 
@@ -75,10 +87,9 @@ jobs:
                       continue
 
                   snippet = item["snippet"]
-                  video_id = item["id"]
 
                   videos.append({
-                      "id": video_id,
+                      "id": item["id"],
                       "title": snippet["title"],
                       "publishedAt": snippet["publishedAt"],
                       "thumbnail": snippet["thumbnails"]["high"]["url"]
@@ -102,6 +113,7 @@ jobs:
           git config user.name "Towa Gacha Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gacha-videos.json
+
           if git diff --cached --quiet; then
             echo "No changes"
           else
