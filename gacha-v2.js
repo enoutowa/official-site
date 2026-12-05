@@ -3605,3 +3605,25 @@ body .gacha-nav #settings-button img {
 `;
 
 document.head.append(settingsFinalStyle);
+
+// ===== 金色カードのサムネイル位置修正 V27 =====
+
+const goldThumbnailCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = goldThumbnailCard(song, locked);
+
+  if (!locked && isMV(song)) {
+    const thumbnail = card.querySelector(
+      ".royal-thumbnail"
+    );
+
+    if (thumbnail) {
+      thumbnail.style.setProperty(
+        "left", "14.5%", "important"
+      );
+    }
+  }
+
+  return card;
+};
