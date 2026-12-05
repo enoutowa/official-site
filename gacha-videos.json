@@ -1347,7 +1347,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -1396,7 +1398,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -2465,7 +2469,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -3182,7 +3188,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -3291,27 +3299,6 @@
     "genre": "artcore",
     "genres": [
       "artcore"
-    ],
-    "series": [],
-    "playlists": []
-  },
-  {
-    "id": "wmD2QL3fSAA",
-    "title": "葵花天下【オリジナル】",
-    "publishedAt": "2026-08-01T00:37:32Z",
-    "thumbnail": "https://i.ytimg.com/vi/wmD2QL3fSAA/hqdefault.jpg",
-    "duration": "PT3M27S",
-    "tags": [
-      "鴛鴦トワ",
-      "モーマンタイム",
-      "同盟",
-      "オリジナルソング",
-      "オリジナル楽曲"
-    ],
-    "type": "unknown",
-    "genre": "unknown",
-    "genres": [
-      "unknown"
     ],
     "series": [],
     "playlists": []
@@ -3639,7 +3626,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -3662,7 +3651,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -3710,7 +3701,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -3875,7 +3868,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -4328,7 +4323,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -4720,7 +4717,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -4743,7 +4742,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -4808,7 +4809,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -4856,7 +4859,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -4879,7 +4884,9 @@
     "genres": [
       "japanese"
     ],
-    "series": [],
+    "series": [
+      "和ノ彩"
+    ],
     "playlists": [
       "和ノ彩"
     ]
@@ -4928,6 +4935,7 @@
       "japanese"
     ],
     "series": [
+      "和ノ彩",
       "朔望・対曲"
     ],
     "playlists": [
@@ -4954,6 +4962,7 @@
       "japanese"
     ],
     "series": [
+      "和ノ彩",
       "朔望・対曲"
     ],
     "playlists": [
