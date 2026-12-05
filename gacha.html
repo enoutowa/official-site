@@ -1,13 +1,352 @@
- 
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#24152f">
+
   <title>トワガチャ | 鴛鴦トワ</title>
-  <link rel="stylesheet" href="gacha.css?v=30">
-  <script src="gacha-v2.js?v=30" defer></script>
+
+  <link rel="stylesheet" href="gacha.css?v=22">
+  <script src="gacha-v2.js?v=22" defer></script>
+
+  <style id="final-design">
+
+    /* 鴛鴦王国 */
+
+    body #kingdom h2 {
+      margin: 12px auto 20px;
+      padding: 12px 4px;
+      color: #f5d99b;
+      font-family: "Noto Serif JP", serif;
+      font-size: 25px;
+      letter-spacing: 4px;
+      text-align: center;
+      border-top: 1px solid #d5b87b;
+      border-bottom: 1px solid #d5b87b;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #7650a055,
+        transparent
+      );
+    }
+
+    body #kingdom h2 img {
+      display: none !important;
+    }
+
+    body #kingdom h2::before {
+      content: "♛ 鴛鴦王国 ♛";
+    }
+
+    body #kingdom .subtitle {
+      margin: 0 auto 12px;
+    }
+
+    body #rank-name {
+      text-align: center;
+      margin: 5px auto;
+    }
+
+    body #rank-description {
+      text-align: center;
+      margin: 8px auto 18px;
+    }
+
+    body .kingdom-stats {
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    body .kingdom-stats > div {
+      min-width: 0;
+      padding: 12px 3px;
+      border: 1px solid #d5b87b55;
+      border-radius: 12px;
+      background: #170d2977;
+      text-align: center;
+    }
+
+    body .kingdom-stats strong {
+      color: #f5d99b;
+      font-size: 23px;
+    }
+
+    body .kingdom-stats p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #e1cdef;
+    }
+
+    body .kingdom-links {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body .kingdom-links a {
+      display: block;
+      padding: 8px 12px;
+      border: 1px solid #d5b87b88;
+      border-radius: 20px;
+      background: #352348aa;
+      font-size: 12px;
+    }
+
+    /* カード内の曲名 */
+
+    body .visual-card {
+      container-type: inline-size;
+    }
+
+    body .visual-card .visual-card-title,
+    body #card-modal .visual-card-title {
+      position: absolute !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      left: 16% !important;
+      top: 76% !important;
+      width: 68% !important;
+      height: 8% !important;
+
+      padding: 0 2% !important;
+      margin: 0 !important;
+
+      font-family:
+        "Noto Serif JP",
+        "Yu Mincho",
+        serif !important;
+
+      font-size:
+        var(--royal-title-size, 4.8cqw)
+        !important;
+
+      font-weight: 700 !important;
+      line-height: 1.15 !important;
+      color: #392448 !important;
+      text-align: center !important;
+
+      overflow-wrap: anywhere !important;
+      white-space: normal !important;
+      overflow: hidden !important;
+
+      z-index: 5 !important;
+      pointer-events: none !important;
+    }
+
+    /* サムネイル */
+
+    body .visual-card .royal-thumbnail {
+      position: absolute !important;
+      left: 12% !important;
+      top: 33% !important;
+      width: 76% !important;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 5px;
+    }
+
+    body .visual-card .royal-thumbnail img {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      margin: 0 !important;
+    }
+
+    /* カード一覧 */
+
+    body #ten-results,
+    body #collection-list,
+    body #pending-list,
+    body #history-list,
+    body #favorite-list {
+      align-items: stretch !important;
+    }
+
+    body .draw-result-card,
+    body .collection-card {
+      height: 100%;
+      min-width: 0;
+    }
+
+    body .draw-result-card .card-title,
+    body .collection-card .card-title {
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      width: 100%;
+      height: 3em;
+      min-height: 3em;
+      max-height: 3em;
+      line-height: 1.5;
+      margin: 8px 0 6px;
+      text-align: center;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+
+    body .draw-result-card > .card-state {
+      margin-top: auto;
+      text-align: center;
+    }
+
+    /* 視聴ミッション */
+
+    body .listening-help {
+      margin: 12px auto 4px;
+      color: #d1b6e8;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    body .listening-help span {
+      display: none !important;
+    }
+
+    body .listening-help::before {
+      content: "スキップした部分・重複再生は加算されません。";
+      display: block;
+    }
+
+    body .listening-help::after {
+      content: "視聴進捗は端末に保存されます。";
+      display: block;
+    }
+
+    /* 特殊称号 */
+
+    body #title-list {
+      align-items: stretch;
+    }
+
+    body .title-card {
+      height: 100%;
+      text-align: center;
+    }
+
+    body .title-card .title-name {
+      min-height: 2.8em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body .title-card .title-state {
+      margin-top: auto;
+    }
+
+    /* 正式獲得・称号・爵位昇格演出 */
+
+    body #achievement-overlay {
+      display: flex;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 18px;
+      text-align: center;
+    }
+
+    body #achievement-overlay[hidden] {
+      display: none !important;
+    }
+
+    body #achievement-overlay
+    .achievement-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+      max-width: 380px;
+      max-height: 90dvh;
+
+      padding: 24px 16px;
+      margin: auto;
+
+      border: 1px solid #f5d99b;
+      border-radius: 24px;
+
+      background:
+        radial-gradient(
+          ellipse at top,
+          #7650a066,
+          transparent 75%
+        ),
+        #21132fee;
+
+      box-shadow: 0 0 30px #f5d99b44;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    body #achievement-type,
+    body #achievement-heading,
+    body #achievement-name,
+    body #achievement-message {
+      display: block;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    body #achievement-emblem {
+      flex-shrink: 0;
+      margin: 15px auto !important;
+    }
+
+    body #achievement-close {
+      display: block !important;
+      width: 70%;
+      max-width: 220px;
+      min-width: 0;
+      margin: 18px auto 0 !important;
+      text-align: center;
+    }
+
+    body #achievement-overlay.royal-rank-up
+    .achievement-content {
+      background: #21132fbb;
+    }
+
+    @media (max-width: 600px) {
+
+      body #kingdom h2 {
+        font-size: 22px;
+      }
+
+      body .kingdom-stats strong {
+        font-size: 20px;
+      }
+
+      body .kingdom-stats p {
+        font-size: 11px;
+      }
+
+      body #achievement-heading {
+        font-size: 21px;
+      }
+
+      body #achievement-name {
+        font-size: 18px;
+      }
+
+      body #achievement-message {
+        font-size: 12px;
+      }
+    }
+
+  </style>
+
 </head>
 
 <body>
@@ -49,8 +388,10 @@
 
     <button id="settings-button"
             class="image-button">
+
       <img src="images/gacha/button-settings.png"
            alt="設定">
+
     </button>
 
   </nav>
@@ -63,7 +404,9 @@
       BGM：OFF
     </button>
 
-    <label for="bgm-volume">BGM音量</label>
+    <label for="bgm-volume">
+      BGM音量
+    </label>
 
     <input id="bgm-volume"
            type="range"
@@ -76,7 +419,9 @@
       効果音：ON
     </button>
 
-    <label for="se-volume">効果音量</label>
+    <label for="se-volume">
+      効果音量
+    </label>
 
     <input id="se-volume"
            type="range"
@@ -93,16 +438,20 @@
 
   <section id="kingdom" hidden>
 
-    <h2>鴛鴦王国</h2>
+    <h2 aria-label="鴛鴦王国"></h2>
 
-    <p class="subtitle">ROYAL RANK</p>
+    <p class="subtitle">
+      ROYAL RANK
+    </p>
 
     <div class="rank-card">
 
       <div id="rank-emblem"
            class="rank-emblem">♧</div>
 
-      <h3 id="rank-name">旅人</h3>
+      <h3 id="rank-name">
+        旅人
+      </h3>
 
       <p id="rank-description">
         鴛鴦王国へようこそ
@@ -112,7 +461,9 @@
         次の爵位：王国の住民
       </p>
 
-      <p id="rank-count">0 / 10 曲</p>
+      <p id="rank-count">
+        0 / 10 曲
+      </p>
 
       <div id="rank-progress"
            class="progress-track"
@@ -326,7 +677,9 @@
 
     <h2>楽曲コレクション</h2>
 
-    <p class="subtitle">COLLECTION BOOK</p>
+    <p class="subtitle">
+      COLLECTION BOOK
+    </p>
 
     <div class="collection-summary">
 
@@ -334,7 +687,9 @@
         0 / 0 曲獲得
       </p>
 
-      <p id="collection-percent">0%</p>
+      <p id="collection-percent">
+        0%
+      </p>
 
     </div>
 
@@ -383,7 +738,9 @@
         ‹ 前へ
       </button>
 
-      <span id="page-info">1 / 1</span>
+      <span id="page-info">
+        1 / 1
+      </span>
 
       <button id="next-page" disabled>
         次へ ›
@@ -401,9 +758,13 @@
 
     <h2>未視聴の楽曲</h2>
 
-    <p class="subtitle">LISTENING MISSION</p>
+    <p class="subtitle">
+      LISTENING MISSION
+    </p>
 
-    <p id="pending-count">0 曲</p>
+    <p id="pending-count">
+      0 曲
+    </p>
 
     <p class="section-description">
       楽曲を80％以上聴いて、
@@ -418,7 +779,9 @@
         ‹ 前へ
       </button>
 
-      <span id="pending-page-info">1 / 1</span>
+      <span id="pending-page-info">
+        1 / 1
+      </span>
 
       <button id="pending-next" disabled>
         次へ ›
@@ -436,7 +799,9 @@
 
     <h2>獲得履歴</h2>
 
-    <p class="subtitle">GACHA HISTORY</p>
+    <p class="subtitle">
+      GACHA HISTORY
+    </p>
 
     <div id="history-list"></div>
 
@@ -446,7 +811,9 @@
         ‹ 前へ
       </button>
 
-      <span id="history-page-info">1 / 1</span>
+      <span id="history-page-info">
+        1 / 1
+      </span>
 
       <button id="history-next" disabled>
         次へ ›
@@ -464,7 +831,9 @@
 
     <h2>お気に入り</h2>
 
-    <p class="subtitle">FAVORITE MUSIC</p>
+    <p class="subtitle">
+      FAVORITE MUSIC
+    </p>
 
     <div id="favorite-list"></div>
 
@@ -474,7 +843,9 @@
         ‹ 前へ
       </button>
 
-      <span id="favorite-page-info">1 / 1</span>
+      <span id="favorite-page-info">
+        1 / 1
+      </span>
 
       <button id="favorite-next" disabled>
         次へ ›
@@ -492,9 +863,13 @@
 
     <h2>特殊称号</h2>
 
-    <p class="subtitle">ROYAL ACHIEVEMENTS</p>
+    <p class="subtitle">
+      ROYAL ACHIEVEMENTS
+    </p>
 
-    <p id="title-count">0 / 7 個解放</p>
+    <p id="title-count">
+      0 / 7 個解放
+    </p>
 
     <div id="title-list"></div>
 
@@ -504,7 +879,9 @@
         ‹ 前へ
       </button>
 
-      <span id="title-page-info">1 / 1</span>
+      <span id="title-page-info">
+        1 / 1
+      </span>
 
       <button id="title-next" disabled>
         次へ ›
@@ -553,6 +930,36 @@
   <p>© 鴛鴦トワ</p>
 
 </footer>
+
+<script>
+
+window.addEventListener("DOMContentLoaded", () => {
+
+  const finalStyle =
+    document.getElementById("final-design");
+
+  document.head.append(finalStyle);
+
+  const heading =
+    document.querySelector("#kingdom h2");
+
+  if (heading) {
+    heading.textContent = "";
+
+    const observer = new MutationObserver(() => {
+      if (heading.childNodes.length) {
+        heading.replaceChildren();
+      }
+    });
+
+    observer.observe(heading, {
+      childList: true
+    });
+  }
+
+});
+
+</script>
 
 </body>
 </html>
