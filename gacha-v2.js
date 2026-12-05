@@ -2527,3 +2527,15 @@ makeVisualCard = function(song, locked = false) {
 
   return card;
 };
+
+// ===== カード曲名の位置調整 =====
+
+const titlePositionFix = document.createElement("style");
+
+titlePositionFix.textContent = `
+#card-modal .visual-card-title {
+  top: 72%;
+}
+`;
+
+document.head.append(titlePositionFix);
