@@ -19,12 +19,14 @@ main.story #dialog,main.visit #dialog{bottom:var(--dialog-bottom)}
 #choices:has(button:nth-child(4)){gap:4px;--choice-height:9cqw;}
 #choices button,#choices:has(button:nth-child(4)) button{height:var(--choice-height);padding:0 12%;font-size:clamp(11px,3.3cqw,16px);}
 #choices button::before{background-size:100% 150%;}
-#char{left:10%;width:80%;height:40%;bottom:39%;}
-main:has(#choices button:nth-child(3)) #char{height:36%;bottom:44%;}
-main:has(#choices button:nth-child(4)) #char{height:32%;bottom:49%;}
-main.story #char,main.visit #char{bottom:30%;}
-main.story:has(#choices button:nth-child(3)) #char,main.visit:has(#choices button:nth-child(3)) #char{bottom:36%;}
-main.story:has(#choices button:nth-child(4)) #char,main.visit:has(#choices button:nth-child(4)) #char{bottom:41%;}
+/* UI v3: restore full-size character; compact multi-choice grid */
+#char{left:6%;width:88%;height:48%;bottom:29%;}
+main.story #char,main.visit #char{bottom:25%;}
+#choices:has(button:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr));left:5%;right:5%;gap:5px;--choice-height:10cqw;}
+#choices:has(button:nth-child(3)) button{padding:0 10%;font-size:clamp(10px,3.05cqw,15px);line-height:1.15;overflow-wrap:anywhere;}
+#choices:has(button:nth-child(3)) button::before{background-size:100% 150%;}
+#choices:has(button:nth-child(3)):not(:has(button:nth-child(4))) button:last-child{grid-column:1/-1;width:84%;justify-self:center;}
+#choices:has(button:nth-child(5)){max-height:32cqw;overflow-y:auto;}
 </style><main><header><div id="money"></div><button id="feed">ごはん</button><button id="shop">お店</button><button id="reset">初期化</button></header><audio id="bgmAudio" src="bgm.mp3" loop preload="none"></audio><button id="bgmToggle" aria-label="BGM設定" aria-expanded="false">♫</button><div id="bgmPanel" hidden><button id="bgmSwitch">BGM ON</button><label for="bgmVolume">音量 <span id="bgmPercent">30%</span></label><input id="bgmVolume" type="range" min="0" max="100" value="30"><div id="bgmStatus" aria-live="polite"></div></div><button id="albumOpen">アルバム</button><section id="album" hidden><button id="albumClose">お部屋にもどる</button><h2>思い出アルバム</h2><div id="albumCount"></div><div id="albumGrid"></div><div id="albumDetail" hidden></div></section><button id="storyTest" hidden>物語テスト</button><div id="awayControls" hidden><select id="awayHours" aria-label="放置時間"><option value="0">通常</option><option value="1">1時間放置</option><option value="3">3時間放置</option><option value="6">6時間放置</option><option value="12">12時間放置</option><option value="24">24時間放置</option><option value="48">48時間放置</option><option value="72">72時間放置</option><option value="96">96時間放置</option><option value="168">168時間放置</option></select><button id="awayApply">再現</button><button id="awayExit">終了</button></div><div id="note">試遊版・仮クラウン</div><img id="char" alt="猫トワ"><div id="choices"></div><section id="dialog"><div id="name">猫トワ</div><div id="line"></div></section><nav id="nav"></nav><section id="musicRoom" hidden><h2>トワのおすすめ♪</h2><img id="musicPose" alt="猫トワ"><p id="musicLine" aria-live="polite"></p><h3 id="musicTitle"></h3><div id="musicPlayer"></div><progress id="musicProgress" max="100" value="0"></progress><p id="musicStatus" aria-live="polite"></p><button id="musicChange">ちがう曲にして？</button><button id="musicClose">お部屋にもどる</button></section></main><script>
 const $=id=>document.getElementById(id);const DAY=86400000;const eventTest=new URLSearchParams(location.search).has("eventtest");const awayTest=new URLSearchParams(location.search).has("awaytest");
 const limits=[0,1,3,6,12,24,48,72,168], moods=[100,85,70,55,40,30,20,10,0];
