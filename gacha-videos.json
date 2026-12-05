@@ -14,8 +14,17 @@
       "アニメーション",
       "MV"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "ラベ場所MV"
+    ],
+    "playlists": [
+      "ラベ場所MV"
+    ]
   },
   {
     "id": "Zj12w43mZdc",
@@ -33,8 +42,17 @@
       "メンヘラ",
       "ヤンデレ"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "ラベ場所MV"
+    ],
+    "playlists": [
+      "ラベ場所MV"
+    ]
   },
   {
     "id": "4e9GqwxUYdA",
@@ -51,7 +69,12 @@
       "オリジナル曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "m0ko-Tm2jfg",
@@ -67,7 +90,12 @@
       "オリジナル曲"
     ],
     "type": "instrumental",
-    "genre": "bgm"
+    "genre": "bgm",
+    "genres": [
+      "bgm"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "TRSyNo2Pwfk",
@@ -84,7 +112,12 @@
       "オリジナル曲"
     ],
     "type": "instrumental",
-    "genre": "bgm"
+    "genre": "bgm",
+    "genres": [
+      "bgm"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "gUY6zVoebTA",
@@ -101,8 +134,17 @@
       "誤字",
       "AI"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "novelty",
+    "genres": [
+      "novelty"
+    ],
+    "series": [
+      "作者を信じるな"
+    ],
+    "playlists": [
+      "作者を信じるな"
+    ]
   },
   {
     "id": "N1CU7BZqmik",
@@ -119,8 +161,17 @@
       "恋愛",
       "愛してる"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "ballad",
+    "genres": [
+      "ballad"
+    ],
+    "series": [
+      "綴"
+    ],
+    "playlists": [
+      "綴"
+    ]
   },
   {
     "id": "GiXeprRL0ho",
@@ -135,7 +186,12 @@
       "オリジナル曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "DBKrZQ-UQmM",
@@ -153,8 +209,17 @@
       "女王",
       "QUEEN"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "western",
+    "genres": [
+      "western"
+    ],
+    "series": [
+      "言葉の向こうへ"
+    ],
+    "playlists": [
+      "Beyond Words — 言葉の向こうへ"
+    ]
   },
   {
     "id": "oKkDhNYz_fU",
@@ -170,8 +235,17 @@
       "お姫様",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "western",
+    "genres": [
+      "western"
+    ],
+    "series": [
+      "言葉の向こうへ"
+    ],
+    "playlists": [
+      "Beyond Words — 言葉の向こうへ"
+    ]
   },
   {
     "id": "R62Pq0V7aao",
@@ -188,8 +262,17 @@
       "家族愛",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "子供たちの歌"
+    ],
+    "playlists": [
+      "ラベンダー畑の小さな物語"
+    ]
   },
   {
     "id": "TxH7GQV4zqc",
@@ -204,8 +287,17 @@
       "蜂メルヴェル",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vocaloid",
+    "genres": [
+      "vocaloid"
+    ],
+    "series": [
+      "メルヴェル"
+    ],
+    "playlists": [
+      "Melverl - 蜜と言葉の音楽箱 -"
+    ]
   },
   {
     "id": "VElNTGweRak",
@@ -220,8 +312,17 @@
       "蜂メルヴェル",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vocaloid",
+    "genres": [
+      "vocaloid"
+    ],
+    "series": [
+      "メルヴェル"
+    ],
+    "playlists": [
+      "Melverl - 蜜と言葉の音楽箱 -"
+    ]
   },
   {
     "id": "opE7Afj0XiM",
@@ -238,7 +339,12 @@
       "可愛い"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "LXaTsjw4Kkk",
@@ -255,8 +361,17 @@
       "オリジナル曲",
       "すれ違い"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "すれ違い"
+    ],
+    "playlists": [
+      "すれ違い"
+    ]
   },
   {
     "id": "AFPkIFAO2Gg",
@@ -273,8 +388,17 @@
       "オリジナル曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "双国恋戦記"
+    ],
+    "playlists": [
+      "双国恋戦記"
+    ]
   },
   {
     "id": "p9w8Yt0U7tY",
@@ -291,8 +415,17 @@
       "オリジナルソング",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "双国恋戦記"
+    ],
+    "playlists": [
+      "双国恋戦記"
+    ]
   },
   {
     "id": "SQqtYUNTVMw",
@@ -309,8 +442,17 @@
       "オリジナルソング",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "双国恋戦記"
+    ],
+    "playlists": [
+      "双国恋戦記"
+    ]
   },
   {
     "id": "E1_PHbGizbo",
@@ -326,7 +468,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "1FREAFDraO8",
@@ -342,7 +489,12 @@
       "ダークファンタジー"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "z8FZCiG2I7c",
@@ -357,8 +509,17 @@
       "オリジナルソング",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "すれ違い"
+    ],
+    "playlists": [
+      "すれ違い"
+    ]
   },
   {
     "id": "bZR3Zo1ivNE",
@@ -373,8 +534,17 @@
       "オリジナルソング",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "すれ違い"
+    ],
+    "playlists": [
+      "すれ違い"
+    ]
   },
   {
     "id": "fOFSGqIExKg",
@@ -389,8 +559,17 @@
       "オリジナルソング",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "すれ違い"
+    ],
+    "playlists": [
+      "すれ違い"
+    ]
   },
   {
     "id": "BVo2-pb-gjg",
@@ -406,8 +585,17 @@
       "オリジナル曲",
       "洋楽"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "western",
+    "genres": [
+      "western"
+    ],
+    "series": [
+      "言葉の向こうへ"
+    ],
+    "playlists": [
+      "Beyond Words — 言葉の向こうへ"
+    ]
   },
   {
     "id": "kSMnlb7QCwM",
@@ -422,8 +610,17 @@
       "オリジナル曲",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "ballad",
+    "genres": [
+      "ballad"
+    ],
+    "series": [
+      "綴"
+    ],
+    "playlists": [
+      "綴"
+    ]
   },
   {
     "id": "VodjkM5a3X0",
@@ -439,8 +636,17 @@
       "オリジナル楽曲",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "ballad",
+    "genres": [
+      "ballad"
+    ],
+    "series": [
+      "綴"
+    ],
+    "playlists": [
+      "綴"
+    ]
   },
   {
     "id": "BnqEQoOCX7U",
@@ -456,8 +662,19 @@
       "オリジナル楽曲",
       "オリジナル曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "ballad",
+    "genres": [
+      "ballad"
+    ],
+    "series": [
+      "朔望・対曲",
+      "綴"
+    ],
+    "playlists": [
+      "朔望",
+      "綴"
+    ]
   },
   {
     "id": "hDUnaDhQQhY",
@@ -474,7 +691,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "BAP1ftDZgoU",
@@ -489,8 +711,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "独白"
+    ],
+    "playlists": [
+      "独白"
+    ]
   },
   {
     "id": "7AoBWAol6U4",
@@ -505,8 +736,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "独白"
+    ],
+    "playlists": [
+      "独白"
+    ]
   },
   {
     "id": "gefJhKw0nWg",
@@ -521,8 +761,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "独白"
+    ],
+    "playlists": [
+      "独白"
+    ]
   },
   {
     "id": "QAhAaU1Djfw",
@@ -536,8 +785,17 @@
       "犬スグル オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "独白"
+    ],
+    "playlists": [
+      "独白"
+    ]
   },
   {
     "id": "rX5xAIJW1Wo",
@@ -552,8 +810,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "独白"
+    ],
+    "playlists": [
+      "独白"
+    ]
   },
   {
     "id": "6luqwBzlo50",
@@ -572,7 +839,12 @@
       "恋文"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "kHgHCMGRt5E",
@@ -590,7 +862,12 @@
       "共依存"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "n3gizrxrXrw",
@@ -606,7 +883,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "j08u938jyuE",
@@ -622,7 +904,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "fRcaK7OJogQ",
@@ -638,7 +925,12 @@
       "オリジナル曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "y650l0pBUZM",
@@ -655,7 +947,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "gelPPZ7v6Q8",
@@ -671,7 +968,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "LUp8lx1Xuqg",
@@ -689,7 +991,12 @@
       "わからない"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "a1zO8f9Il-k",
@@ -708,7 +1015,12 @@
       "遠距離"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "NC9w21RSoRg",
@@ -726,7 +1038,12 @@
       "ヤンキー"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "KDGYMUREle0",
@@ -742,7 +1059,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "8wqAMQcQrwY",
@@ -757,8 +1079,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "novelty",
+    "genres": [
+      "novelty"
+    ],
+    "series": [
+      "作者を信じるな"
+    ],
+    "playlists": [
+      "作者を信じるな"
+    ]
   },
   {
     "id": "hCEe3zngj_4",
@@ -777,7 +1108,12 @@
       "過去"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "vJmg_t6DUGM",
@@ -792,8 +1128,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "western",
+    "genres": [
+      "western"
+    ],
+    "series": [
+      "言葉の向こうへ"
+    ],
+    "playlists": [
+      "Beyond Words — 言葉の向こうへ"
+    ]
   },
   {
     "id": "-3xy4Z4YjX0",
@@ -811,8 +1156,17 @@
       "倦怠期",
       "気持ち"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "すれ違い"
+    ],
+    "playlists": [
+      "すれ違い"
+    ]
   },
   {
     "id": "X14-vjvNa-E",
@@ -831,8 +1185,17 @@
       "切ない",
       "倦怠期"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "すれ違い"
+    ],
+    "playlists": [
+      "すれ違い"
+    ]
   },
   {
     "id": "AAn2K7IUQJE",
@@ -850,7 +1213,12 @@
       "片思い"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "Zne76cQJroo",
@@ -869,8 +1237,17 @@
       "寂しい",
       "切ない"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "すれ違い"
+    ],
+    "playlists": [
+      "すれ違い"
+    ]
   },
   {
     "id": "-x-eTMBQOzw",
@@ -887,7 +1264,12 @@
       "生理"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "RQ5XSgVYFAs",
@@ -903,8 +1285,17 @@
       "多重人格",
       "解離性同一性障害"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "HCiIksgBzeg",
@@ -922,8 +1313,17 @@
       "切ない",
       "愛されたい"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "QeC9nwxRZcs",
@@ -942,8 +1342,15 @@
       "白無垢",
       "切ない"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "GAM1Wnt5pLU",
@@ -960,7 +1367,12 @@
       "ボス戦"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "IXvZ4RbEt84",
@@ -979,8 +1391,15 @@
       "花魁",
       "切ない"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "4UXuxGozzAg",
@@ -997,8 +1416,18 @@
       "V系",
       "ラブソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [
+      "首輪から薬指まで"
+    ],
+    "playlists": [
+      "美毒｜V系 / Visual Kei",
+      "首輪から薬指まで"
+    ]
   },
   {
     "id": "6Swg1m6T_8E",
@@ -1016,8 +1445,18 @@
       "ラブソング",
       "プロポーズ"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [
+      "首輪から薬指まで"
+    ],
+    "playlists": [
+      "美毒｜V系 / Visual Kei",
+      "首輪から薬指まで"
+    ]
   },
   {
     "id": "NhdY8h7TaKY",
@@ -1033,8 +1472,18 @@
       "オリジナル楽曲",
       "V系"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [
+      "首輪から薬指まで"
+    ],
+    "playlists": [
+      "美毒｜V系 / Visual Kei",
+      "首輪から薬指まで"
+    ]
   },
   {
     "id": "NfBf4sqNSlI",
@@ -1051,8 +1500,18 @@
       "V系",
       "ラブソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [
+      "首輪から薬指まで"
+    ],
+    "playlists": [
+      "美毒｜V系 / Visual Kei",
+      "首輪から薬指まで"
+    ]
   },
   {
     "id": "imfYfwU80JA",
@@ -1070,8 +1529,18 @@
       "V系",
       "ヴィジュアル系"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [
+      "首輪から薬指まで"
+    ],
+    "playlists": [
+      "美毒｜V系 / Visual Kei",
+      "首輪から薬指まで"
+    ]
   },
   {
     "id": "3_pOHzQBFlg",
@@ -1088,7 +1557,12 @@
       "ラブソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "cI94i16683g",
@@ -1105,7 +1579,12 @@
       "ラブソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "tUA4910c-ZY",
@@ -1124,7 +1603,12 @@
       "切ない"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "2FU-nTw40kc",
@@ -1140,8 +1624,17 @@
       "オリジナル楽曲",
       "洋楽"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "western",
+    "genres": [
+      "western"
+    ],
+    "series": [
+      "言葉の向こうへ"
+    ],
+    "playlists": [
+      "Beyond Words — 言葉の向こうへ"
+    ]
   },
   {
     "id": "zik5lnAzJ1U",
@@ -1159,7 +1652,12 @@
       "ギミック"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "ajEZkaxsdyw",
@@ -1177,7 +1675,12 @@
       "仕掛け"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "kD8fPHrbegw",
@@ -1196,7 +1699,12 @@
       "メンヘラ"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "B_EZU1n03ao",
@@ -1213,7 +1721,12 @@
       "いい子"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "IMCubOK5bCw",
@@ -1230,7 +1743,12 @@
       "ラブソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "pWWnIQGzelU",
@@ -1246,8 +1764,17 @@
       "オリジナル楽曲",
       "ラブソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "WQNpJuNLLbg",
@@ -1263,8 +1790,17 @@
       "オリジナル楽曲",
       "ラブソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "3YhwvRt01SI",
@@ -1279,8 +1815,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [],
+    "playlists": [
+      "美毒｜V系 / Visual Kei"
+    ]
   },
   {
     "id": "hhWYO4gpZvA",
@@ -1297,7 +1840,12 @@
       "ラブソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "ofKRCXf7QOk",
@@ -1314,7 +1862,12 @@
       "ラブソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "0_WlW0J3wzQ",
@@ -1330,7 +1883,12 @@
       "アートコア"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "FVe3tDPnrL4",
@@ -1347,7 +1905,12 @@
       "ラブソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "vRrZBHjhpSc",
@@ -1364,7 +1927,12 @@
       "いいね"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "Ipv-zEs48ys",
@@ -1381,8 +1949,17 @@
       "ラブソング",
       "両思い"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "bDXbGXSYKbw",
@@ -1399,8 +1976,17 @@
       "ラブソング",
       "片思い"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "RY0_b6WZBwo",
@@ -1418,7 +2004,12 @@
       "ラブソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "SLOFhTcoYmw",
@@ -1434,7 +2025,12 @@
       "懺悔"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "OHiwhOO-GNo",
@@ -1450,7 +2046,12 @@
       "誤作動"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "e_TwtwTUq4k",
@@ -1465,8 +2066,19 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "ballad",
+    "genres": [
+      "ballad"
+    ],
+    "series": [
+      "朔望・対曲",
+      "綴"
+    ],
+    "playlists": [
+      "朔望",
+      "綴"
+    ]
   },
   {
     "id": "bFoiTxDy32k",
@@ -1483,7 +2095,12 @@
       "始祖"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "WFM7Vlwu2pE",
@@ -1498,8 +2115,17 @@
       "オリジナルソング",
       "オリジナル楽曲　"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "FMewfBrlUso",
@@ -1515,8 +2141,17 @@
       "オリジナル楽曲",
       "ヤンデレ"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "oZYI_hr6jtQ",
@@ -1531,7 +2166,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "uOyV42fz1No",
@@ -1546,8 +2186,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "gGkFgVD19vE",
@@ -1562,8 +2211,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "I2eKlfPx1gs",
@@ -1578,8 +2236,17 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "hPGokODHPjU",
@@ -1593,8 +2260,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "EZp9u2V_qk8",
@@ -1610,8 +2286,17 @@
       "オリジナル楽曲",
       "ちゅきまとい"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "Mh-7M-iANZE",
@@ -1625,8 +2310,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "pQmnBqJRmy8",
@@ -1641,8 +2335,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "PO5WuYJtzp0",
@@ -1657,8 +2360,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "v6FA0Wc71Zg",
@@ -1673,8 +2385,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い"
+    ],
+    "playlists": [
+      "ちゅの呪い"
+    ]
   },
   {
     "id": "mKu3AhtXySI",
@@ -1689,8 +2410,20 @@
       "オリジナル楽曲",
       "スルメ"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "denpa",
+    "genres": [
+      "comedy",
+      "denpa"
+    ],
+    "series": [
+      "ちゅの呪い",
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ちゅの呪い",
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "_O6e_yA5VWw",
@@ -1706,7 +2439,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "YWqcyH75NCw",
@@ -1722,8 +2460,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "tWFZO0rUj6I",
@@ -1738,7 +2483,12 @@
       "猫トワ"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "I0WpQWUVrto",
@@ -1752,8 +2502,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "EnLE7Ar-bBk",
@@ -1768,8 +2527,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [],
+    "playlists": [
+      "美毒｜V系 / Visual Kei"
+    ]
   },
   {
     "id": "Fgaq46WouLg",
@@ -1785,7 +2551,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "TMExdm-zD3o",
@@ -1802,7 +2573,12 @@
       "トリックオアトリート"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "DaOYupj5sE8",
@@ -1818,7 +2594,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "WoAs0GYiIsE",
@@ -1835,7 +2616,12 @@
       "インスト"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "KSKbEl6QjhU",
@@ -1850,7 +2636,12 @@
       "アートコア"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "OHsA-EqmHhY",
@@ -1868,8 +2659,17 @@
       "偽善",
       "結末"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "E1moky0-68s",
@@ -1884,8 +2684,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "lFMejwLdfNo",
@@ -1902,8 +2711,17 @@
       "フェイクパーティ",
       "Fake Party"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "L-U9kys3aSM",
@@ -1919,8 +2737,17 @@
       "オリジナル楽曲",
       "愛してた"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "DYzGTbAvkcU",
@@ -1937,8 +2764,17 @@
       "Answerme",
       "偽善者"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "gVHBW_mAdNM",
@@ -1955,8 +2791,17 @@
       "失墜",
       "偽善"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "uz2JHMTffCM",
@@ -1971,8 +2816,17 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "wUPZXymtXPU",
@@ -1990,8 +2844,17 @@
       "偽善",
       "救い"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "SXuTf8EX_K8",
@@ -2008,8 +2871,17 @@
       "偽善",
       "救い"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "I_W8F-qRRYQ",
@@ -2024,8 +2896,17 @@
       "オリジナル楽曲",
       "裸の王様"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "27WowqZr_oo",
@@ -2040,8 +2921,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "lK9o16jcPCA",
@@ -2055,8 +2945,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "Lz9A_OPcxn4",
@@ -2069,8 +2968,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "rHa0F4zsJvA",
@@ -2083,8 +2991,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "dark",
+    "genres": [
+      "dark"
+    ],
+    "series": [
+      "偽りの正義、その結末"
+    ],
+    "playlists": [
+      "偽りの正義、その結末"
+    ]
   },
   {
     "id": "CTw7pkZOaRY",
@@ -2100,7 +3017,12 @@
       "アートコア"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "gNJRfPhWKjY",
@@ -2117,8 +3039,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "22yeN9H1xAU",
@@ -2132,7 +3063,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "5SH3MW9tEa8",
@@ -2148,8 +3084,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "6jmvEU2EzIE",
@@ -2166,8 +3111,17 @@
       "bloom",
       "Memory"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "Memory"
+    ],
+    "playlists": [
+      "Memory"
+    ]
   },
   {
     "id": "3NQfAtG37qc",
@@ -2183,7 +3137,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "Fq45SCLh2-Y",
@@ -2199,7 +3158,12 @@
       "犬スグル"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "EkZlS2qn5xE",
@@ -2213,8 +3177,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "8F-7lc8UtBs",
@@ -2227,8 +3198,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "IVnKX7gIBLQ",
@@ -2242,7 +3222,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "urzlcJjv344",
@@ -2258,7 +3243,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "OqnUOr_mI8U",
@@ -2275,7 +3265,12 @@
       "BGM"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "9l7V9QlKFc4",
@@ -2293,7 +3288,12 @@
       "インスト"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "wmD2QL3fSAA",
@@ -2309,7 +3309,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "c7ZDsTbHI3o",
@@ -2326,8 +3331,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "魔王を討伐しに行ったら"
+    ],
+    "playlists": [
+      "魔王を討伐しに行ったら、守ることしか知らない二人でした"
+    ]
   },
   {
     "id": "awAgPrupKhk",
@@ -2342,8 +3356,17 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "魔王を討伐しに行ったら"
+    ],
+    "playlists": [
+      "魔王を討伐しに行ったら、守ることしか知らない二人でした"
+    ]
   },
   {
     "id": "zznyXHq368Q",
@@ -2361,7 +3384,16 @@
       "BGM"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [
+      "魔王を討伐しに行ったら"
+    ],
+    "playlists": [
+      "魔王を討伐しに行ったら、守ることしか知らない二人でした"
+    ]
   },
   {
     "id": "YTRALNOp-5c",
@@ -2380,7 +3412,12 @@
       "アートコア"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "5fhvz_Fq7fM",
@@ -2398,7 +3435,12 @@
       "アートコア"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "QTC8yMgJ8Ps",
@@ -2417,7 +3459,12 @@
       "アートコア"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "As2XsStt66Q",
@@ -2434,7 +3481,12 @@
       "ゲームBGM"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "WQvS8K5KXAA",
@@ -2451,7 +3503,12 @@
       "アートコア"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "yqRi_NfLX3s",
@@ -2468,7 +3525,12 @@
       "インスト"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "I7-p7FU3FEQ",
@@ -2485,7 +3547,12 @@
       "オリジナル楽曲"
     ],
     "type": "instrumental",
-    "genre": "artcore"
+    "genre": "artcore",
+    "genres": [
+      "artcore"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "dsOqo_FThhA",
@@ -2501,7 +3568,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "SZ55XAbkW_k",
@@ -2516,8 +3588,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [],
+    "playlists": [
+      "美毒｜V系 / Visual Kei"
+    ]
   },
   {
     "id": "cNjxzn6rhtk",
@@ -2532,8 +3611,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [],
+    "playlists": [
+      "美毒｜V系 / Visual Kei"
+    ]
   },
   {
     "id": "cF1CuQZaeik",
@@ -2548,8 +3634,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "6s4UaXYJC1s",
@@ -2564,8 +3657,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "n9X7Ke1xQ4I",
@@ -2580,8 +3680,17 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "erTidIv3KAY",
@@ -2596,8 +3705,15 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "h78yLhL1PSU",
@@ -2612,8 +3728,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "U2a_WfIR0xQ",
@@ -2628,8 +3753,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "Memory"
+    ],
+    "playlists": [
+      "Memory"
+    ]
   },
   {
     "id": "Xv6ESakd6eI",
@@ -2644,8 +3778,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "novelty",
+    "genres": [
+      "novelty"
+    ],
+    "series": [
+      "作者を信じるな"
+    ],
+    "playlists": [
+      "作者を信じるな"
+    ]
   },
   {
     "id": "XYTkGmpT5h0",
@@ -2661,7 +3804,12 @@
       "オリジナルソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "yCIP6Bf3gb0",
@@ -2677,7 +3825,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "yxxmdvcR6RM",
@@ -2692,8 +3845,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "Memory"
+    ],
+    "playlists": [
+      "Memory"
+    ]
   },
   {
     "id": "WW9q9KjOdj8",
@@ -2708,8 +3870,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "CpXcvevDd0Q",
@@ -2724,8 +3893,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "KteGz7nYxJM",
@@ -2740,8 +3918,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "V3dvHA-zKcw",
@@ -2757,8 +3944,17 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "novelty",
+    "genres": [
+      "novelty"
+    ],
+    "series": [
+      "作者を信じるな"
+    ],
+    "playlists": [
+      "作者を信じるな"
+    ]
   },
   {
     "id": "IBKHkapKw8A",
@@ -2774,8 +3970,17 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "novelty",
+    "genres": [
+      "novelty"
+    ],
+    "series": [
+      "作者を信じるな"
+    ],
+    "playlists": [
+      "作者を信じるな"
+    ]
   },
   {
     "id": "YLs0O3rmR4Q",
@@ -2790,8 +3995,17 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "novelty",
+    "genres": [
+      "novelty"
+    ],
+    "series": [
+      "作者を信じるな"
+    ],
+    "playlists": [
+      "作者を信じるな"
+    ]
   },
   {
     "id": "_X-HYysDdnQ",
@@ -2808,8 +4022,17 @@
       "オリジナルソング",
       "コラボ"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "ラベ場所MV"
+    ],
+    "playlists": [
+      "ラベ場所MV"
+    ]
   },
   {
     "id": "VCSRODC8n-0",
@@ -2825,8 +4048,18 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [
+      "Memory"
+    ],
+    "playlists": [
+      "Memory",
+      "美毒｜V系 / Visual Kei"
+    ]
   },
   {
     "id": "nm77fsVn_oo",
@@ -2843,7 +4076,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "YSNNHmDCYUg",
@@ -2858,8 +4096,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "NOvJ4cxZ464",
@@ -2874,8 +4121,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "b7QfD5HhDzg",
@@ -2890,8 +4146,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "Memory"
+    ],
+    "playlists": [
+      "Memory"
+    ]
   },
   {
     "id": "L99CxZWSMZA",
@@ -2907,7 +4172,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "_MjADYut2Gc",
@@ -2922,8 +4192,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "Memory"
+    ],
+    "playlists": [
+      "Memory"
+    ]
   },
   {
     "id": "jq-uN-za5u4",
@@ -2938,8 +4217,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "Memory"
+    ],
+    "playlists": [
+      "Memory"
+    ]
   },
   {
     "id": "LDffybdev_8",
@@ -2954,8 +4242,20 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "novelty",
+    "genres": [
+      "comedy",
+      "novelty"
+    ],
+    "series": [
+      "ラベ場所劇場",
+      "作者を信じるな"
+    ],
+    "playlists": [
+      "ラベ場所劇場",
+      "作者を信じるな"
+    ]
   },
   {
     "id": "tPxsktou6bk",
@@ -2970,8 +4270,20 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "novelty",
+    "genres": [
+      "comedy",
+      "novelty"
+    ],
+    "series": [
+      "ラベ場所劇場",
+      "作者を信じるな"
+    ],
+    "playlists": [
+      "ラベ場所劇場",
+      "作者を信じるな"
+    ]
   },
   {
     "id": "2cNz2wEG2KQ",
@@ -2986,8 +4298,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "4uDBGOl0_tk",
@@ -3002,8 +4323,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "Jo2koWYZnvc",
@@ -3018,8 +4346,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "hZs3lFZN3Bg",
@@ -3034,8 +4371,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "8AeG4WyDO0U",
@@ -3050,8 +4396,19 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場",
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "ラベ場所劇場",
+      "朔望"
+    ]
   },
   {
     "id": "RatCLiKv7S4",
@@ -3067,7 +4424,12 @@
       "オリジナルソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "xHaXwFTpwc4",
@@ -3082,8 +4444,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "-lOw6qql5Rs",
@@ -3098,8 +4469,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "zUlAweU2-38",
@@ -3114,8 +4494,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "ラベ場所MV"
+    ],
+    "playlists": [
+      "ラベ場所MV"
+    ]
   },
   {
     "id": "K1qeyq2sg3A",
@@ -3130,8 +4519,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "zQz24PrPh8Q",
@@ -3146,8 +4544,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [],
+    "playlists": [
+      "美毒｜V系 / Visual Kei"
+    ]
   },
   {
     "id": "5amkcSzx0Go",
@@ -3164,8 +4569,19 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場",
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "ラベ場所劇場",
+      "朔望"
+    ]
   },
   {
     "id": "8BK9qaleSOM",
@@ -3180,8 +4596,19 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場",
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "ラベ場所劇場",
+      "朔望"
+    ]
   },
   {
     "id": "QaBpnyDxASw",
@@ -3197,7 +4624,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "KQcQAcnQxlQ",
@@ -3213,7 +4645,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "4WuwN_iZBrE",
@@ -3228,8 +4665,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "eBUD2932DlU",
@@ -3244,8 +4690,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "aKRGtmfjeho",
@@ -3260,8 +4715,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "alSYsYAgDyI",
@@ -3276,8 +4738,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "ApR9EQnn_U8",
@@ -3293,7 +4762,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "UA28mEC6ziY",
@@ -3309,7 +4783,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "fXPW304E4CM",
@@ -3324,8 +4803,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "yFWSZMOWumk",
@@ -3340,8 +4826,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "Y8--WblMtio",
@@ -3356,8 +4851,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "kvpRo8XEra0",
@@ -3372,8 +4874,15 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [],
+    "playlists": [
+      "和ノ彩"
+    ]
   },
   {
     "id": "YRS7oA6NMVQ",
@@ -3388,8 +4897,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "iR1lBZRpn5E",
@@ -3404,8 +4922,18 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "和ノ彩",
+      "朔望"
+    ]
   },
   {
     "id": "aEEIayhDgHc",
@@ -3420,8 +4948,18 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "japanese",
+    "genres": [
+      "japanese"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "和ノ彩",
+      "朔望"
+    ]
   },
   {
     "id": "87Zfb3C7PAw",
@@ -3436,8 +4974,17 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "sxfKvcp6tWw",
@@ -3452,8 +4999,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "rWKCFHxfF3E",
@@ -3469,7 +5025,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "6eoo8gS5XzE",
@@ -3485,7 +5046,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "-TSPhHflihk",
@@ -3500,8 +5066,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "KutlHtJo_so",
@@ -3517,7 +5092,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "cMR7schm3G0",
@@ -3533,7 +5113,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "yErsZKIOWqU",
@@ -3549,7 +5134,12 @@
       "猫トワ"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "mD5uuNCuVI8",
@@ -3566,7 +5156,12 @@
       "オリジナル楽曲"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "VImtLLK1BWM",
@@ -3580,8 +5175,18 @@
       "オリジナル楽曲",
       "オリジナルソング"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "vkei",
+    "genres": [
+      "vkei"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望",
+      "美毒｜V系 / Visual Kei"
+    ]
   },
   {
     "id": "sxHwo0LWOCc",
@@ -3595,8 +5200,17 @@
       "オリジナルソング",
       "オリジナル楽曲"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "L5QQ64m-jv0",
@@ -3611,7 +5225,12 @@
       "オリジナルソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "g4236MQZeuU",
@@ -3629,8 +5248,17 @@
       "猫トワ",
       "ポムるん"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場"
+    ],
+    "playlists": [
+      "ラベ場所劇場"
+    ]
   },
   {
     "id": "i3mzPp-WGwE",
@@ -3647,8 +5275,17 @@
       "ラブソング",
       "遠距離恋愛"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "ラベ場所MV"
+    ],
+    "playlists": [
+      "ラベ場所MV"
+    ]
   },
   {
     "id": "NkZ4YQom9yc",
@@ -3665,7 +5302,12 @@
       "遠距離恋愛"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "BWzyrNhuNvI",
@@ -3682,7 +5324,12 @@
       "ラベンダー畑帰る場所"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "CUvO172MfMk",
@@ -3699,7 +5346,12 @@
       "ラベンダー畑帰る場所"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "wlNjtW_EDqo",
@@ -3717,7 +5369,12 @@
       "テーマソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "E3FMQFqaDL8",
@@ -3734,7 +5391,12 @@
       "君色アメジスト"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "R29PicvQ9iI",
@@ -3752,7 +5414,12 @@
       "テーマソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "omEvo7TG0Og",
@@ -3770,7 +5437,12 @@
       "ラベンダー畑、帰る場所"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "oFNA24AYih4",
@@ -3788,8 +5460,17 @@
       "キャラソン",
       "ありがとうを君へ"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "rpZrEerxBKo",
@@ -3806,7 +5487,12 @@
       "テーマソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "ZKtd3rfY3AY",
@@ -3825,7 +5511,12 @@
       "ずるい"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "-zhAlOMY-9s",
@@ -3841,8 +5532,17 @@
       "ラブソング",
       "ただ、隣で。"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "朔望"
+    ]
   },
   {
     "id": "n5Y9KvXgOKA",
@@ -3862,7 +5562,12 @@
       "ウエディングソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   },
   {
     "id": "8sk5c-CRg04",
@@ -3877,8 +5582,19 @@
       "オリジナル楽曲",
       "猪突猛進Girl"
     ],
-    "type": "unknown",
-    "genre": "unknown"
+    "type": "vocal",
+    "genre": "comedy",
+    "genres": [
+      "comedy"
+    ],
+    "series": [
+      "ラベ場所劇場",
+      "朔望・対曲"
+    ],
+    "playlists": [
+      "ラベ場所劇場",
+      "朔望"
+    ]
   },
   {
     "id": "JTbdIvveUXI",
@@ -3897,6 +5613,11 @@
       "オリジナルソング"
     ],
     "type": "unknown",
-    "genre": "unknown"
+    "genre": "unknown",
+    "genres": [
+      "unknown"
+    ],
+    "series": [],
+    "playlists": []
   }
 ]
