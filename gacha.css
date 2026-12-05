@@ -64,6 +64,7 @@ select {
 #gacha-machine {
   position: relative;
   width: 220px;
+  max-width: 100%;
   height: 280px;
   margin: 25px auto;
   border: 5px solid #d8b975;
@@ -117,6 +118,8 @@ button:disabled {
 
 #result {
   margin-top: 20px;
+  scroll-margin-top: 20px;
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -132,7 +135,10 @@ img {
   margin-top: 15px;
 }
 
-#collection-list,
+#status {
+  color: #e7c98b;
+}
+
 #favorite-list {
   display: grid;
   grid-template-columns: repeat(
@@ -153,8 +159,194 @@ img {
   font-size: 13px;
 }
 
-#status {
+.song-card small {
+  display: block;
+  color: #d5bfdc;
+  font-size: 11px;
+}
+
+.subtitle {
+  color: #bba0cc;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: -12px;
+}
+
+.collection-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+#collection-count {
+  color: #f5d99b;
+  font-weight: bold;
+}
+
+#collection-percent {
   color: #e7c98b;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.progress-track {
+  height: 10px;
+  background: #15101e;
+  border: 1px solid #715687;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+#progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #b08bd3,
+    #f5d99b
+  );
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+#collection-filter {
+  margin-bottom: 18px;
+}
+
+#collection-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.collection-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 7px;
+  border-radius: 12px;
+  border: 1px solid #d8b975;
+  background: linear-gradient(
+    145deg,
+    #503664,
+    #261b33
+  );
+  overflow: hidden;
+}
+
+.collection-card.locked {
+  background: #211c2b;
+  border-color: #54465e;
+}
+
+.card-number {
+  font-size: 10px;
+  color: #e7c98b;
+  letter-spacing: 1px;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+.locked .card-number {
+  color: #8d8197;
+}
+
+.card-art {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #15101e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.locked-art {
+  flex-direction: column;
+  background: linear-gradient(
+    145deg,
+    #332a40,
+    #191520
+  );
+  color: #776981;
+}
+
+.secret-mark {
+  font-size: 42px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.lock-mark {
+  font-size: 15px;
+}
+
+.card-title {
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.card-state {
+  color: #d9c18d;
+  font-size: 10px;
+  margin-top: auto;
+}
+
+.locked .card-state {
+  color: #9c8ca6;
+}
+
+.collection-card button {
+  padding: 7px 3px;
+  font-size: 11px;
+  width: 100%;
+  margin: 7px 0 0;
+}
+
+.card-heart {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  color: #ff8eb8;
+  font-size: 13px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.pagination button {
+  font-size: 13px;
+  padding: 9px 15px;
+}
+
+#page-info {
+  font-size: 13px;
+  color: #e7c98b;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  color: #b6a3c5;
+  font-size: 14px;
+  padding: 15px 0;
 }
 
 footer {
@@ -174,5 +366,42 @@ footer {
   }
   50% {
     transform: rotate(3deg);
+  }
+}
+
+@media (max-width: 600px) {
+  #collection-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  #collection {
+    padding: 14px;
+  }
+
+  .collection-card {
+    padding: 5px;
+  }
+
+  .card-title {
+    font-size: 10px;
+  }
+
+  .secret-mark {
+    font-size: 34px;
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    animation: none;
+  }
+
+  #progress-fill {
+    transition: none;
   }
 }
