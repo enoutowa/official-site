@@ -31,16 +31,27 @@ function save() {
 }
 
 function classify(song) {
+  if (
+    song.type === "instrumental" ||
+    song.type === "vocal"
+  ) {
+    return song.type;
+  }
+
   const text = [
     song.title,
     ...(song.tags || [])
   ].join(" ").toLowerCase();
 
-  if (/フリーbgm|インスト|instrumental|off vocal|オフボーカル/.test(text)) {
+  if (
+    /フリーbgm|インスト|instrumental|off vocal|オフボーカル/.test(text)
+  ) {
     return "instrumental";
   }
 
-  if (/ボカロ|vocaloid|歌って|歌詞|歌唱|vocal|歌あり/.test(text)) {
+  if (
+    /ボカロ|vocaloid|歌って|歌詞|歌唱|vocal|歌あり/.test(text)
+  ) {
     return "vocal";
   }
 
@@ -53,8 +64,29 @@ function genres(song) {
     ...(song.tags || [])
   ].join(" ").toLowerCase();
 
+  const result = new Set();
+
+  const genreMap = {
+    artcore: "アートコア",
+    bgm: "BGM",
+    vkei: "V系",
+    vocaloid: "ボカロ",
+    rock: "ロック",
+    metal: "メタル",
+    pop: "ポップ",
+    ballad: "バラード",
+    cinematic: "シネマティック",
+    japanese: "和風",
+    denpa: "電波",
+    edm: "EDM"
+  };
+
+  if (genreMap[song.genre]) {
+    result.add(genreMap[song.genre]);
+  }
+
   const rules = [
-    ["V系", /v系|ヴィジュアル系|visual kei/],
+    ["V系", /v系|ヴィジュアル系|ビジュアル系|visual kei/],
     ["ボカロ", /ボカロ|vocaloid/],
     ["ロック", /ロック|rock/],
     ["メタル", /メタル|metal/],
@@ -68,11 +100,29 @@ function genres(song) {
     ["BGM", /bgm/]
   ];
 
-  const result = rules
-    .filter(rule => rule[1].test(text))
-    .map(rule => rule[0]);
+  for (const [name, pattern] of rules) {
+    if (pattern.test(text)) {
+      result.add(name);
+    }
+  }
 
-  return result.length ? result : ["未分類"];
+  return result.size
+    ? [...result]
+    : ["未分類"];
+}
+
+function typeLabel(song) {
+  const type = classify(song);
+
+  if (type === "instrumental") {
+    return "インスト";
+  }
+
+  if (type === "vocal") {
+    return "歌あり";
+  }
+
+  return "楽曲タイプ未分類";
 }
 
 function makeCard(song) {
@@ -87,11 +137,16 @@ function makeCard(song) {
   const title = document.createElement("p");
   title.textContent = song.title;
 
+  const info = document.createElement("small");
+  info.textContent =
+    typeLabel(song) + " / " +
+    genres(song).join(" / ");
+
   const button = document.createElement("button");
   button.textContent = "聴く";
   button.onclick = () => showSong(song, true);
 
-  card.append(img, title, button);
+  card.append(img, title, info, button);
   return card;
 }
 
@@ -104,7 +159,9 @@ function showSong(song, scroll = false) {
   title.textContent = song.title;
 
   const info = document.createElement("p");
-  info.textContent = genres(song).join(" / ");
+  info.textContent =
+    typeLabel(song) + " / " +
+    genres(song).join(" / ");
 
   $("result").append(title, info);
 
@@ -115,13 +172,16 @@ function showSong(song, scroll = false) {
     encodeURIComponent(song.id);
 
   player.title = song.title;
+
   player.allow =
     "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
   player.allowFullscreen = true;
 
   $("player").replaceChildren(player);
 
   $("favorite-button").hidden = false;
+
   updateFavoriteButton();
 
   if (scroll) {
@@ -150,7 +210,8 @@ function renderLists() {
   );
 
   $("collection-count").textContent =
-    owned.length + " / " + songs.length + " 曲獲得";
+    owned.length + " / " +
+    songs.length + " 曲獲得";
 
   for (const song of owned) {
     $("collection-list").append(makeCard(song));
@@ -186,7 +247,33 @@ function dailySong() {
   );
 }
 
+function setupTypes() {
+  $("song-type").replaceChildren();
+
+  const options = [
+    ["all", "すべての楽曲"],
+    ["vocal", "歌あり"],
+    ["instrumental", "インスト・歌なし"],
+    ["unknown", "未分類"]
+  ];
+
+  for (const [value, label] of options) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    $("song-type").append(option);
+  }
+}
+
 function setupGenres() {
+  $("genre").replaceChildren();
+
+  const all = document.createElement("option");
+  all.value = "all";
+  all.textContent = "すべてのジャンル";
+
+  $("genre").append(all);
+
   const names = [...new Set(
     songs.flatMap(song => genres(song))
   )].sort();
@@ -199,17 +286,33 @@ function setupGenres() {
   }
 }
 
-function draw() {
+function getPool() {
   const type = $("song-type").value;
   const genre = $("genre").value;
 
-  const pool = songs.filter(song => {
+  return songs.filter(song => {
     return (
-      type === "all" || classify(song) === type
+      type === "all" ||
+      classify(song) === type
     ) && (
-      genre === "all" || genres(song).includes(genre)
+      genre === "all" ||
+      genres(song).includes(genre)
     );
   });
+}
+
+function updatePoolCount() {
+  const count = getPool().length;
+
+  $("status").textContent = count
+    ? count + " 曲から抽選できます！"
+    : "該当する楽曲がありません";
+
+  $("draw-button").disabled = count === 0;
+}
+
+function draw() {
+  const pool = getPool();
 
   if (!pool.length) {
     $("status").textContent =
@@ -218,6 +321,9 @@ function draw() {
   }
 
   $("draw-button").disabled = true;
+  $("song-type").disabled = true;
+  $("genre").disabled = true;
+
   $("status").textContent = "抽選中……";
   $("gacha-machine").classList.add("shake");
 
@@ -243,10 +349,15 @@ function draw() {
     renderLists();
 
     $("draw-button").disabled = false;
+    $("song-type").disabled = false;
+    $("genre").disabled = false;
   }, 900);
 }
 
 $("draw-button").onclick = draw;
+
+$("song-type").onchange = updatePoolCount;
+$("genre").onchange = updatePoolCount;
 
 $("favorite-button").onclick = () => {
   if (!current) return;
@@ -264,21 +375,49 @@ $("favorite-button").onclick = () => {
   renderLists();
 };
 
+async function fetchSongs() {
+  const sources = [
+    "https://raw.githubusercontent.com/enoutowa/official-site/main/gacha-videos.json",
+    "gacha-videos.json"
+  ];
+
+  for (const url of sources) {
+    try {
+      const response = await fetch(
+        url,
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) {
+        throw new Error("Load failed");
+      }
+
+      const data = await response.json();
+
+      if (!Array.isArray(data) || !data.length) {
+        throw new Error("Invalid data");
+      }
+
+      return data;
+
+    } catch (error) {
+      console.warn("Data source failed:", error);
+    }
+  }
+
+  throw new Error("All data sources failed");
+}
+
 async function init() {
   $("draw-button").disabled = true;
-  $("status").textContent = "楽曲読み込み中……";
+  $("song-type").disabled = true;
+  $("genre").disabled = true;
+
+  $("status").textContent =
+    "楽曲読み込み中……";
 
   try {
-    const response = await fetch(
-      "gacha-videos.json",
-      { cache: "no-store" }
-    );
-
-    if (!response.ok) {
-      throw new Error("Load failed");
-    }
-
-    const data = await response.json();
+    const data = await fetchSongs();
 
     songs = data.filter(song => {
       const text = [
@@ -293,14 +432,15 @@ async function init() {
       throw new Error("No songs");
     }
 
+    setupTypes();
     setupGenres();
     dailySong();
     renderLists();
 
-    $("status").textContent =
-      songs.length + " 曲から抽選できます！";
+    $("song-type").disabled = false;
+    $("genre").disabled = false;
 
-    $("draw-button").disabled = false;
+    updatePoolCount();
 
   } catch (error) {
     $("status").textContent =
