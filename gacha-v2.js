@@ -3592,3 +3592,16 @@ document.head.append(settingsSizeFix);
 if (songs.length) {
   renderLists();
 }
+
+// ===== 設定ボタンのサイズ調整 V26 =====
+
+const settingsFinalStyle = element("style");
+
+settingsFinalStyle.textContent = `
+body .gacha-nav #settings-button img {
+  transform: scale(1.03, .83) !important;
+  transform-origin: center !important;
+}
+`;
+
+document.head.append(settingsFinalStyle);
