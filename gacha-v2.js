@@ -2825,3 +2825,164 @@ if (songs.length) {
   renderCollection();
   updatePoolCount();
 }
+// ===== 楽曲カード最終デザイン =====
+
+const royalCardFont = element("link");
+
+royalCardFont.rel = "stylesheet";
+royalCardFont.href =
+  "https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap";
+
+document.head.append(royalCardFont);
+
+const royalCardStyle = element("style");
+
+royalCardStyle.textContent = `
+.visual-card {
+  container-type: inline-size;
+}
+
+.visual-card .visual-card-title,
+#card-modal .visual-card-title {
+  position: absolute !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  left: 15% !important;
+  top: 72% !important;
+  width: 70% !important;
+  height: 8% !important;
+  padding: 0 2% !important;
+
+  font-family:
+    "Noto Serif JP",
+    "Yu Mincho",
+    serif !important;
+
+  font-size: var(--royal-title-size, 4.8cqw) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+
+  color: #392448 !important;
+
+  text-shadow:
+    0 1px 1px #fff5d8 !important;
+
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+.visual-card .royal-thumbnail {
+  position: absolute;
+  left: 12%;
+  top: 33%;
+  width: 76%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.visual-card .royal-thumbnail img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+}
+`;
+
+document.head.append(royalCardStyle);
+
+const previousRoyalCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = previousRoyalCard(song, locked);
+
+  if (locked) return card;
+
+  let title = card.querySelector(
+    ".visual-card-title"
+  );
+
+  if (!title) {
+    title = element(
+      "div",
+      "visual-card-title"
+    );
+
+    card.append(title);
+  }
+
+  // 曲名を省略せず表示
+
+  title.textContent = song.title;
+  title.classList.remove("long-title");
+
+  const length = [...song.title].length;
+
+  const size =
+    length <= 10 ? 5 :
+    length <= 18 ? 4.5 :
+    length <= 26 ? 3.8 :
+    length <= 40 ? 3.2 :
+    2.6;
+
+  title.style.setProperty(
+    "--royal-title-size",
+    size + "cqw"
+  );
+
+  // サムネイルを16:9で表示
+
+  const art = card.querySelector("img");
+
+  if (art) {
+    const frame = element(
+      "div",
+      "royal-thumbnail"
+    );
+
+    art.before(frame);
+    frame.append(art);
+
+    art.style.cssText = "";
+
+    art.src =
+      "https://i.ytimg.com/vi/" +
+      encodeURIComponent(song.id) +
+      "/maxresdefault.jpg";
+
+    art.onerror = () => {
+      art.onerror = null;
+
+      art.src = song.thumbnail ||
+        "https://i.ytimg.com/vi/" +
+        encodeURIComponent(song.id) +
+        "/hqdefault.jpg";
+    };
+
+    art.onload = () => {
+      if (art.naturalWidth <= 120) {
+        art.onload = null;
+
+        art.src = song.thumbnail ||
+          "https://i.ytimg.com/vi/" +
+          encodeURIComponent(song.id) +
+          "/hqdefault.jpg";
+      }
+    };
+  }
+
+  return card;
+};
+
+if (songs.length) {
+  renderLists();
+}
