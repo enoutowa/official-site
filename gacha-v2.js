@@ -10,6 +10,8 @@ const ASSET = "images/gacha/";
 const PAGE_SIZE = 6;
 const REQUIRED_PERCENT = 80;
 
+const kingdomMode = location.origin === "https://enou-towa-gacha.miyu-run-0220.workers.dev";
+let kingdomReady = false;
 let songs = [];
 let current = null;
 let drawing = false;
@@ -68,6 +70,7 @@ let settings = {
 
 function save() {
   try {
+    if (kingdomMode) { localStorage.setItem("towa-settings", JSON.stringify(settings)); return; }
     localStorage.setItem("towa-collection", JSON.stringify(collection));
     localStorage.setItem("towa-favorites", JSON.stringify(favorites));
     localStorage.setItem("towa-history", JSON.stringify(drawHistory));
@@ -936,6 +939,7 @@ function recordListeningDay() {
 }
 
 function completeSong(song) {
+  if (kingdomMode) return; // 正式獲得は次段階でサーバー検証を追加
   if (!isPending(song)) return;
 
   const oldRank = getRank();
@@ -2143,11 +2147,16 @@ async function draw(count = 1) {
     await wait(900);
 
     const results = [];
-
+    let serverIds = null;
+    if (kingdomMode) {
+      if (!kingdomReady) throw new Error("Login required");
+      const response = await fetch("/api/gacha/draw", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({count,pool:pool.map(s=>s.id)})});
+      if (!response.ok) throw new Error("Server draw failed");
+      serverIds = (await response.json()).ids;
+    }
     for (let i = 0; i < count; i++) {
-      const song = pool[
-        Math.floor(Math.random() * pool.length)
-      ];
+      const song = serverIds ? pool.find(s=>s.id===serverIds[i]) : pool[Math.floor(Math.random()*pool.length)];
+      if (!song) throw new Error("Catalog mismatch");
 
       results.push(acquire(song));
     }
@@ -2334,6 +2343,18 @@ async function init() {
     "楽曲読み込み中……";
 
   try {
+    if (kingdomMode) {
+      const response = await fetch("/api/gacha/state", {cache:"no-store"});
+      if (response.status === 401) { location.replace("/"); return; }
+      if (!response.ok) throw new Error("Account load failed");
+      const state = await response.json();
+      collection=state.collection; owned=state.owned; drawHistory=state.history;
+      favorites=[]; unlockedTitles=[]; listeningDays=[]; listening={};
+      kingdomReady=true;
+      const notice=element("p","",state.name+" さん｜住民連携テスト：抽選・未視聴カード保存のみ。正式獲得・お気に入り同期は準備中。");
+      const link=element("a","","住民証へ戻る"); link.href="/";
+      notice.append(document.createTextNode(" "),link); $("status").before(notice);
+    }
     const data = await fetchSongs();
 
     songs = [...new Map(
