@@ -938,8 +938,8 @@ function recordListeningDay() {
   }
 }
 
-function completeSong(song) {
-  if (kingdomMode) return; // 正式獲得は次段階でサーバー検証を追加
+function completeSong(song, verified = false) {
+  if (kingdomMode && !verified) return;
   if (!isPending(song)) return;
 
   const oldRank = getRank();
@@ -1029,6 +1029,27 @@ function loadYouTubeAPI() {
   return youtubePromise;
 }
 
+let serverPlayback = null;
+let serverBusy = false;
+let serverLast = 0;
+async function sampleServer(song, position, state, rate) {
+  if (state !== 1 || rate !== 1) { serverPlayback = null; return; }
+  if (serverBusy || performance.now() - serverLast < 5000 && serverPlayback) return;
+  const generation = playerToken;
+  const previous = serverPlayback;
+  serverBusy = true; serverLast = performance.now();
+  try {
+    const response = await fetch('/api/playback', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:song.id,position,start:!previous,token:previous?.token})});
+    if (!response.ok) { serverPlayback=null; return; }
+    const data=await response.json();
+    if (generation !== playerToken || current?.id !== song.id || player?.getPlayerState() !== 1 || player?.getPlaybackRate() !== 1 || (previous && serverPlayback !== previous)) return;
+    serverPlayback={token:data.token};
+    listening[song.id]={duration:data.duration,ranges:data.ranges};
+    if(data.owned) completeSong(song,true);
+    updateModalProgress();
+  } catch { serverPlayback=null; } finally { serverBusy=false; }
+}
+
 function samplePlayback() {
   if (!player || !current || !playerReady) {
     lastSample = null;
@@ -1041,6 +1062,7 @@ function samplePlayback() {
     const state = player.getPlayerState();
     const rate = player.getPlaybackRate() || 1;
     const now = performance.now();
+    if (kingdomMode) { if (Number.isFinite(position)) void sampleServer(current, position, state, rate); return; }
 
     if (
       !Number.isFinite(duration) ||
@@ -1097,6 +1119,7 @@ function samplePlayback() {
 }
 
 function stopPlayer() {
+  serverPlayback = null;
   playerToken++;
 
   if (playerTimer) {
@@ -1488,6 +1511,7 @@ async function showSong(song, trigger = null) {
         },
 
         onPlaybackRateChange: () => {
+          serverPlayback = null;
           lastSample = null;
         },
 
@@ -2351,7 +2375,7 @@ async function init() {
       collection=state.collection; owned=state.owned; drawHistory=state.history;
       favorites=[]; unlockedTitles=[]; listeningDays=[]; listening={};
       kingdomReady=true;
-      const notice=element("p","",state.name+" さん｜住民連携テスト：抽選・未視聴カード保存のみ。正式獲得・お気に入り同期は準備中。");
+      const notice=element("p","",state.name+" さん｜住民連携テスト：通常速度で80％視聴すると正式獲得。お気に入り同期は準備中。");
       const link=element("a","","住民証へ戻る"); link.href="/";
       notice.append(document.createTextNode(" "),link); $("status").before(notice);
     }
