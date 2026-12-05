@@ -2986,3 +2986,432 @@ makeVisualCard = function(song, locked = false) {
 if (songs.length) {
   renderLists();
 }
+// ===== 鴛鴦王国・爵位と特殊称号の画像実装 =====
+
+const RANK_IMAGES = [
+  "rank-traveler.png",
+  "rank-resident.png",
+  "rank-knight.png",
+  "rank-baron.png",
+  "rank-viscount.png",
+  "rank-count.png",
+  "rank-marquis.png",
+  "rank-duke.png",
+  "rank-aide.png"
+];
+
+RANKS.forEach((rank, index) => {
+  rank.image = RANK_IMAGES[index];
+});
+
+TITLES.forEach(title => {
+  title.image = "title-" + title.id + ".png";
+});
+
+function royalEmblem(file, name, fallback) {
+  const img = image(file, name);
+
+  img.className = "royal-emblem-image";
+
+  img.onerror = () => {
+    img.replaceWith(
+      element("span", "", fallback || "♪")
+    );
+  };
+
+  return img;
+}
+
+// ===== 現在の爵位 =====
+
+const previousRenderKingdom = renderKingdom;
+
+renderKingdom = function() {
+  previousRenderKingdom();
+
+  const rank = getRank();
+
+  $("rank-emblem").replaceChildren(
+    royalEmblem(
+      rank.image,
+      rank.name,
+      rank.icon
+    )
+  );
+};
+
+const kingdomHeading =
+  $("kingdom").querySelector("h2");
+
+if (kingdomHeading) {
+  const banner = image(
+    "rank-banner.png",
+    "鴛鴦王国"
+  );
+
+  banner.className = "royal-section-banner";
+
+  banner.onload = () => {
+    kingdomHeading.replaceChildren(banner);
+  };
+}
+
+// ===== 特殊称号一覧 =====
+
+renderTitles = function() {
+  $("title-count").textContent =
+    unlockedTitles.length +
+    " / " + TITLES.length + " 個解放";
+
+  renderPage(
+    "title",
+    "title-list",
+    TITLES,
+    title => {
+      const unlocked =
+        unlockedTitles.includes(title.id);
+
+      const card = element(
+        "div",
+        "title-card " +
+        (unlocked ? "unlocked" : "locked")
+      );
+
+      const emblem = element(
+        "div",
+        "title-emblem"
+      );
+
+      emblem.append(
+        royalEmblem(
+          title.image,
+          title.name,
+          title.icon
+        )
+      );
+
+      card.append(
+        emblem,
+        element(
+          "p",
+          "title-name",
+          title.name
+        ),
+        element(
+          "p",
+          "title-description",
+          title.description
+        ),
+        element(
+          "p",
+          "title-state",
+          unlocked ? "解放済み" : "未解放"
+        )
+      );
+
+      return card;
+    },
+    "称号はまだありません"
+  );
+
+  $("titles").hidden = false;
+};
+
+renderers.title = renderTitles;
+
+// ===== 爵位・称号獲得演出 =====
+
+const previousShowAchievement =
+  showNextAchievement;
+
+showNextAchievement = function() {
+  const item = achievementQueue[0];
+  const overlay = $("achievement-overlay");
+
+  overlay.classList.remove(
+    "royal-rank-up",
+    "royal-title-up"
+  );
+
+  previousShowAchievement();
+
+  if (!item) return;
+
+  if (item.type === "RANK UP") {
+    const rank = RANKS.find(
+      rank => rank.name === item.name
+    );
+
+    overlay.classList.add("royal-rank-up");
+
+    if (rank) {
+      $("achievement-emblem").replaceChildren(
+        royalEmblem(
+          rank.image,
+          rank.name,
+          rank.icon
+        )
+      );
+    }
+
+    const logo = image(
+      "rank-up-logo.png",
+      "爵位昇格！"
+    );
+
+    logo.className = "royal-rank-up-logo";
+
+    logo.onload = () => {
+      if (
+        !overlay.hidden &&
+        overlay.classList.contains("royal-rank-up") &&
+        $("achievement-name").textContent === item.name
+      ) {
+        $("achievement-heading").replaceChildren(
+          logo
+        );
+      }
+    };
+  }
+
+  if (item.type === "TITLE UNLOCKED") {
+    const title = TITLES.find(
+      title => title.name === item.name
+    );
+
+    overlay.classList.add("royal-title-up");
+
+    if (title) {
+      $("achievement-emblem").replaceChildren(
+        royalEmblem(
+          title.image,
+          title.name,
+          title.icon
+        )
+      );
+    }
+  }
+};
+
+$("achievement-close").onclick =
+  showNextAchievement;
+
+// ===== 10連カードの高さ統一 =====
+
+const previousDrawResult = makeDrawResult;
+
+makeDrawResult = function(entry) {
+  const card = previousDrawResult(entry);
+
+  if (!entry.isNew) {
+    const slot = card.firstElementChild;
+
+    if (slot) {
+      slot.replaceChildren();
+    }
+  }
+
+  return card;
+};
+
+// ===== デザイン =====
+
+const kingdomImageStyle = element("style");
+
+kingdomImageStyle.textContent = `
+.royal-section-banner {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+}
+
+#rank-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  max-width: 80%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 8px auto 12px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.royal-emblem-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: auto;
+}
+
+#rank-emblem .royal-emblem-image {
+  filter:
+    drop-shadow(0 0 12px #e4b85c66);
+}
+
+#title-list {
+  align-items: stretch;
+}
+
+.title-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  text-align: center;
+}
+
+.title-emblem {
+  width: 100%;
+  max-width: 145px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 5px auto 10px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.title-card.locked .royal-emblem-image {
+  filter: grayscale(1) brightness(.45);
+  opacity: .65;
+}
+
+.title-card.unlocked .royal-emblem-image {
+  filter:
+    drop-shadow(0 0 8px #edc16a77);
+  opacity: 1;
+}
+
+.title-card .title-name {
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-card .title-state {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.title-card.unlocked .title-state {
+  color: #f5d99b;
+}
+
+#achievement-overlay.royal-rank-up {
+  background:
+    linear-gradient(
+      #160d2688,
+      #160d2688
+    ),
+    url("images/gacha/rank-up-background.png")
+    center / cover no-repeat;
+}
+
+#achievement-overlay .achievement-content {
+  box-sizing: border-box;
+  text-align: center;
+  margin: auto;
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+.royal-rank-up-logo {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: auto;
+}
+
+#achievement-overlay.royal-rank-up
+#achievement-emblem,
+#achievement-overlay.royal-title-up
+#achievement-emblem {
+  width: 190px;
+  max-width: 75%;
+  height: auto;
+  aspect-ratio: 1;
+  background: none;
+  border: none;
+  box-shadow: none;
+  margin: 15px auto;
+  animation: royalEmblemReveal .8s ease-out both;
+}
+
+#achievement-emblem .royal-emblem-image {
+  filter:
+    drop-shadow(0 0 15px #ffd78099);
+}
+
+@keyframes royalEmblemReveal {
+  0% {
+    opacity: 0;
+    transform: scale(.45);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#achievement-close {
+  display: block;
+  margin: 15px auto 0;
+}
+
+#ten-results {
+  align-items: stretch !important;
+}
+
+#ten-results .draw-result-card {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 0;
+}
+
+#ten-results .draw-result-card .card-title {
+  width: 100%;
+  height: 3em;
+  min-height: 3em;
+  max-height: 3em;
+  line-height: 1.5;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-align: center;
+}
+
+#ten-results .draw-result-card > .card-state {
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #achievement-emblem {
+    animation: none !important;
+  }
+}
+`;
+
+document.head.append(kingdomImageStyle);
+
+if (songs.length) {
+  renderKingdom();
+  renderTitles();
+}
