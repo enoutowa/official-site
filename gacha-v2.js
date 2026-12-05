@@ -1240,7 +1240,29 @@ function updateModalFavorite() {
       : "♡ お気に入りに追加";
 }
 
-function toggleFavorite(song) {
+let favoriteBusy = false;
+async function toggleFavorite(song) {
+  if (kingdomMode) {
+    if (!kingdomReady || favoriteBusy) return;
+    favoriteBusy = true;
+    const button = $("card-modal-favorite");
+    if (button) button.disabled = true;
+    try {
+      const response = await fetch('/api/gacha/favorite', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:song.id,favorite:!favorites.includes(song.id)})});
+      if (!response.ok) throw new Error('Favorite save failed');
+      const data = await response.json();
+      if (!Array.isArray(data.favorites)) throw new Error('Invalid response');
+      favorites = data.favorites;
+      updateModalFavorite();
+      renderLists();
+    } catch (error) {
+      alert('お気に入りの同期に失敗しました。再読み込みして確認してください。');
+    } finally {
+      favoriteBusy = false;
+      if (button) button.disabled = false;
+    }
+    return;
+  }
   if (favorites.includes(song.id)) {
     favorites = favorites.filter(id => id !== song.id);
   } else {
@@ -2373,9 +2395,9 @@ async function init() {
       if (!response.ok) throw new Error("Account load failed");
       const state = await response.json();
       collection=state.collection; owned=state.owned; drawHistory=state.history;
-      favorites=[]; unlockedTitles=[]; listeningDays=[]; listening={};
+      favorites=Array.isArray(state.favorites)?state.favorites:[]; unlockedTitles=[]; listeningDays=[]; listening={};
       kingdomReady=true;
-      const notice=element("p","",state.name+" さん｜住民連携テスト：通常速度で80％視聴すると正式獲得。お気に入り同期は準備中。");
+      const notice=element("p","",state.name+" さん｜住民連携テスト：通常速度で80％視聴すると正式獲得。お気に入りはアカウントに保存されます。");
       const link=element("a","","住民証へ戻る"); link.href="/";
       notice.append(document.createTextNode(" "),link); $("status").before(notice);
     }
