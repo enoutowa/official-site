@@ -2,15 +2,20 @@ name: Towa Gacha YouTube Sync
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  test:
+  sync:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Test YouTube API
+      - uses: actions/checkout@v4
+
+      - name: Fetch YouTube videos
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
@@ -20,22 +25,86 @@ jobs:
           import urllib.request
           import urllib.parse
 
-          params = urllib.parse.urlencode({
-              "part": "snippet,contentDetails",
-              "id": "UC8sKg9IId5zHjA3URUjr-lQ",
-              "key": os.environ["YOUTUBE_API_KEY"]
-          })
+          key = os.environ["YOUTUBE_API_KEY"]
+          playlist = "UU8sKg9IId5zHjA3URUjr-lQ"
 
-          url = "https://www.googleapis.com/youtube/v3/channels?" + params
+          def api(endpoint, params):
+              params["key"] = key
+              url = "https://www.googleapis.com/youtube/v3/" + endpoint
+              url += "?" + urllib.parse.urlencode(params)
+              with urllib.request.urlopen(url) as response:
+                  return json.load(response)
 
-          with urllib.request.urlopen(url) as response:
-              data = json.load(response)
+          ids = []
+          token = ""
 
-          if not data.get("items"):
-              raise SystemExit("Channel not found")
+          while True:
+              params = {
+                  "part": "contentDetails",
+                  "playlistId": playlist,
+                  "maxResults": 50
+              }
 
-          channel = data["items"][0]
-          print("Connected successfully!")
-          print("Channel:", channel["snippet"]["title"])
-          print("Uploads:", channel["contentDetails"]["relatedPlaylists"]["uploads"])
+              if token:
+                  params["pageToken"] = token
+
+              data = api("playlistItems", params)
+
+              for item in data["items"]:
+                  ids.append(item["contentDetails"]["videoId"])
+
+              token = data.get("nextPageToken")
+              if not token:
+                  break
+
+          videos = []
+
+          for i in range(0, len(ids), 50):
+              data = api("videos", {
+                  "part": "snippet,contentDetails,status",
+                  "id": ",".join(ids[i:i+50])
+              })
+
+              for item in data["items"]:
+                  status = item["status"]
+
+                  if status["privacyStatus"] != "public":
+                      continue
+
+                  if not status.get("embeddable"):
+                      continue
+
+                  snippet = item["snippet"]
+                  video_id = item["id"]
+
+                  videos.append({
+                      "id": video_id,
+                      "title": snippet["title"],
+                      "publishedAt": snippet["publishedAt"],
+                      "thumbnail": snippet["thumbnails"]["high"]["url"]
+                          if "high" in snippet["thumbnails"]
+                          else snippet["thumbnails"]["default"]["url"],
+                      "duration": item["contentDetails"]["duration"],
+                      "tags": snippet.get("tags", [])
+                  })
+
+          if not videos:
+              raise SystemExit("No public embeddable videos found")
+
+          with open("gacha-videos.json", "w", encoding="utf-8") as f:
+              json.dump(videos, f, ensure_ascii=False, indent=2)
+
+          print("Videos collected:", len(videos))
           PY
+
+      - name: Save video data
+        run: |
+          git config user.name "Towa Gacha Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gacha-videos.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update Towa Gacha video data"
+            git push
+          fi
