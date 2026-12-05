@@ -3553,6 +3553,26 @@ makeVisualCard = function(song, locked = false) {
     );
   }
 
+  // V29: 長い曲名の末尾の補足を独立した行に表示
+  const parts = song.title.match(/^(.*?)\s*(【[^】]+】)\s*$/u);
+  if (parts && parts[1].trim() && length > 12) {
+    const main = element("span", "", parts[1].trim());
+    const suffix = element("span", "", parts[2]);
+    const mainLength = [...parts[1].trim()].length;
+    const mainSize = Math.min(4.5, 56 / mainLength);
+    Object.assign(main.style, {
+      display: "block", maxWidth: "100%",
+      fontSize: mainSize + "cqw", lineHeight: "1.1"
+    });
+    Object.assign(suffix.style, {
+      display: "block", whiteSpace: "nowrap",
+      fontSize: Math.min(3.3, 56 / [...parts[2]].length) + "cqw",
+      lineHeight: "1.1"
+    });
+    title.replaceChildren(main, suffix);
+    title.style.setProperty("flex-direction", "column", "important");
+  }
+
   return card;
 };
 
