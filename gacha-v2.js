@@ -19,6 +19,10 @@ let collection = load("towa-collection");
 let favorites = load("towa-favorites");
 let history = load("towa-history");
 
+if (!Array.isArray(collection)) collection = [];
+if (!Array.isArray(favorites)) favorites = [];
+if (!Array.isArray(history)) history = [];
+
 let settings = {
   bgm: "off",
   bgmVolume: 0.3,
@@ -133,6 +137,30 @@ function seriesNames(song) {
     : [];
 }
 
+// ===== MV・金枠判定 =====
+
+function isMV(song) {
+  if (song.isMV === true || song.mv === true) {
+    return true;
+  }
+
+  const names = [
+    ...seriesNames(song),
+    ...(Array.isArray(song.playlists) ? song.playlists : []),
+    ...(Array.isArray(song.playlistTitles) ? song.playlistTitles : [])
+  ];
+
+  return names.some(item => {
+    const name = typeof item === "string"
+      ? item
+      : item?.title || item?.name || "";
+
+    return name.replace(/\s/g, "")
+      .toLowerCase()
+      .startsWith("ラベ場所mv");
+  });
+}
+
 function typeLabel(song) {
   if (isBGM(song)) return "フリーBGM";
   if (classify(song) === "instrumental") return "インスト";
@@ -142,6 +170,7 @@ function typeLabel(song) {
 
 function songInfo(song) {
   return [...new Set([
+    ...(isMV(song) ? ["MV"] : []),
     typeLabel(song),
     ...genres(song),
     ...seriesNames(song)
@@ -164,12 +193,25 @@ function element(tag, className, text) {
   return el;
 }
 
+// ===== バッジ =====
+
 function badge(file, alt) {
   const img = image(file, alt);
+
   img.className = "card-badge";
-  img.style.width = "80%";
-  img.style.maxWidth = "140px";
-  img.style.objectFit = "contain";
+
+  Object.assign(img.style, {
+    position: "static",
+    display: "block",
+    width: "65%",
+    maxWidth: "100px",
+    height: "auto",
+    aspectRatio: "auto",
+    objectFit: "contain",
+    margin: "4px auto",
+    background: "transparent"
+  });
+
   return img;
 }
 
@@ -187,6 +229,7 @@ const BGM_FILES = {
 };
 
 const bgmSelect = document.createElement("select");
+
 bgmSelect.id = "bgm-select";
 bgmSelect.setAttribute("aria-label", "BGM選択");
 
@@ -239,7 +282,8 @@ function playBGM() {
 }
 
 $("settings-button").onclick = () => {
-  $("settings-panel").hidden = !$("settings-panel").hidden;
+  $("settings-panel").hidden =
+    !$("settings-panel").hidden;
 };
 
 $("bgm-toggle").onclick = () => {
@@ -309,7 +353,8 @@ function playSE(kind = "draw") {
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
 
-      const start = audioContext.currentTime + index * 0.12;
+      const start =
+        audioContext.currentTime + index * 0.12;
 
       oscillator.type = "sine";
       oscillator.frequency.value = frequency;
@@ -330,9 +375,7 @@ function playSE(kind = "draw") {
       oscillator.start(start);
       oscillator.stop(start + 0.36);
     });
-  } catch {
-    // 効果音非対応端末でもガチャは動作する
-  }
+  } catch {}
 }
 
 // ===== キャラクター =====
@@ -382,14 +425,17 @@ function changeGuide() {
 
 function setupMachine() {
   const container = $("machine-balls");
+
   container.replaceChildren();
 
-  container.style.position = "absolute";
-  container.style.left = "15%";
-  container.style.top = "31%";
-  container.style.width = "70%";
-  container.style.height = "24%";
-  container.style.pointerEvents = "none";
+  Object.assign(container.style, {
+    position: "absolute",
+    left: "15%",
+    top: "31%",
+    width: "70%",
+    height: "24%",
+    pointerEvents: "none"
+  });
 
   const positions = [
     [0, 45], [24, 45], [48, 45], [72, 45],
@@ -404,11 +450,14 @@ function setupMachine() {
     );
 
     ball.className = "machine-ball";
-    ball.style.position = "absolute";
-    ball.style.width = "29%";
-    ball.style.left = x + "%";
-    ball.style.top = y + "%";
-    ball.style.transform = `rotate(${index * 13 - 30}deg)`;
+
+    Object.assign(ball.style, {
+      position: "absolute",
+      width: "29%",
+      left: x + "%",
+      top: y + "%",
+      transform: `rotate(${index * 13 - 30}deg)`
+    });
 
     container.append(ball);
   });
@@ -421,7 +470,10 @@ function setupMachine() {
 function makeCard(song) {
   const card = element("div", "song-card");
 
+  card.style.position = "relative";
+
   const img = document.createElement("img");
+
   img.src = song.thumbnail;
   img.alt = song.title;
   img.loading = "lazy";
@@ -430,28 +482,39 @@ function makeCard(song) {
   const info = element("small", "song-info", songInfo(song));
 
   const button = element("button", "", "聴く");
+
   button.onclick = () => showSong(song, true);
+
+  if (isMV(song)) {
+    card.style.borderColor = "#f5d99b";
+    card.append(badge("badge-mv.png", "MV"));
+  }
 
   card.append(img, title, info, button);
 
   return card;
 }
 
-function makeVisualCard(song, gold = false, locked = false) {
+function makeVisualCard(song, locked = false) {
+  const gold = isMV(song);
+
   const card = element("div", "visual-card");
 
-  card.style.position = "relative";
-  card.style.width = "100%";
-  card.style.maxWidth = "260px";
-  card.style.aspectRatio = "1 / 2";
-  card.style.margin = "auto";
-  card.style.backgroundImage =
-    `url("${ASSET}card-${gold ? "gold" : "purple"}-${locked ? "back" : "front"}.png")`;
-  card.style.backgroundSize = "100% 100%";
-  card.style.backgroundRepeat = "no-repeat";
+  Object.assign(card.style, {
+    position: "relative",
+    width: "100%",
+    maxWidth: "260px",
+    aspectRatio: "1 / 2",
+    margin: "auto",
+    backgroundImage:
+      `url("${ASSET}card-${gold ? "gold" : "purple"}-${locked ? "back" : "front"}.png")`,
+    backgroundSize: "100% 100%",
+    backgroundRepeat: "no-repeat"
+  });
 
   if (!locked) {
     const art = document.createElement("img");
+
     art.src = song.thumbnail;
     art.alt = song.title;
     art.loading = "lazy";
@@ -466,7 +529,11 @@ function makeVisualCard(song, gold = false, locked = false) {
       borderRadius: "5px"
     });
 
-    const title = element("div", "visual-card-title", song.title);
+    const title = element(
+      "div",
+      "visual-card-title",
+      song.title
+    );
 
     Object.assign(title.style, {
       position: "absolute",
@@ -492,10 +559,13 @@ function makeVisualCard(song, gold = false, locked = false) {
 
 function makeCollectionCard(song, index) {
   const owned = collection.includes(song.id);
+  const gold = isMV(song);
 
   const card = element(
     "div",
-    owned ? "collection-card" : "collection-card locked"
+    "collection-card" +
+    (gold ? " gold" : "") +
+    (owned ? "" : " locked")
   );
 
   const number = element(
@@ -506,23 +576,34 @@ function makeCollectionCard(song, index) {
 
   card.append(
     number,
-    makeVisualCard(song, false, !owned)
+    makeVisualCard(song, !owned)
   );
 
   if (owned) {
     card.append(
-      element("p", "card-title", song.title),
+      element("p", "card-title", song.title)
+    );
+
+    if (gold) {
+      card.append(badge("badge-mv.png", "MV"));
+    }
+
+    card.append(
       badge("badge-owned.png", "獲得済み")
     );
 
     if (favorites.includes(song.id)) {
-      card.append(element("span", "card-heart", "♥"));
+      card.append(
+        element("span", "card-heart", "♥")
+      );
     }
 
     const button = element("button", "", "聴く");
+
     button.onclick = () => showSong(song, true);
 
     card.append(button);
+
   } else {
     card.append(
       element("p", "card-title", "？？？"),
@@ -562,7 +643,11 @@ function showSong(song, scroll = false) {
 
   player.allowFullscreen = true;
 
-  const close = element("button", "", "プレイヤーを閉じる");
+  const close = element(
+    "button",
+    "",
+    "プレイヤーを閉じる"
+  );
 
   close.onclick = () => {
     stopPlayer();
@@ -570,6 +655,7 @@ function showSong(song, scroll = false) {
   };
 
   $("player").replaceChildren(player, close);
+
   $("favorite-button").hidden = false;
 
   updateFavoriteButton();
@@ -595,6 +681,7 @@ function updateFavoriteButton() {
 
 function renderCollection() {
   const list = $("collection-list");
+
   list.replaceChildren();
 
   const ownedCount = songs.filter(
@@ -646,14 +733,21 @@ function renderCollection() {
   );
 
   const start = (collectionPage - 1) * PAGE_SIZE;
-  const items = filtered.slice(start, start + PAGE_SIZE);
+
+  const items = filtered.slice(
+    start,
+    start + PAGE_SIZE
+  );
 
   for (const { song, index } of items) {
     list.append(makeCollectionCard(song, index));
   }
 
   if (!items.length) {
-    emptyMessage(list, "該当するカードがありません");
+    emptyMessage(
+      list,
+      "該当するカードがありません"
+    );
   }
 
   $("page-info").textContent =
@@ -667,6 +761,7 @@ function renderCollection() {
 
 function renderFavorites() {
   const list = $("favorite-list");
+
   list.replaceChildren();
 
   const items = songs.filter(
@@ -678,12 +773,16 @@ function renderFavorites() {
   }
 
   if (!items.length) {
-    emptyMessage(list, "お気に入りの楽曲を登録しよう！");
+    emptyMessage(
+      list,
+      "お気に入りの楽曲を登録しよう！"
+    );
   }
 }
 
 function renderHistory() {
   const list = $("history-list");
+
   list.replaceChildren();
 
   for (const entry of history.slice(0, 50)) {
@@ -700,14 +799,19 @@ function renderHistory() {
     ));
 
     if (entry.isNew) {
-      card.prepend(badge("badge-new.png", "NEW"));
+      card.prepend(
+        badge("badge-new.png", "NEW")
+      );
     }
 
     list.append(card);
   }
 
   if (!list.children.length) {
-    emptyMessage(list, "ガチャを回すと獲得履歴が表示されます");
+    emptyMessage(
+      list,
+      "ガチャを回すと獲得履歴が表示されます"
+    );
   }
 }
 
@@ -756,8 +860,10 @@ function fillSelect(select, options) {
 
   for (const [value, label] of options) {
     const option = document.createElement("option");
+
     option.value = value;
     option.textContent = label;
+
     select.append(option);
   }
 }
@@ -828,8 +934,22 @@ function updatePoolCount() {
     ? count + " 曲から抽選できます！"
     : "該当する楽曲がありません";
 
-  $("draw-button").disabled = drawing || count === 0;
-  $("ten-draw-button").disabled = drawing || count === 0;
+  $("draw-button").disabled =
+    drawing || count === 0;
+
+  $("ten-draw-button").disabled =
+    drawing || count === 0;
+
+  for (const type of [
+    "vocal",
+    "instrumental",
+    "bgm"
+  ]) {
+    $("type-" + type).classList.toggle(
+      "active",
+      $("song-type").value === type
+    );
+  }
 }
 
 function chooseType(type) {
@@ -844,9 +964,14 @@ function chooseType(type) {
   updatePoolCount();
 }
 
-$("type-vocal").onclick = () => chooseType("vocal");
-$("type-instrumental").onclick = () => chooseType("instrumental");
-$("type-bgm").onclick = () => chooseType("bgm");
+$("type-vocal").onclick =
+  () => chooseType("vocal");
+
+$("type-instrumental").onclick =
+  () => chooseType("instrumental");
+
+$("type-bgm").onclick =
+  () => chooseType("bgm");
 
 // ===== ガチャ演出 =====
 
@@ -861,13 +986,15 @@ function flash(gold) {
     ? "radial-gradient(circle, #fff7c2, transparent 70%)"
     : "radial-gradient(circle, #f0c8ff, transparent 70%)";
 
-  flashElement.animate([
-    { opacity: 0 },
-    { opacity: 1 },
-    { opacity: 0 }
-  ], {
-    duration: 700
-  });
+  if (typeof flashElement.animate === "function") {
+    flashElement.animate([
+      { opacity: 0 },
+      { opacity: 1 },
+      { opacity: 0 }
+    ], {
+      duration: 700
+    });
+  }
 }
 
 function acquire(song) {
@@ -889,14 +1016,32 @@ function acquire(song) {
 }
 
 function makeDrawResult(entry) {
-  const card = element("div", "draw-result-card");
+  const gold = isMV(entry.song);
+
+  const card = element(
+    "div",
+    "draw-result-card" + (gold ? " gold" : "")
+  );
+
+  card.style.position = "relative";
 
   card.append(
     badge(
-      entry.isNew ? "badge-new.png" : "badge-owned.png",
-      entry.isNew ? "NEW" : "獲得済み"
-    ),
-    makeVisualCard(entry.song, entry.isNew),
+      entry.isNew
+        ? "badge-new.png"
+        : "badge-owned.png",
+      entry.isNew
+        ? "NEW"
+        : "獲得済み"
+    )
+  );
+
+  if (gold) {
+    card.append(badge("badge-mv.png", "MV"));
+  }
+
+  card.append(
+    makeVisualCard(entry.song),
     element("p", "card-title", entry.song.title)
   );
 
@@ -929,11 +1074,17 @@ async function draw(count = 1) {
   stopPlayer();
   playBGM();
 
+  current = null;
+
   $("favorite-button").hidden = true;
+
   $("result").replaceChildren();
   $("ten-results").replaceChildren();
   $("reveal-card").replaceChildren();
+
   $("reveal-stage").hidden = true;
+
+  $("reveal-capsule").classList.remove("open");
 
   changeGuide();
 
@@ -960,15 +1111,18 @@ async function draw(count = 1) {
 
     const first = results[0];
 
-    const gold = results.some(entry => entry.isNew);
+    const gold = results.some(
+      entry => isMV(entry.song)
+    );
+
     const color = gold ? "gold" : "purple";
 
     $("gacha-machine").classList.remove("shake");
 
-    $("reveal-stage").hidden = false;
-
     $("reveal-capsule").src =
       ASSET + `capsule-${color}-closed.png`;
+
+    $("reveal-stage").hidden = false;
 
     $("reveal-stage").scrollIntoView({
       behavior: "smooth",
@@ -982,12 +1136,16 @@ async function draw(count = 1) {
     $("reveal-capsule").src =
       ASSET + `capsule-${color}-open.png`;
 
+    $("reveal-capsule").classList.add("open");
+
     playSE(gold ? "gold" : "open");
 
     await wait(500);
 
     if (count === 1) {
-      $("reveal-card").append(makeDrawResult(first));
+      $("reveal-card").append(
+        makeDrawResult(first)
+      );
 
       current = first.song;
 
@@ -995,16 +1153,22 @@ async function draw(count = 1) {
 
       updateFavoriteButton();
 
-      $("status").textContent = first.isNew
+      const message = first.isNew
         ? "NEW！ 新しい楽曲を獲得！"
         : "獲得済みの楽曲です！";
+
+      $("status").textContent =
+        (gold ? "MV獲得！ " : "") + message;
+
     } else {
       const list = $("ten-results");
 
-      list.style.display = "grid";
-      list.style.gridTemplateColumns =
-        "repeat(2, minmax(0, 1fr))";
-      list.style.gap = "12px";
+      Object.assign(list.style, {
+        display: "grid",
+        gridTemplateColumns:
+          "repeat(2, minmax(0, 1fr))",
+        gap: "12px"
+      });
 
       for (const entry of results) {
         list.append(makeDrawResult(entry));
@@ -1014,11 +1178,20 @@ async function draw(count = 1) {
         entry => entry.isNew
       ).length;
 
+      const mvCount = results.filter(
+        entry => isMV(entry.song)
+      ).length;
+
       $("status").textContent =
-        "10曲獲得！ NEW " + newCount + " 曲";
+        "10曲獲得！ NEW " +
+        newCount +
+        " 曲 / MV " +
+        mvCount +
+        " 曲";
     }
 
-    $("character-message").textContent = guide.result;
+    $("character-message").textContent =
+      guide.result;
 
     renderLists();
 
@@ -1051,6 +1224,7 @@ $("ten-draw-button").onclick = () => draw(10);
 
 $("song-type").onchange = updatePoolCount;
 $("genre").onchange = updatePoolCount;
+
 seriesSelect.onchange = updatePoolCount;
 
 $("collection-filter").onchange = () => {
@@ -1129,13 +1303,16 @@ async function init() {
   updateSoundSettings();
   setupMachine();
 
-  $("status").textContent = "楽曲読み込み中……";
+  $("status").textContent =
+    "楽曲読み込み中……";
 
   try {
     const data = await fetchSongs();
 
     songs = data.filter(song => {
-      return !/#shorts\b|ショート動画/i.test(songText(song));
+      return !/#shorts\b|ショート動画/i.test(
+        songText(song)
+      );
     });
 
     songs.sort((a, b) => {
@@ -1147,6 +1324,11 @@ async function init() {
     if (!songs.length) {
       throw new Error("No songs");
     }
+
+    console.log(
+      "MV楽曲数:",
+      songs.filter(isMV).length
+    );
 
     setupFilters();
     dailySong();
