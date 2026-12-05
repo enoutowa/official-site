@@ -448,3 +448,48 @@ footer {
   padding: 10px 5px;
   font-size: 14px;
 }
+
+/* 楽曲カードの表示調整 */
+
+.song-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.song-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.song-card p {
+  width: 100%;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.song-card small,
+.song-card .song-info {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #cbb8dd;
+  overflow-wrap: anywhere;
+}
+
+.song-card button {
+  display: block;
+  position: static;
+  width: 100%;
+  max-width: 160px;
+  margin: auto auto 0;
+  padding: 10px 12px;
+}
+
+#series {
+  margin: 5px 0;
+}
