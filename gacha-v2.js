@@ -3415,3 +3415,113 @@ if (songs.length) {
   renderKingdom();
   renderTitles();
 }
+// ===== 表示・BGM修正 Ver.24 =====
+
+settings.bgm = "normal";
+updateSoundSettings();
+playBGM();
+save();
+
+const fixedSeriesNames = seriesNames;
+
+seriesNames = function(song) {
+  const names = new Set(fixedSeriesNames(song));
+
+  const playlists = [
+    ...(song.playlists || []),
+    ...(song.playlistTitles || [])
+  ];
+
+  if (playlists.some(name =>
+    String(name).replace(/\s/g, "")
+      .includes("和ノ彩")
+  )) {
+    names.add("和ノ彩");
+  }
+
+  if (names.has("和の彩")) {
+    names.delete("和の彩");
+    names.add("和ノ彩");
+  }
+
+  return [...names];
+};
+
+const fixedVisualCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = fixedVisualCard(song, locked);
+
+  if (locked) return card;
+
+  card.style.setProperty(
+    "flex-shrink", "0", "important"
+  );
+
+  let title = card.querySelector(
+    ".visual-card-title"
+  );
+
+  if (!title) {
+    title = element(
+      "div", "visual-card-title"
+    );
+    card.append(title);
+  }
+
+  title.textContent = song.title;
+
+  const styles = {
+    position: "absolute",
+    display: "flex",
+    visibility: "visible",
+    opacity: "1",
+    left: "16%",
+    top: isMV(song) ? "76%" : "76%",
+    width: "68%",
+    height: "6%",
+    margin: "0",
+    padding: "0",
+    "box-sizing": "border-box",
+    "align-items": "center",
+    "justify-content": "center",
+    "text-align": "center",
+    "font-weight": "700",
+    "font-size": "var(--royal-title-size, 4cqw)",
+    "line-height": "1.1",
+    color: "#392448",
+    "z-index": "50",
+    "white-space": "normal",
+    "overflow-wrap": "anywhere",
+    "overflow": "hidden"
+  };
+
+  for (const [key, value] of
+    Object.entries(styles)) {
+    title.style.setProperty(
+      key, value, "important"
+    );
+  }
+
+  return card;
+};
+
+const navFix = element("style");
+
+navFix.textContent = `
+body .gacha-nav {
+  align-items: center !important;
+}
+
+body #settings-button img {
+  transform: scaleY(.83) !important;
+  transform-origin: center !important;
+}
+`;
+
+document.head.append(navFix);
+
+if (songs.length) {
+  setupFilters();
+  renderLists();
+}
