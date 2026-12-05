@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -320,12 +319,12 @@ img {
 }
 
 #reveal-card {
-  width: 70%;
-  max-width: 230px;
+  width: 80%;
+  max-width: 260px;
   margin: 12px auto;
 }
 
-#reveal-card .collection-card {
+#reveal-card .draw-result-card {
   animation: card-appear 0.7s ease-out;
 }
 
@@ -356,7 +355,10 @@ img {
   margin: auto;
 }
 
+/* 楽曲一覧・履歴 */
+
 .song-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -369,7 +371,7 @@ img {
   overflow-wrap: anywhere;
 }
 
-.song-card img {
+.song-card img:not(.card-badge) {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -398,6 +400,14 @@ img {
   max-width: 160px;
   margin: auto auto 0;
 }
+
+.history-date {
+  color: #dfc9ed;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* 図鑑 */
 
 #collection {
   background: linear-gradient(
@@ -448,44 +458,51 @@ img {
 
 .collection-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px;
+  border-radius: 10px;
+  background: #24163799;
+  filter: drop-shadow(0 3px 5px #0005);
+}
+
+.visual-card {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 2;
-  min-width: 0;
-  background-image: url("images/gacha/card-purple-front.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  filter: drop-shadow(0 3px 5px #0008);
+}
+
+.visual-card-title {
+  text-align: center;
+  font-weight: bold;
 }
 
 .collection-card.gold {
-  background-image: url("images/gacha/card-gold-front.png");
+  border: 1px solid #eac77d;
+  box-shadow: 0 0 12px #f5d99b44;
 }
 
 .collection-card.locked {
-  background-image: url("images/gacha/card-purple-back.png");
-}
-
-.collection-card.gold.locked {
-  background-image: url("images/gacha/card-gold-back.png");
+  opacity: 0.9;
 }
 
 .card-number {
-  position: absolute;
-  top: 23%;
-  left: 10%;
-  width: 80%;
-  font-size: clamp(7px, 1.8vw, 12px);
-  color: #41245b;
+  position: relative;
+  width: 100%;
+  font-size: 10px;
+  color: var(--gold);
   font-weight: bold;
   text-align: center;
 }
 
 .card-art {
-  position: absolute;
-  top: 29%;
-  left: 12%;
-  width: 76%;
-  height: 26%;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -493,74 +510,126 @@ img {
 
 .card-art img {
   width: 100%;
-  max-height: 100%;
   object-fit: contain;
   border-radius: 5px;
-  box-shadow: 0 2px 5px #39244b55;
 }
 
 .card-title {
-  position: absolute;
-  top: 57%;
-  left: 11%;
-  width: 78%;
-  max-height: 17%;
-  overflow: hidden;
+  position: static;
+  width: 100%;
+  max-height: none;
   overflow-wrap: anywhere;
-  font-size: clamp(8px, 2vw, 13px);
-  line-height: 1.3;
+  font-size: 11px;
+  line-height: 1.4;
   font-weight: bold;
-  color: #39224d;
-  margin: 0;
+  color: #fff1d0;
+  margin: 4px 0;
 }
 
 .card-state {
-  position: absolute;
-  bottom: 17%;
-  left: 10%;
-  width: 80%;
-  color: #4b285f;
-  font-size: clamp(8px, 2vw, 12px);
+  position: static;
+  width: 100%;
+  color: #d1b6e8;
+  font-size: 10px;
   font-weight: bold;
 }
 
 .collection-card button {
-  position: absolute;
-  bottom: 5%;
-  left: 15%;
-  width: 70%;
-  font-size: 10px;
-  margin: 0;
-  padding: 3px;
-  border: 0;
-  background: #40215ecc;
+  position: static;
+  width: 90%;
+  font-size: 11px;
+  margin: auto auto 0;
+  padding: 5px;
 }
 
 .card-heart {
   position: absolute;
-  top: 22%;
-  right: 12%;
+  top: 4px;
+  right: 5px;
   color: #f65a9c;
   font-size: 15px;
+  z-index: 4;
 }
+
+/* NEW・獲得済み・MVバッジ */
 
 .card-badge {
-  position: absolute;
-  top: 16%;
-  right: 0;
-  width: 42%;
-  z-index: 3;
+  position: static !important;
+  display: block;
+  width: 65% !important;
+  max-width: 100px !important;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin: 4px auto;
+  background: transparent;
+  border-radius: 0;
 }
 
-.locked .card-art,
-.locked .card-title {
+.song-card .card-badge {
+  position: static !important;
+  width: 65% !important;
+  max-width: 100px !important;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+  margin: 2px auto;
+}
+
+.collection-card .card-badge {
+  width: 75% !important;
+  max-width: 90px !important;
+}
+
+.locked .card-art {
   display: none;
 }
 
-.locked .card-number,
-.locked .card-state {
-  color: #fff2d0;
-  text-shadow: 0 1px 4px #170d29;
+/* ガチャ結果 */
+
+.draw-result-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #a785c7;
+  border-radius: 14px;
+  background: #241637bb;
+  overflow: hidden;
+}
+
+.draw-result-card .visual-card {
+  width: 100%;
+}
+
+.draw-result-card .card-title {
+  position: static;
+  width: 100%;
+  color: #fff1d0;
+  font-size: 12px;
+  max-height: none;
+}
+
+.draw-result-card .card-badge {
+  position: static !important;
+  width: 65% !important;
+  max-width: 110px !important;
+}
+
+.draw-result-card button {
+  width: 90%;
+  max-width: 160px;
+  margin: auto auto 0;
+}
+
+.draw-result-card.gold {
+  border-color: #f5d99b;
+  box-shadow: 0 0 14px #f5d99b55;
 }
 
 .pagination {
@@ -582,6 +651,8 @@ img {
   font-size: 13px;
   padding: 12px 0;
 }
+
+/* サウンド設定 */
 
 #settings-panel {
   max-width: 400px;
@@ -616,18 +687,7 @@ footer {
   background: #170d29bb;
 }
 
-.footer-characters {
-  display: flex;
-  justify-content: center;
-  max-width: 650px;
-  margin: auto;
-}
-
-.footer-characters img {
-  width: 20%;
-  object-fit: contain;
-  filter: drop-shadow(0 3px 5px #0006);
-}
+/* アニメーション */
 
 .shake {
   animation: shake 0.15s infinite;
@@ -695,6 +755,8 @@ footer {
   }
 }
 
+/* スマートフォン */
+
 @media (max-width: 600px) {
   section {
     padding: 12px;
@@ -715,6 +777,22 @@ footer {
 
   body {
     background-attachment: scroll;
+  }
+
+  .collection-card {
+    padding: 3px;
+  }
+
+  .collection-card .card-title {
+    font-size: 10px;
+  }
+
+  .collection-card .card-number {
+    font-size: 9px;
+  }
+
+  .draw-result-card {
+    padding: 5px;
   }
 }
 
