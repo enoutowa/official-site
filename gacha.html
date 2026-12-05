@@ -7,10 +7,112 @@
 
   <title>トワガチャ | 鴛鴦トワ</title>
 
-  <link rel="stylesheet" href="gacha.css?v=22">
-  <script src="gacha-v2.js?v=22" defer></script>
+  <script>
+    try {
+      const key = "towa-settings";
+      const saved = JSON.parse(
+        localStorage.getItem(key) || "{}"
+      );
+
+      if (saved.bgm === undefined) {
+        saved.bgm = "normal";
+        localStorage.setItem(
+          key,
+          JSON.stringify(saved)
+        );
+      }
+    } catch (error) {
+      console.warn(error);
+    }
+  </script>
+
+  <link rel="stylesheet" href="gacha.css?v=23">
+  <script src="gacha-v2.js?v=23" defer></script>
 
   <style id="final-design">
+
+    /* 上部ナビゲーション */
+
+    body .gacha-nav {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center !important;
+      justify-items: center !important;
+      gap: 6px !important;
+      width: 100%;
+    }
+
+    body .gacha-nav > a,
+    body .gacha-nav > button,
+    body .gacha-nav #settings-button {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: auto !important;
+      aspect-ratio: 2 / 1;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      box-sizing: border-box;
+    }
+
+    body .gacha-nav img,
+    body #settings-button img {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+    }
+
+    /* 単発・10連ボタン */
+
+    body .draw-buttons {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+
+    body #draw-button,
+    body #ten-draw-button {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 92% !important;
+      max-width: 365px !important;
+      min-width: 0 !important;
+      height: auto !important;
+      aspect-ratio: 3 / 1;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    body #draw-button img,
+    body #ten-draw-button img {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
 
     /* 鴛鴦王国 */
 
@@ -136,6 +238,22 @@
 
       z-index: 5 !important;
       pointer-events: none !important;
+    }
+
+    /* 金色カード専用の曲名位置 */
+
+    body .visual-card.royal-gold-card .visual-card-title,
+    body .visual-card[style*="card-gold-front"] .visual-card-title,
+    body .visual-card:has(img[src*="card-gold-front"]) .visual-card-title,
+    body #card-modal .visual-card.royal-gold-card .visual-card-title {
+      top: 80% !important;
+      left: 16% !important;
+      width: 68% !important;
+      height: 8% !important;
+      color: #51351b !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      z-index: 20 !important;
     }
 
     /* サムネイル */
@@ -354,7 +472,7 @@
 <audio id="gacha-bgm"
        src="music/gacha-bgm.mp3"
        loop
-       preload="none">
+       preload="auto">
 </audio>
 
 <header id="top">
@@ -401,7 +519,7 @@
     <h2>サウンド設定</h2>
 
     <button id="bgm-toggle">
-      BGM：OFF
+      BGM：ON
     </button>
 
     <label for="bgm-volume">
@@ -940,6 +1058,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
   document.head.append(finalStyle);
 
+  /* 王国見出しの維持 */
+
   const heading =
     document.querySelector("#kingdom h2");
 
@@ -956,6 +1076,85 @@ window.addEventListener("DOMContentLoaded", () => {
       childList: true
     });
   }
+
+  /* 金色カードの判定 */
+
+  function adjustGoldCards() {
+
+    document.querySelectorAll(
+      ".visual-card"
+    ).forEach(card => {
+
+      const background =
+        getComputedStyle(card).backgroundImage;
+
+      const inlineStyle =
+        card.getAttribute("style") || "";
+
+      const goldImage =
+        card.querySelector(
+          'img[src*="card-gold-front"]'
+        );
+
+      const isGold =
+        background.includes("card-gold-front") ||
+        inlineStyle.includes("card-gold-front") ||
+        Boolean(goldImage);
+
+      card.classList.toggle(
+        "royal-gold-card",
+        isGold
+      );
+
+    });
+
+  }
+
+  adjustGoldCards();
+
+  const cardObserver =
+    new MutationObserver(adjustGoldCards);
+
+  cardObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  /* 通常BGMの初期再生 */
+
+  function startRoyalBGM() {
+
+    try {
+
+      if (typeof playBGM === "function") {
+        playBGM();
+      }
+
+    } catch (error) {
+      console.warn(error);
+    }
+
+  }
+
+  startRoyalBGM();
+
+  window.addEventListener(
+    "load",
+    startRoyalBGM,
+    { once: true }
+  );
+
+  document.addEventListener(
+    "pointerdown",
+    startRoyalBGM,
+    { once: true }
+  );
+
+  document.addEventListener(
+    "click",
+    startRoyalBGM,
+    { once: true }
+  );
 
 });
 
