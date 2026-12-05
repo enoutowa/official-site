@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>トワガチャ | 鴛鴦トワ</title>
+  <link rel="stylesheet" href="gacha.css">
+  <script src="gacha.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html">公式サイトへ戻る</a>
+  <h1>トワガチャ</h1>
+  <p>あなたに届く、音の贈り物。</p>
+</header>
+
+<main>
+
+  <section id="daily">
+    <h2>今日のおすすめ曲</h2>
+    <div id="daily-song"></div>
+  </section>
+
+  <section id="gacha">
+    <h2>楽曲ガチャ</h2>
+
+    <select id="song-type">
+      <option value="all">すべての楽曲</option>
+      <option value="vocal">歌あり</option>
+      <option value="instrumental">インスト・BGM</option>
+    </select>
+
+    <select id="genre">
+      <option value="all">すべてのジャンル</option>
+    </select>
+
+    <div id="gacha-machine">
+      <div id="capsule"></div>
+    </div>
+
+    <button id="draw-button">ガチャを回す！</button>
+
+    <p id="status" role="status"></p>
+    <div id="result"></div>
+    <div id="player"></div>
+
+    <button id="favorite-button" hidden>
+      お気に入りに追加
+    </button>
+  </section>
+
+  <section id="collection">
+    <h2>楽曲コレクション</h2>
+    <p id="collection-count"></p>
+    <div id="collection-list"></div>
+  </section>
+
+  <section id="favorites">
+    <h2>お気に入り</h2>
+    <div id="favorite-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 鴛鴦トワ</p>
+</footer>
+
+</body>
+</html>
