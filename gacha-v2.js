@@ -2539,3 +2539,289 @@ titlePositionFix.textContent = `
 `;
 
 document.head.append(titlePositionFix);
+// ===== 図鑑フィルター・完全ランダムガチャ =====
+
+const collectionType = $("song-type");
+const collectionGenre = $("genre");
+const collectionSeries = $("series");
+const collectionState = $("collection-filter");
+
+const collectionFilters = element(
+  "div",
+  "collection-filters"
+);
+
+collectionFilters.id = "collection-filters";
+
+function addCollectionFilter(label, select) {
+  const heading = element(
+    "label",
+    "collection-filter-label",
+    label
+  );
+
+  heading.htmlFor = select.id;
+
+  collectionFilters.append(
+    heading,
+    select
+  );
+}
+
+collectionState.before(collectionFilters);
+
+addCollectionFilter(
+  "獲得状況",
+  collectionState
+);
+
+addCollectionFilter(
+  "楽曲タイプ",
+  collectionType
+);
+
+addCollectionFilter(
+  "ジャンル",
+  collectionGenre
+);
+
+addCollectionFilter(
+  "シリーズ",
+  collectionSeries
+);
+
+const resetCollectionFilters = element(
+  "button",
+  "collection-reset-button",
+  "絞り込みをリセット"
+);
+
+resetCollectionFilters.type = "button";
+
+const filteredCount = element(
+  "p",
+  "collection-filter-count"
+);
+
+collectionFilters.append(
+  resetCollectionFilters,
+  filteredCount
+);
+
+// ガチャ側の選択欄を撤去
+
+const oldTypeButtons =
+  document.querySelector(".type-buttons");
+
+const oldGachaFilters =
+  document.querySelector(".gacha-filters");
+
+if (oldTypeButtons) {
+  oldTypeButtons.remove();
+}
+
+if (oldGachaFilters) {
+  oldGachaFilters.remove();
+}
+
+// 全楽曲からランダム抽選
+
+getPool = function() {
+  return songs;
+};
+
+setControlsDisabled = function(disabled) {
+  collectionType.disabled = disabled;
+  collectionGenre.disabled = disabled;
+  collectionSeries.disabled = disabled;
+  collectionState.disabled = disabled;
+  resetCollectionFilters.disabled = disabled;
+};
+
+updatePoolCount = function() {
+  const count = songs.length;
+
+  $("status").textContent = count
+    ? count + " 曲からランダム抽選！"
+    : "抽選できる楽曲がありません";
+
+  $("draw-button").disabled =
+    drawing || count === 0;
+
+  $("ten-draw-button").disabled =
+    drawing || count === 0;
+};
+
+// 図鑑の複数条件絞り込み
+
+renderCollection = function() {
+  const count = songs.filter(isOwned).length;
+
+  const percent = songs.length
+    ? count / songs.length * 100
+    : 0;
+
+  $("collection-count").textContent =
+    count + " / " + songs.length + " 曲獲得";
+
+  $("collection-percent").textContent =
+    percent.toFixed(1) + "%";
+
+  setProgress(
+    $("collection-progress"),
+    $("progress-fill"),
+    percent
+  );
+
+  const state = collectionState.value;
+  const type = collectionType.value;
+  const genre = collectionGenre.value;
+  const series = collectionSeries.value;
+
+  const items = songs.map(
+    (song, index) => ({ song, index })
+  ).filter(({ song }) => {
+
+    if (state === "owned" && !isOwned(song)) {
+      return false;
+    }
+
+    if (state === "pending" && !isPending(song)) {
+      return false;
+    }
+
+    if (state === "locked" && isDiscovered(song)) {
+      return false;
+    }
+
+    if (
+      state === "favorites" &&
+      (
+        !favorites.includes(song.id) ||
+        !isDiscovered(song)
+      )
+    ) {
+      return false;
+    }
+
+    if (type !== "all") {
+      if (type === "bgm") {
+        if (!isBGM(song)) return false;
+      } else {
+        if (classify(song) !== type) {
+          return false;
+        }
+      }
+    }
+
+    if (
+      genre !== "all" &&
+      !genres(song).includes(genre)
+    ) {
+      return false;
+    }
+
+    if (
+      series !== "all" &&
+      !seriesNames(song).includes(series)
+    ) {
+      return false;
+    }
+
+    return true;
+  });
+
+  filteredCount.textContent =
+    items.length + " 曲を表示";
+
+  renderPage(
+    "collection",
+    "collection-list",
+    items,
+    ({ song, index }) =>
+      makeCollectionCard(song, index),
+    "該当するカードがありません"
+  );
+};
+
+function changeCollectionFilter() {
+  pages.collection = 1;
+  renderCollection();
+}
+
+collectionState.onchange =
+  changeCollectionFilter;
+
+collectionType.onchange =
+  changeCollectionFilter;
+
+collectionGenre.onchange =
+  changeCollectionFilter;
+
+collectionSeries.onchange =
+  changeCollectionFilter;
+
+resetCollectionFilters.onclick = () => {
+  collectionState.value = "all";
+  collectionType.value = "all";
+  collectionGenre.value = "all";
+  collectionSeries.value = "all";
+
+  changeCollectionFilter();
+};
+
+renderers.collection = renderCollection;
+
+// ===== 図鑑フィルターのデザイン =====
+
+const collectionFilterStyle = element("style");
+
+collectionFilterStyle.textContent = `
+.collection-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 15px 0;
+  padding: 12px;
+  border: 1px solid #d5b87b88;
+  border-radius: 15px;
+  background: #170d2977;
+}
+
+.collection-filter-label {
+  display: block;
+  text-align: left;
+  color: #f5d99b;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 5px;
+  padding-left: 3px;
+}
+
+.collection-filters select {
+  margin: 2px 0 6px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.collection-reset-button {
+  display: block;
+  width: 100%;
+  margin: 10px auto 3px;
+  font-size: 12px;
+}
+
+.collection-filter-count {
+  color: #d1b6e8;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+`;
+
+document.head.append(collectionFilterStyle);
+
+if (songs.length) {
+  setupFilters();
+  renderCollection();
+  updatePoolCount();
+}
