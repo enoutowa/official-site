@@ -121,8 +121,8 @@ jobs:
           rules = [
               ("美毒", "vkei", None),
               ("首輪から薬指まで", "vkei", "首輪から薬指まで"),
-              ("和ノ彩", "japanese", "和の彩"),
-              ("和の彩", "japanese", "和の彩"),
+              ("和ノ彩", "japanese", "和ノ彩"),
+              ("和の彩", "japanese", "和ノ彩"),
               ("Beyond Words", "western", "言葉の向こうへ"),
               ("Melverl", "vocaloid", "メルヴェル"),
               ("ラベ場所劇場", "comedy", "ラベ場所劇場"),
