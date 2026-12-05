@@ -1558,3 +1558,54 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+/* ===== カードサイズ統一 ===== */
+
+#ten-results,
+#collection-list,
+#pending-list,
+#history-list,
+#favorite-list {
+  align-items: stretch !important;
+}
+
+.draw-result-card,
+.collection-card {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 0;
+}
+
+.draw-result-card .visual-card,
+.collection-card .visual-card {
+  flex-shrink: 0;
+}
+
+.draw-result-card .card-title,
+.collection-card .card-title {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  width: 100%;
+  height: 3em;
+  min-height: 3em;
+  line-height: 1.5;
+  margin: 10px 0 6px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.draw-result-card > div:first-child .card-state {
+  visibility: hidden !important;
+}
+
+.draw-result-card > .card-state {
+  margin-top: auto;
+  padding-top: 4px;
+  text-align: center;
+}
