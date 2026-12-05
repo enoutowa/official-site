@@ -6,6 +6,7 @@
   --gold: #f5d99b;
   --purple: #7650a0;
   --dark: #21132f;
+  --light-purple: #d1b6e8;
 }
 
 html {
@@ -26,6 +27,10 @@ body {
   background-attachment: fixed;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -39,7 +44,8 @@ header {
 }
 
 header a,
-.back-top {
+.back-top,
+.kingdom-link {
   color: var(--gold);
   text-decoration: none;
   font-size: 13px;
@@ -109,10 +115,17 @@ h3 {
 }
 
 .subtitle {
-  color: #d1b6e8;
+  color: var(--light-purple);
   font-size: 11px;
   letter-spacing: 3px;
   margin-top: -12px;
+}
+
+.section-description,
+.gacha-description {
+  color: #e1cdef;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 select {
@@ -128,7 +141,7 @@ select {
 
 button {
   cursor: pointer;
-  border: 1px solid #f5d99b;
+  border: 1px solid var(--gold);
   border-radius: 25px;
   padding: 10px 18px;
   font-size: 14px;
@@ -139,6 +152,7 @@ button {
   );
   margin: 8px 0;
   transition: transform 0.15s;
+  touch-action: manipulation;
 }
 
 button:active {
@@ -148,6 +162,13 @@ button:active {
 button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 button.image-button {
@@ -167,6 +188,138 @@ img {
   max-width: 100%;
 }
 
+/* 鴛鴦王国 */
+
+#kingdom {
+  background:
+    radial-gradient(
+      ellipse at top,
+      #7753a466,
+      transparent 70%
+    ),
+    linear-gradient(
+      #21132fdd,
+      #170d29ee
+    ),
+    url("images/gacha/background-collection.png");
+  background-size: cover;
+  background-position: center;
+}
+
+#rank-panel {
+  padding: 14px;
+  border: 1px solid #d5b87b88;
+  border-radius: 18px;
+  background: #170d2977;
+}
+
+#rank-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 10px;
+  border: 1px solid #d5b87b;
+  border-radius: 50%;
+  background: radial-gradient(
+    #8963ad,
+    #352348
+  );
+  color: var(--gold);
+  font-size: 48px;
+  line-height: 1;
+  box-shadow: 0 0 22px #f5d99b44;
+  text-shadow: 0 0 12px #f5d99b88;
+}
+
+#rank-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rank-label {
+  margin: 4px 0;
+  color: var(--light-purple);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+#rank-name {
+  margin: 4px 0;
+  font-size: 26px;
+  color: var(--gold);
+  text-shadow: 0 0 15px #f5d99b55;
+}
+
+#rank-description {
+  margin: 6px 0 20px;
+  color: #e4d2f0;
+  font-size: 12px;
+}
+
+.rank-summary,
+.listening-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+#rank-count {
+  white-space: nowrap;
+}
+
+#rank-remaining {
+  margin: 5px 0 18px;
+  color: var(--light-purple);
+  font-size: 12px;
+}
+
+.kingdom-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 15px 0;
+}
+
+.kingdom-stat {
+  padding: 10px 3px;
+  border: 1px solid #9873bc77;
+  border-radius: 12px;
+  background: #352348aa;
+}
+
+.kingdom-stat span {
+  display: block;
+  font-size: 10px;
+  color: #e1cdef;
+}
+
+.kingdom-stat strong {
+  display: inline-block;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.kingdom-stat small {
+  font-size: 10px;
+  color: var(--light-purple);
+}
+
+.kingdom-link {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid #d5b87b88;
+  border-radius: 25px;
+}
+
+/* ガチャ */
+
 .type-buttons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -179,7 +332,9 @@ img {
 
 #gacha {
   background: linear-gradient(
-    #21132fcc, #21132f44, #21132fdd
+    #21132fcc,
+    #21132f44,
+    #21132fdd
   ), url("images/gacha/background-gacha.png");
   background-size: cover;
   background-position: center;
@@ -292,7 +447,9 @@ img {
   pointer-events: none;
   border-radius: 20px;
   background: radial-gradient(
-    #fff, #e6c0ff88, transparent 75%
+    #fff,
+    #e6c0ff88,
+    transparent 75%
   );
 }
 
@@ -334,20 +491,20 @@ img {
   overflow-wrap: anywhere;
 }
 
-#player iframe {
+/* YouTubeプレイヤー */
+
+#player iframe,
+#modal-player iframe,
+#card-modal-player iframe,
+.card-modal-player iframe,
+.youtube-player iframe {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  min-height: 200px;
   border: none;
   border-radius: 12px;
-  margin-top: 15px;
-}
-
-#favorite-list,
-#history-list,
-#ten-results {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  margin: 12px auto;
 }
 
 #daily-song {
@@ -355,18 +512,118 @@ img {
   margin: auto;
 }
 
-/* 楽曲一覧・履歴 */
+/* 視聴ミッション */
+
+#listening-panel,
+#modal-listening-panel,
+.modal-listening-panel {
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid #d5b87b88;
+  border-radius: 15px;
+  background: #170d29bb;
+  text-align: center;
+}
+
+#listening-panel h3,
+.modal-listening-panel h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+#listening-status,
+#modal-listening-status,
+.listening-status {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#listening-percent,
+#modal-listening-percent,
+.listening-percent {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+#listening-time,
+#modal-listening-time,
+.listening-time {
+  margin: 6px 0;
+  color: #e1cdef;
+  font-size: 12px;
+}
+
+#listening-help,
+.listening-help {
+  color: var(--light-purple);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.listening-complete {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 15px #f5d99b44;
+}
+
+/* 共通進捗バー */
+
+.progress-track {
+  height: 12px;
+  background: #170d29;
+  border: 1px solid #d5b87b;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+#progress-fill,
+#rank-progress-fill,
+#listening-progress-fill,
+#modal-listening-progress-fill,
+.progress-fill,
+.listening-progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #9863d2,
+    #fff0a5
+  );
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+/* 楽曲一覧 */
+
+#collection-list,
+#pending-list,
+#favorite-list,
+#history-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+#ten-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+}
 
 .song-card {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
   min-width: 0;
-  padding: 10px;
+  padding: 6px;
   border: 1px solid #a785c7;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #38244be8;
   overflow-wrap: anywhere;
 }
@@ -382,8 +639,8 @@ img {
 
 .song-card p {
   width: 100%;
-  margin: 4px 0;
-  font-size: 13px;
+  margin: 3px 0;
+  font-size: 11px;
 }
 
 .song-card small,
@@ -391,19 +648,27 @@ img {
   display: block;
   width: 100%;
   color: #dfc9ed;
-  font-size: 11px;
+  font-size: 10px;
   overflow-wrap: anywhere;
 }
 
 .song-card button {
   width: 100%;
   max-width: 160px;
-  margin: auto auto 0;
+  margin: 4px auto;
+}
+
+#daily-song .song-card {
+  padding: 12px;
+}
+
+#daily-song .song-card p {
+  font-size: 14px;
 }
 
 .history-date {
   color: #dfc9ed;
-  font-size: 11px;
+  font-size: 9px;
   text-align: center;
 }
 
@@ -411,7 +676,8 @@ img {
 
 #collection {
   background: linear-gradient(
-    #21132fbb, #21132fcc
+    #21132fbb,
+    #21132fcc
   ), url("images/gacha/background-collection.png");
   background-size: cover;
   background-position: center;
@@ -430,50 +696,43 @@ img {
   font-size: 18px;
 }
 
-.progress-track {
-  height: 12px;
-  background: #170d29;
-  border: 1px solid #d5b87b;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-bottom: 20px;
-}
-
-#progress-fill {
-  width: 0;
-  height: 100%;
-  background: linear-gradient(
-    90deg, #9863d2, #fff0a5
-  );
-  border-radius: 20px;
-  transition: width 0.4s ease;
-}
-
-#collection-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
-  margin-top: 15px;
-}
-
 .collection-card {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: flex-start;
+  gap: 3px;
   width: 100%;
   min-width: 0;
-  padding: 5px;
+  padding: 4px;
+  border: 1px solid transparent;
   border-radius: 10px;
   background: #24163799;
-  filter: drop-shadow(0 3px 5px #0005);
+}
+
+.collection-card:not(.locked),
+.card-clickable {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+
+.collection-card:not(.locked):active,
+.card-clickable:active {
+  transform: scale(0.97);
 }
 
 .visual-card {
   position: relative;
+  display: block;
   width: 100%;
+  max-width: 260px;
   aspect-ratio: 1 / 2;
+  margin: 0 auto !important;
+  flex-shrink: 0;
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
@@ -483,18 +742,36 @@ img {
   font-weight: bold;
 }
 
-.collection-card.gold {
-  border: 1px solid #eac77d;
+/* 一覧では曲名を外側だけに表示 */
+
+#collection-list .visual-card-title,
+#pending-list .visual-card-title,
+#history-list .visual-card-title,
+#favorite-list .visual-card-title,
+#ten-results .visual-card-title,
+#reveal-card .visual-card-title {
+  display: none !important;
+}
+
+.collection-card.gold,
+.song-card.gold {
+  border-color: #eac77d;
   box-shadow: 0 0 12px #f5d99b44;
 }
 
 .collection-card.locked {
-  opacity: 0.9;
+  opacity: 0.85;
+  cursor: default;
+}
+
+.collection-card.pending {
+  border-color: #b890df88;
 }
 
 .card-number {
   position: relative;
   width: 100%;
+  margin: 0;
   font-size: 10px;
   color: var(--gold);
   font-weight: bold;
@@ -517,41 +794,53 @@ img {
 .card-title {
   position: static;
   width: 100%;
-  max-height: none;
   overflow-wrap: anywhere;
   font-size: 11px;
   line-height: 1.4;
   font-weight: bold;
   color: #fff1d0;
-  margin: 4px 0;
+  margin: 2px 0;
+}
+
+#collection-list .card-title,
+#pending-list .card-title,
+#history-list .card-title,
+#favorite-list .card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card-state {
   position: static;
   width: 100%;
-  color: #d1b6e8;
+  color: var(--light-purple);
   font-size: 10px;
   font-weight: bold;
 }
 
-.collection-card button {
-  position: static;
-  width: 90%;
-  font-size: 11px;
-  margin: auto auto 0;
-  padding: 5px;
-}
-
 .card-heart {
   position: absolute;
-  top: 4px;
+  top: 3px;
   right: 5px;
   color: #f65a9c;
   font-size: 15px;
   z-index: 4;
+  text-shadow: 0 0 5px #170d29;
 }
 
-/* NEW・獲得済み・MVバッジ */
+.card-tap-hint {
+  font-size: 9px;
+  color: #d1b6e8;
+  margin: 0;
+}
+
+.locked .card-art {
+  display: none;
+}
+
+/* バッジ */
 
 .card-badge {
   position: static !important;
@@ -561,9 +850,14 @@ img {
   height: auto;
   aspect-ratio: auto;
   object-fit: contain;
-  margin: 4px auto;
+  margin: 2px auto;
   background: transparent;
   border-radius: 0;
+}
+
+.collection-card .card-badge {
+  width: 70% !important;
+  max-width: 80px !important;
 }
 
 .song-card .card-badge {
@@ -577,13 +871,49 @@ img {
   margin: 2px auto;
 }
 
-.collection-card .card-badge {
-  width: 75% !important;
-  max-width: 90px !important;
+/* 図鑑の獲得済みバッジを非表示 */
+
+#collection-list img[src$="badge-owned.png"] {
+  display: none !important;
 }
 
-.locked .card-art {
-  display: none;
+.pending-badge,
+.unlistened-badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 8px;
+  margin: 2px auto;
+  border: 1px solid #b890df;
+  border-radius: 20px;
+  color: #f0dcff;
+  background: #604080;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.card-mini-progress {
+  width: 90%;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #170d29;
+  margin: 3px auto;
+}
+
+.card-mini-progress > div {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #9863d2,
+    #fff0a5
+  );
+  border-radius: 10px;
+}
+
+.card-progress-text {
+  font-size: 9px;
+  color: var(--gold);
+  margin: 0;
 }
 
 /* ガチャ結果 */
@@ -593,7 +923,7 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   width: 100%;
   min-width: 0;
   padding: 8px;
@@ -624,32 +954,357 @@ img {
 .draw-result-card button {
   width: 90%;
   max-width: 160px;
-  margin: auto auto 0;
+  margin: 5px auto;
 }
 
 .draw-result-card.gold {
-  border-color: #f5d99b;
+  border-color: var(--gold);
   box-shadow: 0 0 14px #f5d99b55;
 }
+
+/* 未視聴一覧 */
+
+#pending-count,
+#title-count {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* ページ切り替え */
 
 .pagination {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 15px;
-  margin: 18px 0;
+  gap: 12px;
+  margin: 14px 0;
 }
 
-#page-info {
+.pagination span {
   color: var(--gold);
-  font-size: 13px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pagination button {
+  padding: 7px 13px;
+  font-size: 12px;
 }
 
 .empty-message {
   grid-column: 1 / -1;
-  color: #d1b6e8;
+  color: var(--light-purple);
   font-size: 13px;
   padding: 12px 0;
+}
+
+/* カード拡大ウィンドウ */
+
+#card-modal,
+#card-overlay,
+#card-detail-overlay,
+.card-modal,
+.card-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 14px;
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #0c0619e8;
+  backdrop-filter: blur(7px);
+}
+
+#card-modal-content,
+#card-dialog,
+#card-detail-dialog,
+.card-modal-content,
+.card-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  margin: auto;
+  padding: 16px;
+  border: 1px solid #c6a1e7;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #7952a766,
+      transparent 65%
+    ),
+    #24152f;
+  box-shadow: 0 0 35px #b57cff44;
+  text-align: center;
+  animation: modal-appear 0.25s ease-out;
+}
+
+#card-modal-content.gold,
+#card-dialog.gold,
+.card-modal-content.gold,
+.card-modal-dialog.gold {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px #f5d99b44;
+}
+
+.card-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-modal-header span {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+#card-modal-close,
+#modal-close,
+.card-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+}
+
+#card-modal-image,
+#modal-card,
+.card-modal-image,
+.card-modal-visual {
+  width: 85%;
+  max-width: 290px;
+  margin: 8px auto 15px;
+}
+
+#card-modal .visual-card,
+#card-overlay .visual-card,
+#card-detail-overlay .visual-card,
+.card-modal .visual-card,
+.card-modal-overlay .visual-card {
+  width: 100%;
+  max-width: 290px !important;
+  margin: 0 auto !important;
+  filter: drop-shadow(0 0 15px #b890df55);
+}
+
+#card-modal .visual-card-title,
+.card-modal .visual-card-title,
+.card-modal-overlay .visual-card-title {
+  display: none !important;
+}
+
+#card-modal-title,
+#modal-song-title,
+.card-modal-title {
+  color: var(--gold);
+  font-size: 18px;
+  margin: 10px 0 6px;
+  overflow-wrap: anywhere;
+}
+
+#card-modal-info,
+#modal-song-info,
+.card-modal-info {
+  font-size: 12px;
+  color: var(--light-purple);
+  margin: 5px 0 12px;
+  overflow-wrap: anywhere;
+}
+
+#card-modal-favorite,
+#modal-favorite,
+.card-modal-favorite {
+  width: 100%;
+  max-width: 280px;
+  margin: 8px auto;
+}
+
+.card-modal-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.card-modal-actions button {
+  width: 100%;
+  max-width: 280px;
+}
+
+/* 特殊称号 */
+
+#title-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.title-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px 6px;
+  border: 1px solid #a785c7;
+  border-radius: 14px;
+  background: #352348bb;
+}
+
+.title-card.unlocked {
+  border-color: var(--gold);
+  background: linear-gradient(
+    #654687,
+    #24152f
+  );
+  box-shadow: 0 0 10px #f5d99b33;
+}
+
+.title-card.locked {
+  opacity: 0.6;
+  filter: grayscale(0.6);
+}
+
+.title-emblem,
+.title-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border: 1px solid #d5b87b88;
+  border-radius: 50%;
+  background: #24152f;
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.title-name {
+  margin: 3px 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.title-description,
+.title-condition {
+  margin: 0;
+  font-size: 10px;
+  color: #e1cdef;
+  overflow-wrap: anywhere;
+}
+
+.title-state {
+  margin: 4px 0;
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+/* 爵位昇格・称号解放演出 */
+
+#achievement-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: #10071de8;
+  backdrop-filter: blur(8px);
+}
+
+#achievement-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 25px 18px;
+  border: 2px solid var(--gold);
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #ae82d477,
+      transparent 75%
+    ),
+    #24152f;
+  box-shadow:
+    0 0 35px #f5d99b66,
+    inset 0 0 20px #b890df33;
+  text-align: center;
+  animation: achievement-appear 0.6s ease-out;
+}
+
+#achievement-type {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+#achievement-emblem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 95px;
+  height: 95px;
+  margin: 15px auto;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: radial-gradient(
+    #9873bc,
+    #44245f
+  );
+  color: var(--gold);
+  font-size: 55px;
+  box-shadow: 0 0 30px #f5d99b55;
+  animation: emblem-glow 2s ease-in-out infinite;
+}
+
+#achievement-heading {
+  margin: 12px 0 5px;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+#achievement-name {
+  margin: 5px 0;
+  color: #fff0c6;
+  font-size: 21px;
+}
+
+#achievement-message {
+  color: #e1cdef;
+  font-size: 13px;
+}
+
+#achievement-close {
+  min-width: 160px;
+  margin-top: 15px;
 }
 
 /* サウンド設定 */
@@ -682,7 +1337,7 @@ img {
 footer {
   padding: 20px 10px;
   text-align: center;
-  color: #d1b6e8;
+  color: var(--light-purple);
   font-size: 12px;
   background: #170d29bb;
 }
@@ -701,6 +1356,7 @@ footer {
   0%, 100% {
     transform: rotate(-2deg);
   }
+
   50% {
     transform: rotate(2deg);
   }
@@ -710,6 +1366,7 @@ footer {
   from {
     transform: translateY(0) rotate(-15deg);
   }
+
   to {
     transform: translateY(-22px) rotate(20deg);
   }
@@ -719,6 +1376,7 @@ footer {
   0%, 100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-7px);
   }
@@ -728,6 +1386,7 @@ footer {
   0%, 100% {
     opacity: 0;
   }
+
   25% {
     opacity: 1;
   }
@@ -738,6 +1397,7 @@ footer {
     transform: scale(0.85);
     opacity: 0.6;
   }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -749,38 +1409,77 @@ footer {
     transform: translateY(25px) scale(0.7);
     opacity: 0;
   }
+
   to {
     transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
 
+@keyframes modal-appear {
+  from {
+    transform: translateY(15px) scale(0.96);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes achievement-appear {
+  from {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes emblem-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px #f5d99b44;
+  }
+
+  50% {
+    box-shadow: 0 0 35px #f5d99baa;
+  }
+}
+
 /* スマートフォン */
 
 @media (max-width: 600px) {
-  section {
-    padding: 12px;
+  main {
+    padding: 10px;
   }
 
-  #collection-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+  section {
+    padding: 12px;
   }
 
   h2 {
     font-size: 19px;
   }
 
-  .pagination {
-    gap: 8px;
-  }
-
   body {
     background-attachment: scroll;
   }
 
+  #collection-list,
+  #pending-list,
+  #history-list,
+  #favorite-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
   .collection-card {
     padding: 3px;
+    gap: 2px;
   }
 
   .collection-card .card-title {
@@ -791,8 +1490,62 @@ footer {
     font-size: 9px;
   }
 
+  .song-card {
+    padding: 4px;
+  }
+
+  .song-card p {
+    font-size: 10px;
+  }
+
   .draw-result-card {
     padding: 5px;
+  }
+
+  .pagination {
+    gap: 8px;
+  }
+
+  #rank-name {
+    font-size: 23px;
+  }
+
+  #rank-panel {
+    padding: 10px;
+  }
+
+  .kingdom-stat strong {
+    font-size: 19px;
+  }
+
+  #card-modal,
+  #card-overlay,
+  #card-detail-overlay,
+  .card-modal,
+  .card-modal-overlay {
+    padding: 10px;
+  }
+
+  #card-modal-content,
+  #card-dialog,
+  #card-detail-dialog,
+  .card-modal-content,
+  .card-modal-dialog {
+    padding: 12px;
+  }
+
+  #card-modal-image,
+  #modal-card,
+  .card-modal-image,
+  .card-modal-visual {
+    width: 85%;
+    max-width: 260px;
+  }
+
+  #card-modal-title,
+  #modal-song-title,
+  .card-modal-title {
+    font-size: 16px;
   }
 }
 
