@@ -1032,22 +1032,33 @@ function loadYouTubeAPI() {
 let serverPlayback = null;
 let serverBusy = false;
 let serverLast = 0;
+let serverFinal = null;
+let displayWatched = 0;
+let displayTick = 0;
 async function sampleServer(song, position, state, rate) {
-  if (state !== 1 || rate !== 1) { serverPlayback = null; return; }
-  if (serverBusy || performance.now() - serverLast < 5000 && serverPlayback) return;
   const generation = playerToken;
+  const active = state === 1 && rate === 1;
+  const final = (state === 0 || state === 2) && rate === 1;
+  if (!active && !final) { serverPlayback = null; serverFinal = null; return; }
+  if (final && serverPlayback) serverFinal = {song, position, generation};
+  if (serverBusy) return;
+  if (!active && !serverFinal) return;
+  const age = performance.now() - serverLast;
+  if (serverPlayback && age < (final ? 2100 : 5000)) return;
   const previous = serverPlayback;
+  if (final) { position = serverFinal.position; serverFinal = null; }
   serverBusy = true; serverLast = performance.now();
   try {
     const response = await fetch('/api/playback', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:song.id,position,start:!previous,token:previous?.token})});
-    if (!response.ok) { serverPlayback=null; return; }
+    if (generation !== playerToken || current?.id !== song.id) return;
+    if (!response.ok) { serverPlayback=null; serverFinal=null; return; }
     const data=await response.json();
-    if (generation !== playerToken || current?.id !== song.id || player?.getPlayerState() !== 1 || player?.getPlaybackRate() !== 1 || (previous && serverPlayback !== previous)) return;
-    serverPlayback={token:data.token};
+    if (generation !== playerToken || current?.id !== song.id) return;
     listening[song.id]={duration:data.duration,ranges:data.ranges};
+    serverPlayback=final ? null : {token:data.token};
     if(data.owned) completeSong(song,true);
     updateModalProgress();
-  } catch { serverPlayback=null; } finally { serverBusy=false; }
+  } catch { if(generation===playerToken) {serverPlayback=null; serverFinal=null;} } finally { serverBusy=false; }
 }
 
 function samplePlayback() {
@@ -1062,7 +1073,11 @@ function samplePlayback() {
     const state = player.getPlayerState();
     const rate = player.getPlaybackRate() || 1;
     const now = performance.now();
-    if (kingdomMode) { if (Number.isFinite(position)) void sampleServer(current, position, state, rate); return; }
+    if (kingdomMode) {
+      if (Number.isFinite(position)) void sampleServer(current, position, state, rate);
+      updateModalProgress();
+      return;
+    }
 
     if (
       !Number.isFinite(duration) ||
@@ -1120,6 +1135,9 @@ function samplePlayback() {
 
 function stopPlayer() {
   serverPlayback = null;
+  serverFinal = null;
+  displayWatched = 0;
+  displayTick = 0;
   playerToken++;
 
   if (playerTimer) {
@@ -1203,8 +1221,19 @@ function updateModalProgress() {
   $("modal-listening-percent").textContent =
     percent.toFixed(1) + "%";
 
+  const confirmed = watchedSeconds(current);
+  if (kingdomMode) {
+    const now = performance.now();
+    if (!displayTick || confirmed < displayWatched) displayWatched = confirmed;
+    else if (now - displayTick >= 1000) {
+      displayWatched = Math.min(confirmed, displayWatched + Math.floor((now-displayTick)/1000));
+      displayTick = now;
+    }
+    if (!displayTick) displayTick = now;
+    if (!playerReady || player?.getPlayerState() === 0 || player?.getPlayerState() === 2) displayWatched = confirmed;
+  }
   $("modal-listening-time").textContent =
-    formatTime(watchedSeconds(current)) +
+    formatTime(kingdomMode ? displayWatched : confirmed) +
     " / " + formatTime(data.duration);
 
   setProgress(
@@ -1320,7 +1349,7 @@ function createListeningPanel() {
     element(
       "p",
       "listening-help",
-      "飛ばした部分や同じ部分の繰り返しは重複加算されません。視聴進捗は端末に保存されます。"
+      "飛ばした部分や同じ部分の繰り返しは重複加算されません。視聴進捗はログイン中はアカウントに、未ログイン時は端末に保存されます。"
     )
   );
 
@@ -2507,7 +2536,7 @@ createListeningPanel = function() {
   if (help) {
     help.replaceChildren(
       element("span", "", "スキップ・重複再生は加算されません。"),
-      element("span", "", "視聴進捗は端末に保存されます。")
+      element("span", "", "視聴進捗はログイン中はアカウントに、未ログイン時は端末に保存されます。")
     );
   }
 
