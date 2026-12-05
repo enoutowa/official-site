@@ -28,6 +28,7 @@ jobs:
           python3 - <<'PY'
           import os
           import json
+          import re
           import urllib.request
           import urllib.parse
 
@@ -61,15 +62,40 @@ jobs:
                       break
               return ids
 
+          def duration_seconds(duration):
+              match = re.fullmatch(
+                  r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?",
+                  duration
+              )
+              if not match:
+                  raise ValueError("Unknown duration: " + duration)
+
+              days, hours, minutes, seconds = [
+                  int(v or 0) for v in match.groups()
+              ]
+
+              return (
+                  days * 86400
+                  + hours * 3600
+                  + minutes * 60
+                  + seconds
+              )
+
           ids = get_playlist_ids(playlist)
           excluded_ids = set(get_playlist_ids(exclude_playlist))
 
           print("Total uploads:", len(ids))
-          print("Collaboration videos:", len(excluded_ids))
 
-          ids = [v for v in ids if v not in excluded_ids]
+          collaboration_count = sum(
+              1 for v in ids if v in excluded_ids
+          )
+
+          ids = list(dict.fromkeys(
+              v for v in ids if v not in excluded_ids
+          ))
 
           videos = []
+          short_count = 0
 
           for i in range(0, len(ids), 50):
               data = api("videos", {
@@ -86,6 +112,12 @@ jobs:
                   if not status.get("embeddable"):
                       continue
 
+                  duration = item["contentDetails"]["duration"]
+
+                  if duration_seconds(duration) <= 60:
+                      short_count += 1
+                      continue
+
                   snippet = item["snippet"]
 
                   videos.append({
@@ -95,7 +127,7 @@ jobs:
                       "thumbnail": snippet["thumbnails"]["high"]["url"]
                           if "high" in snippet["thumbnails"]
                           else snippet["thumbnails"]["default"]["url"],
-                      "duration": item["contentDetails"]["duration"],
+                      "duration": duration,
                       "tags": snippet.get("tags", [])
                   })
 
@@ -105,6 +137,8 @@ jobs:
           with open("gacha-videos.json", "w", encoding="utf-8") as f:
               json.dump(videos, f, ensure_ascii=False, indent=2)
 
+          print("Collaboration videos excluded:", collaboration_count)
+          print("Videos up to 60 seconds excluded:", short_count)
           print("Videos collected:", len(videos))
           PY
 
