@@ -3525,3 +3525,70 @@ if (songs.length) {
   setupFilters();
   renderLists();
 }
+
+// ===== リボン位置・設定ボタン修正 V25 =====
+
+const ribbonFixedCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = ribbonFixedCard(song, locked);
+
+  if (locked) return card;
+
+  const title = card.querySelector(
+    ".visual-card-title"
+  );
+
+  if (!title) return card;
+
+  const gold = isMV(song);
+  const length = [...song.title].length;
+
+  const size =
+    length <= 10 ? 5.5 :
+    length <= 18 ? 4.5 :
+    length <= 26 ? 3.6 :
+    length <= 40 ? 2.9 :
+    2.3;
+
+  const styles = {
+    left: "50%",
+    top: gold ? "80%" : "75%",
+    width: "60%",
+    height: "6%",
+    transform: "translate(-50%, -50%)",
+    padding: "0",
+    margin: "0",
+    "font-size": size + "cqw",
+    "line-height": "1.15",
+    "text-align": "center",
+    "align-items": "center",
+    "justify-content": "center",
+    "box-sizing": "border-box",
+    color: gold ? "#51351b" : "#392448"
+  };
+
+  for (const [key, value] of
+    Object.entries(styles)) {
+    title.style.setProperty(
+      key, value, "important"
+    );
+  }
+
+  return card;
+};
+
+const settingsSizeFix = element("style");
+
+settingsSizeFix.textContent = `
+body .gacha-nav #settings-button img {
+  transform: scale(.93, .77) !important;
+  transform-origin: center !important;
+}
+`;
+
+document.head.append(settingsSizeFix);
+
+if (songs.length) {
+  renderLists();
+}
