@@ -34,7 +34,9 @@ jobs:
 
           key = os.environ["YOUTUBE_API_KEY"]
 
+          channel = "UC8sKg9IId5zHjA3URUjr-lQ"
           playlist = "UU8sKg9IId5zHjA3URUjr-lQ"
+
           exclude_playlist = "PLGj1NoE9GK8k"
           artcore_playlist = "PLMGg2H__7sXU"
           bgm_playlist = "PLc_faLUok9Uw"
@@ -49,27 +51,59 @@ jobs:
           def get_playlist_ids(playlist_id):
               ids = []
               token = ""
+
               while True:
                   params = {
                       "part": "contentDetails",
                       "playlistId": playlist_id,
                       "maxResults": 50
                   }
+
                   if token:
                       params["pageToken"] = token
+
                   data = api("playlistItems", params)
+
                   for item in data["items"]:
                       ids.append(item["contentDetails"]["videoId"])
+
                   token = data.get("nextPageToken")
+
                   if not token:
                       break
+
               return ids
+
+          def get_channel_playlists():
+              playlists = []
+              token = ""
+
+              while True:
+                  params = {
+                      "part": "snippet",
+                      "channelId": channel,
+                      "maxResults": 50
+                  }
+
+                  if token:
+                      params["pageToken"] = token
+
+                  data = api("playlists", params)
+                  playlists.extend(data["items"])
+
+                  token = data.get("nextPageToken")
+
+                  if not token:
+                      break
+
+              return playlists
 
           def duration_seconds(duration):
               match = re.fullmatch(
                   r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?",
                   duration
               )
+
               if not match:
                   raise ValueError("Unknown duration: " + duration)
 
@@ -84,10 +118,77 @@ jobs:
                   + seconds
               )
 
+          rules = [
+              ("美毒", "vkei", None),
+              ("首輪から薬指まで", "vkei", "首輪から薬指まで"),
+              ("和ノ彩", "japanese", None),
+              ("Beyond Words", "western", "言葉の向こうへ"),
+              ("Melverl", "vocaloid", "メルヴェル"),
+              ("ラベ場所劇場", "comedy", "ラベ場所劇場"),
+              ("ラベ場所MV", None, "ラベ場所MV"),
+              ("朔望", None, "朔望・対曲"),
+              ("Memory", None, "Memory"),
+              ("作者を信じるな", "novelty", "作者を信じるな"),
+              ("魔王を討伐しに行ったら", None, "魔王を討伐しに行ったら"),
+              ("偽りの正義", "dark", "偽りの正義、その結末"),
+              ("ちゅの呪い", "denpa", "ちゅの呪い"),
+              ("すれ違い", None, "すれ違い"),
+              ("独白", None, "独白"),
+              ("綴", "ballad", "綴"),
+              ("双国恋戦記", None, "双国恋戦記"),
+              ("ラベンダー畑の小さな物語", None, "子供たちの歌")
+          ]
+
           ids = get_playlist_ids(playlist)
           excluded_ids = set(get_playlist_ids(exclude_playlist))
           artcore_ids = set(get_playlist_ids(artcore_playlist))
           bgm_ids = set(get_playlist_ids(bgm_playlist))
+
+          vocal_ids = set()
+          genre_map = {}
+          series_map = {}
+          playlist_map = {}
+
+          for pl in get_channel_playlists():
+              title = pl["snippet"]["title"]
+              pid = pl["id"]
+
+              if pid in (
+                  exclude_playlist,
+                  artcore_playlist,
+                  bgm_playlist
+              ):
+                  continue
+
+              matched = [
+                  rule for rule in rules
+                  if title.startswith(rule[0])
+              ]
+
+              if not matched:
+                  continue
+
+              members = get_playlist_ids(pid)
+
+              print("Playlist:", title, len(members))
+
+              for video_id in members:
+                  vocal_ids.add(video_id)
+
+                  playlist_map.setdefault(
+                      video_id, set()
+                  ).add(title)
+
+                  for _, genre, series in matched:
+                      if genre:
+                          genre_map.setdefault(
+                              video_id, set()
+                          ).add(genre)
+
+                      if series:
+                          series_map.setdefault(
+                              video_id, set()
+                          ).add(series)
 
           print("Total uploads:", len(ids))
 
@@ -101,9 +202,21 @@ jobs:
 
           videos = []
           short_count = 0
-          artcore_count = 0
-          bgm_count = 0
+          vocal_count = 0
+          instrumental_count = 0
           unknown_count = 0
+
+          genre_priority = [
+              "vkei",
+              "japanese",
+              "western",
+              "vocaloid",
+              "denpa",
+              "ballad",
+              "dark",
+              "novelty",
+              "comedy"
+          ]
 
           for i in range(0, len(ids), 50):
               data = api("videos", {
@@ -132,43 +245,81 @@ jobs:
                   song_type = "unknown"
                   genre = "unknown"
 
+                  genres = set(
+                      genre_map.get(video_id, set())
+                  )
+
+                  series = sorted(
+                      series_map.get(video_id, set())
+                  )
+
                   if video_id in bgm_ids:
                       song_type = "instrumental"
                       genre = "bgm"
-                      bgm_count += 1
+                      genres.add("bgm")
+
+                      if video_id in artcore_ids:
+                          genres.add("artcore")
+
+                      instrumental_count += 1
 
                   elif video_id in artcore_ids:
                       song_type = "instrumental"
                       genre = "artcore"
-                      artcore_count += 1
+                      genres.add("artcore")
+                      instrumental_count += 1
+
+                  elif video_id in vocal_ids:
+                      song_type = "vocal"
+                      vocal_count += 1
+
+                      for candidate in genre_priority:
+                          if candidate in genres:
+                              genre = candidate
+                              break
 
                   else:
                       unknown_count += 1
+
+                  if not genres:
+                      genres.add("unknown")
+
+                  thumbnails = snippet["thumbnails"]
 
                   videos.append({
                       "id": video_id,
                       "title": snippet["title"],
                       "publishedAt": snippet["publishedAt"],
-                      "thumbnail": snippet["thumbnails"]["high"]["url"]
-                          if "high" in snippet["thumbnails"]
-                          else snippet["thumbnails"]["default"]["url"],
+                      "thumbnail": thumbnails.get(
+                          "high", thumbnails["default"]
+                      )["url"],
                       "duration": duration,
                       "tags": snippet.get("tags", []),
                       "type": song_type,
-                      "genre": genre
+                      "genre": genre,
+                      "genres": sorted(genres),
+                      "series": series,
+                      "playlists": sorted(
+                          playlist_map.get(video_id, set())
+                      )
                   })
 
           if not videos:
               raise SystemExit("No public embeddable videos found")
 
           with open("gacha-videos.json", "w", encoding="utf-8") as f:
-              json.dump(videos, f, ensure_ascii=False, indent=2)
+              json.dump(
+                  videos,
+                  f,
+                  ensure_ascii=False,
+                  indent=2
+              )
 
-          print("Collaboration videos excluded:", collaboration_count)
+          print("Collaboration excluded:", collaboration_count)
           print("Videos up to 60 seconds excluded:", short_count)
-          print("Artcore:", artcore_count)
-          print("Free BGM:", bgm_count)
-          print("Unclassified:", unknown_count)
+          print("Vocal:", vocal_count)
+          print("Instrumental:", instrumental_count)
+          print("Unclassified type:", unknown_count)
           print("Videos collected:", len(videos))
           PY
 
