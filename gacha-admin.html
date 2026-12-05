@@ -1,0 +1,550 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>トワガチャ 楽曲確認用</title><style>
+:root{color-scheme:only light}*{box-sizing:border-box}body{margin:0;background:#211333;color:#f8e5b4;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:16px}h1{font-size:24px}a{color:#f8e5b4}header{position:sticky;top:0;background:#211333;z-index:100;padding:10px 0}input,select,button,textarea{font:inherit;padding:9px;border:1px solid #a88d60;border-radius:8px;background:#39264e;color:#fff;max-width:100%}button{cursor:pointer}.filters{display:flex;flex-wrap:wrap;gap:8px}.filters>*{flex:1 1 140px;min-width:0}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.item{border:1px solid #9276a8;border-radius:14px;padding:10px;background:#302044;min-width:0}.item.marked{border:2px solid #ff9b8c}.name{overflow-wrap:anywhere;font-weight:bold}.info{font-size:12px;color:#ddd0e9;overflow-wrap:anywhere}.mark{display:flex;align-items:center;gap:5px;font-size:14px}.mark input{width:20px;height:20px}textarea{width:100%;min-height:100px}#status{font-size:14px}.visual-card{max-width:260px} @media(min-width:700px){#cards{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+</style></head><body><main><h1>トワガチャ｜楽曲確認用</h1><p>全カードを表向きで表示。除外チェックは確認用で、ガチャの保存データや登録曲は変更しません。</p><a href="gacha.html">通常のガチャへ</a><header><div class="filters"><input id="search" placeholder="曲名・動画IDで検索"><select id="type"></select><select id="genre"></select><select id="series"></select><select id="rarity"><option value="all">全カード</option><option value="gold">金色</option><option value="purple">紫色</option></select><label class="mark"><input id="only" type="checkbox">除外候補のみ</label></div><p id="status" role="status">読み込み中…</p><button id="export">除外候補を出力</button> <button id="reset">チェック解除</button></header><section id="output" hidden><p>除外候補（動画IDと曲名）</p><textarea id="result" readonly></textarea><button id="copy">コピー</button><span id="notice" role="status"></span></section><div id="cards"></div></main><script>
+const $=id=>document.getElementById(id);const ASSET="images/gacha/";function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+const GENRE_LABELS = {
+  artcore: "アートコア",
+  bgm: "BGM",
+  vkei: "V系",
+  vocaloid: "ボカロ",
+  rock: "ロック",
+  metal: "メタル",
+  pop: "ポップ",
+  ballad: "バラード",
+  cinematic: "シネマティック",
+  japanese: "和風",
+  western: "洋楽",
+  denpa: "電波",
+  edm: "EDM",
+  comedy: "コミカル",
+  novelty: "ネタ曲",
+  dark: "ダーク"
+};
+
+function songText(song) {
+  return [
+    song.title,
+    ...(song.tags || [])
+  ].join(" ").toLowerCase();
+}
+
+function classify(song) {
+  if (
+    song.type === "instrumental" ||
+    song.type === "vocal"
+  ) {
+    return song.type;
+  }
+
+  const text = songText(song);
+
+  if (/フリーbgm|インスト|instrumental|off vocal|オフボーカル/.test(text)) {
+    return "instrumental";
+  }
+
+  if (/ボカロ|vocaloid|歌って|歌詞|歌唱|vocal|歌あり/.test(text)) {
+    return "vocal";
+  }
+
+  return "unknown";
+}
+
+function isBGM(song) {
+  return song.genre === "bgm" ||
+    (song.genres || []).includes("bgm") ||
+    /フリーbgm/.test(songText(song));
+}
+
+function genres(song) {
+  const result = new Set();
+
+  for (const value of [
+    song.genre,
+    ...(song.genres || [])
+  ]) {
+    if (GENRE_LABELS[value]) {
+      result.add(GENRE_LABELS[value]);
+    }
+  }
+
+  const rules = [
+    ["V系", /v系|ヴィジュアル系|ビジュアル系|visual kei/],
+    ["ボカロ", /ボカロ|vocaloid/],
+    ["ロック", /ロック|rock/],
+    ["メタル", /メタル|metal/],
+    ["ポップ", /ポップ|pop/],
+    ["バラード", /バラード|ballad/],
+    ["アートコア", /アートコア|artcore/],
+    ["シネマティック", /cinematic|シネマティック/],
+    ["和風", /和風|和ロック|和楽器/],
+    ["電波", /電波/],
+    ["EDM", /edm/],
+    ["BGM", /bgm/]
+  ];
+
+  for (const [name, pattern] of rules) {
+    if (pattern.test(songText(song))) {
+      result.add(name);
+    }
+  }
+
+  return result.size ? [...result] : ["未分類"];
+}
+
+function seriesNames(song) {
+  return Array.isArray(song.series)
+    ? song.series.filter(name => typeof name === "string")
+    : [];
+}
+
+function isMV(song) {
+  if (song.isMV === true || song.mv === true) {
+    return true;
+  }
+
+  const names = [
+    ...seriesNames(song),
+    ...(Array.isArray(song.playlists) ? song.playlists : []),
+    ...(Array.isArray(song.playlistTitles) ? song.playlistTitles : [])
+  ];
+
+  return names.some(item => {
+    const name = typeof item === "string"
+      ? item
+      : item?.title || item?.name || "";
+
+    return name.replace(/\s/g, "")
+      .toLowerCase()
+      .startsWith("ラベ場所mv");
+  });
+}
+
+function typeLabel(song) {
+  if (isBGM(song)) return "フリーBGM";
+  if (classify(song) === "instrumental") return "インスト";
+  if (classify(song) === "vocal") return "歌あり";
+  return "楽曲タイプ未分類";
+}
+
+function songInfo(song) {
+  return [...new Set([
+    ...(isMV(song) ? ["MV"] : []),
+    typeLabel(song),
+    ...genres(song),
+    ...seriesNames(song)
+  ])].join(" / ");
+}
+
+const fixedSeriesNames = seriesNames;
+
+seriesNames = function(song) {
+  const names = new Set(fixedSeriesNames(song));
+
+  const playlists = [
+    ...(song.playlists || []),
+    ...(song.playlistTitles || [])
+  ];
+
+  if (playlists.some(name =>
+    String(name).replace(/\s/g, "")
+      .includes("和ノ彩")
+  )) {
+    names.add("和ノ彩");
+  }
+
+  if (names.has("和の彩")) {
+    names.delete("和の彩");
+    names.add("和ノ彩");
+  }
+
+  return [...names];
+};
+
+async function fetchSongs() {
+  const sources = [
+    "https://raw.githubusercontent.com/enoutowa/official-site/main/gacha-videos.json",
+    "gacha-videos.json"
+  ];
+
+  for (const url of sources) {
+    try {
+      const response = await fetch(url, {
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        throw new Error("Load failed");
+      }
+
+      const data = await response.json();
+
+      if (!Array.isArray(data) || !data.length) {
+        throw new Error("Invalid data");
+      }
+
+      return data;
+
+    } catch (error) {
+      console.warn("Data source failed:", error);
+    }
+  }
+
+  throw new Error("All data sources failed");
+}
+
+function makeVisualCard(song, locked = false) {
+  const gold = isMV(song);
+
+  const card = element("div", "visual-card");
+
+  Object.assign(card.style, {
+    position: "relative",
+    width: "100%",
+    aspectRatio: "1 / 2",
+    margin: "0 auto",
+    backgroundImage:
+      `url("${ASSET}card-${gold ? "gold" : "purple"}-${locked ? "back" : "front"}.png")`,
+    backgroundSize: "100% 100%",
+    backgroundRepeat: "no-repeat"
+  });
+
+  if (!locked) {
+    const art = element("img");
+
+    art.src = song.thumbnail ||
+      "https://i.ytimg.com/vi/" +
+      encodeURIComponent(song.id) +
+      "/hqdefault.jpg";
+
+    art.alt = song.title;
+    art.loading = "lazy";
+
+    Object.assign(art.style, {
+      position: "absolute",
+      left: "12%",
+      top: "31%",
+      width: "76%",
+      height: "29%",
+      objectFit: "cover",
+      borderRadius: "5px"
+    });
+
+    card.append(art);
+  }
+
+  return card;
+}
+
+const royalCardFont = element("link");
+
+royalCardFont.rel = "stylesheet";
+royalCardFont.href =
+  "https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap";
+
+document.head.append(royalCardFont);
+
+const royalCardStyle = element("style");
+
+royalCardStyle.textContent = `
+.visual-card {
+  container-type: inline-size;
+}
+
+.visual-card .visual-card-title,
+#card-modal .visual-card-title {
+  position: absolute !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  left: 15% !important;
+  top: 72% !important;
+  width: 70% !important;
+  height: 8% !important;
+  padding: 0 2% !important;
+
+  font-family:
+    "Noto Serif JP",
+    "Yu Mincho",
+    serif !important;
+
+  font-size: var(--royal-title-size, 4.8cqw) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+
+  color: #392448 !important;
+
+  text-shadow:
+    0 1px 1px #fff5d8 !important;
+
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+.visual-card .royal-thumbnail {
+  position: absolute;
+  left: 12%;
+  top: 33%;
+  width: 76%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.visual-card .royal-thumbnail img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+}
+`;
+
+document.head.append(royalCardStyle);
+
+const previousRoyalCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = previousRoyalCard(song, locked);
+
+  if (locked) return card;
+
+  let title = card.querySelector(
+    ".visual-card-title"
+  );
+
+  if (!title) {
+    title = element(
+      "div",
+      "visual-card-title"
+    );
+
+    card.append(title);
+  }
+
+  // 曲名を省略せず表示
+
+  title.textContent = song.title;
+  title.classList.remove("long-title");
+
+  const length = [...song.title].length;
+
+  const size =
+    length <= 10 ? 5 :
+    length <= 18 ? 4.5 :
+    length <= 26 ? 3.8 :
+    length <= 40 ? 3.2 :
+    2.6;
+
+  title.style.setProperty(
+    "--royal-title-size",
+    size + "cqw"
+  );
+
+  // サムネイルを16:9で表示
+
+  const art = card.querySelector("img");
+
+  if (art) {
+    const frame = element(
+      "div",
+      "royal-thumbnail"
+    );
+
+    art.before(frame);
+    frame.append(art);
+
+    art.style.cssText = "";
+
+    art.src =
+      "https://i.ytimg.com/vi/" +
+      encodeURIComponent(song.id) +
+      "/maxresdefault.jpg";
+
+    art.onerror = () => {
+      art.onerror = null;
+
+      art.src = song.thumbnail ||
+        "https://i.ytimg.com/vi/" +
+        encodeURIComponent(song.id) +
+        "/hqdefault.jpg";
+    };
+
+    art.onload = () => {
+      if (art.naturalWidth <= 120) {
+        art.onload = null;
+
+        art.src = song.thumbnail ||
+          "https://i.ytimg.com/vi/" +
+          encodeURIComponent(song.id) +
+          "/hqdefault.jpg";
+      }
+    };
+  }
+
+  return card;
+};
+
+const fixedVisualCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = fixedVisualCard(song, locked);
+
+  if (locked) return card;
+
+  card.style.setProperty(
+    "flex-shrink", "0", "important"
+  );
+
+  let title = card.querySelector(
+    ".visual-card-title"
+  );
+
+  if (!title) {
+    title = element(
+      "div", "visual-card-title"
+    );
+    card.append(title);
+  }
+
+  title.textContent = song.title;
+
+  const styles = {
+    position: "absolute",
+    display: "flex",
+    visibility: "visible",
+    opacity: "1",
+    left: "16%",
+    top: isMV(song) ? "76%" : "76%",
+    width: "68%",
+    height: "6%",
+    margin: "0",
+    padding: "0",
+    "box-sizing": "border-box",
+    "align-items": "center",
+    "justify-content": "center",
+    "text-align": "center",
+    "font-weight": "700",
+    "font-size": "var(--royal-title-size, 4cqw)",
+    "line-height": "1.1",
+    color: "#392448",
+    "z-index": "50",
+    "white-space": "normal",
+    "overflow-wrap": "anywhere",
+    "overflow": "hidden"
+  };
+
+  for (const [key, value] of
+    Object.entries(styles)) {
+    title.style.setProperty(
+      key, value, "important"
+    );
+  }
+
+  return card;
+};
+
+const ribbonFixedCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = ribbonFixedCard(song, locked);
+
+  if (locked) return card;
+
+  const title = card.querySelector(
+    ".visual-card-title"
+  );
+
+  if (!title) return card;
+
+  const gold = isMV(song);
+  const length = [...song.title].length;
+
+  const size =
+    length <= 10 ? 5.5 :
+    length <= 18 ? 4.5 :
+    length <= 26 ? 3.6 :
+    length <= 40 ? 2.9 :
+    2.3;
+
+  const styles = {
+    left: gold ? "52.5%" : "50%",
+    top: gold ? "80%" : "75%",
+    width: "60%",
+    height: "6%",
+    transform: "translate(-50%, -50%)",
+    padding: "0",
+    margin: "0",
+    "font-size": size + "cqw",
+    "line-height": "1.15",
+    "text-align": "center",
+    "align-items": "center",
+    "justify-content": "center",
+    "box-sizing": "border-box",
+    color: gold ? "#51351b" : "#392448"
+  };
+
+  for (const [key, value] of
+    Object.entries(styles)) {
+    title.style.setProperty(
+      key, value, "important"
+    );
+  }
+
+  // V29: 長い曲名の末尾の補足を独立した行に表示
+  const parts = song.title.match(/^(.*?)\s*(【[^】]+】)\s*$/u);
+  if (parts && parts[1].trim() && length > 12) {
+    const main = element("span", "", parts[1].trim());
+    const suffix = element("span", "", parts[2]);
+    const mainLength = [...parts[1].trim()].length;
+    const mainSize = Math.min(4.5, 56 / mainLength);
+    Object.assign(main.style, {
+      display: "block", maxWidth: "100%",
+      fontSize: mainSize + "cqw", lineHeight: "1.1"
+    });
+    Object.assign(suffix.style, {
+      display: "block", whiteSpace: "nowrap",
+      fontSize: Math.min(3.3, 56 / [...parts[2]].length) + "cqw",
+      lineHeight: "1.1"
+    });
+    title.replaceChildren(main, suffix);
+    title.style.setProperty("flex-direction", "column", "important");
+  }
+
+  return card;
+};
+
+
+const goldThumbnailCard = makeVisualCard;
+
+makeVisualCard = function(song, locked = false) {
+  const card = goldThumbnailCard(song, locked);
+
+  if (!locked && isMV(song)) {
+    const thumbnail = card.querySelector(
+      ".royal-thumbnail"
+    );
+
+    if (thumbnail) {
+      thumbnail.style.setProperty(
+        "left", "14.5%", "important"
+      );
+    }
+  }
+
+  return card;
+};
+
+
+let songs=[];const marked=new Set();try{for(const id of JSON.parse(localStorage.getItem('towa-admin-exclusion-draft')||'[]'))marked.add(id)}catch{}function saveDraft(){try{localStorage.setItem('towa-admin-exclusion-draft',JSON.stringify([...marked]))}catch{}}
+function options(id,values){$(id).replaceChildren(...[['all','すべて'],...values].map(([v,t])=>{const o=element('option','',t);o.value=v;return o}))}
+function render(){const q=$('search').value.trim().toLowerCase();const t=$('type').value,g=$('genre').value,s=$('series').value,r=$('rarity').value;const visible=songs.filter(x=>(!q||(x.title+' '+x.id).toLowerCase().includes(q))&&(t==='all'||(t==='bgm'?isBGM(x):classify(x)===t))&&(g==='all'||genres(x).includes(g))&&(s==='all'||seriesNames(x).includes(s))&&(r==='all'||(r==='gold')===isMV(x))&&(!$('only').checked||marked.has(x.id)));$('status').textContent=`全${songs.length}曲 / 表示${visible.length}曲 / 除外候補${songs.filter(x=>marked.has(x.id)).length}曲`;$('cards').replaceChildren();const frag=document.createDocumentFragment();for(const x of visible){const item=element('article','item'+(marked.has(x.id)?' marked':''));const check=element('input');check.type='checkbox';check.checked=marked.has(x.id);const label=element('label','mark');label.append(check,document.createTextNode('除外候補'));check.onchange=()=>{if(check.checked)marked.add(x.id);else marked.delete(x.id);saveDraft();render()};const link=element('a','','YouTubeで確認');link.href='https://www.youtube.com/watch?v='+encodeURIComponent(x.id);link.target='_blank';link.rel='noopener noreferrer';item.append(makeVisualCard(x),element('p','name',x.title),element('p','info',songInfo(x)),label,link);frag.append(item)}$('cards').append(frag)}
+$('export').onclick=()=>{$('output').hidden=false;$('result').value=JSON.stringify(songs.filter(x=>marked.has(x.id)).map(x=>({id:x.id,title:x.title})),null,2)};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').value);$('notice').textContent=' コピーしました'}catch{$('result').select();$('notice').textContent=' 選択した内容をコピーしてください'}};$('reset').onclick=()=>{if(confirm('除外候補のチェックをすべて解除しますか？')){marked.clear();saveDraft();render();$('output').hidden=true}};for(const id of ['search','type','genre','series','rarity','only'])$(id).addEventListener(id==='search'?'input':'change',render);
+(async()=>{try{songs=await fetchSongs();options('type',[['vocal','歌あり'],['instrumental','インスト'],['bgm','フリーBGM'],['unknown','未分類']]);for(const [id,fn] of [['genre',genres],['series',seriesNames]])options(id,[...new Set(songs.flatMap(fn))].sort((a,b)=>a.localeCompare(b,'ja')).map(x=>[x,x]));render()}catch(e){$('status').textContent='楽曲データを読み込めませんでした。再読み込みしてください。';console.error(e)}})();
+</script></body></html>
