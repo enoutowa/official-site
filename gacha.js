@@ -657,4 +657,168 @@ async function init() {
   }
 }
 
+
+// ===== 新しい楽曲分類・シリーズ対応 =====
+
+const GENRE_LABELS = {
+  artcore: "アートコア",
+  bgm: "BGM",
+  vkei: "V系",
+  vocaloid: "ボカロ",
+  rock: "ロック",
+  metal: "メタル",
+  pop: "ポップ",
+  ballad: "バラード",
+  cinematic: "シネマティック",
+  japanese: "和風",
+  western: "洋楽",
+  denpa: "電波",
+  edm: "EDM",
+  comedy: "コミカル",
+  novelty: "ネタ曲",
+  dark: "ダーク"
+};
+
+const previousGenres = genres;
+
+genres = function(song) {
+  const result = new Set();
+
+  const values = [
+    song.genre,
+    ...(song.genres || [])
+  ];
+
+  for (const value of values) {
+    if (GENRE_LABELS[value]) {
+      result.add(GENRE_LABELS[value]);
+    }
+  }
+
+  for (const name of previousGenres(song)) {
+    if (name !== "未分類") {
+      result.add(name);
+    }
+  }
+
+  return result.size
+    ? [...result]
+    : ["未分類"];
+};
+
+function seriesNames(song) {
+  return Array.isArray(song.series)
+    ? song.series
+    : [];
+}
+
+function songInfo(song) {
+  const parts = [
+    typeLabel(song),
+    ...genres(song),
+    ...seriesNames(song)
+  ];
+
+  return [...new Set(parts)].join(" / ");
+}
+
+const seriesSelect = document.createElement("select");
+
+seriesSelect.id = "series";
+seriesSelect.setAttribute(
+  "aria-label",
+  "シリーズ"
+);
+
+seriesSelect.disabled = true;
+
+$("genre").after(seriesSelect);
+
+function setupSeries() {
+  seriesSelect.replaceChildren();
+
+  const all = document.createElement("option");
+  all.value = "all";
+  all.textContent = "すべてのシリーズ";
+
+  seriesSelect.append(all);
+
+  const names = [...new Set(
+    songs.flatMap(song => seriesNames(song))
+  )].sort((a, b) => a.localeCompare(b, "ja"));
+
+  for (const name of names) {
+    const option = document.createElement("option");
+
+    option.value = name;
+    option.textContent = name;
+
+    seriesSelect.append(option);
+  }
+
+  seriesSelect.disabled = false;
+}
+
+const previousSetupGenres = setupGenres;
+
+setupGenres = function() {
+  previousSetupGenres();
+  setupSeries();
+};
+
+const previousGetPool = getPool;
+
+getPool = function() {
+  const series = seriesSelect.value;
+
+  return previousGetPool().filter(song => {
+    return (
+      series === "all" ||
+      seriesNames(song).includes(series)
+    );
+  });
+};
+
+seriesSelect.onchange = updatePoolCount;
+
+const previousMakeCard = makeCard;
+
+makeCard = function(song) {
+  const card = previousMakeCard(song);
+  const info = card.querySelector("small");
+
+  if (info) {
+    info.className = "song-info";
+    info.textContent = songInfo(song);
+  }
+
+  return card;
+};
+
+const previousShowSong = showSong;
+
+showSong = function(song, scroll = false) {
+  previousShowSong(song, scroll);
+
+  const info = $("result").querySelector("p");
+
+  if (info) {
+    info.textContent = songInfo(song);
+  }
+};
+
+const previousDraw = draw;
+
+$("draw-button").onclick = () => {
+  previousDraw();
+
+  if (drawing) {
+    seriesSelect.disabled = true;
+
+    setTimeout(() => {
+      seriesSelect.disabled = false;
+    }, 950);
+  }
+};
+
 init();
