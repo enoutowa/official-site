@@ -263,7 +263,7 @@ function emptyMessage(target, message) {
 function setProgress(track, fill, percent) {
   const value = Math.max(0, Math.min(100, percent));
 
-  fill.style.width = value + "%";
+  fill.style.setProperty("width", value + "%", "important");
   track.setAttribute("aria-valuenow", value.toFixed(1));
 }
 
@@ -2536,7 +2536,7 @@ createListeningPanel = function() {
   if (help) {
     help.replaceChildren(
       element("span", "", "スキップ・重複再生は加算されません。"),
-      element("span", "", "視聴進捗はログイン中はアカウントに、未ログイン時は端末に保存されます。")
+      element("span", "", kingdomMode ? "視聴進捗はアカウントに保存されます。" : "視聴進捗は端末に保存されます。")
     );
   }
 
