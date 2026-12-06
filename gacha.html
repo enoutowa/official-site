@@ -26,8 +26,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="gacha.css?v=30">
-  <script src="gacha-v2.js?v=30" defer></script>
+  <link rel="stylesheet" href="gacha.css?v=31">
+  <script src="gacha-v2.js?v=31" defer></script>
 
   <style id="final-design">
 
@@ -466,6 +466,17 @@
 </audio>
 
 <header id="top">
+  <button id="royal-menu-open" type="button" aria-label="王国メニュー" aria-haspopup="dialog">☰</button>
+  <dialog id="royal-menu" aria-label="王国メニュー">
+    <button id="royal-menu-close" type="button" aria-label="閉じる">×</button>
+    <h2>王国メニュー</h2>
+    <p id="menu-wallet" hidden>所持クラウン：<strong data-crown-balance>—</strong></p>
+    <a id="menu-profile" href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証・プロフィール</a>
+    <a href="#collection">楽曲図鑑</a><a href="#history">獲得履歴</a><a href="#favorites">お気に入り</a>
+    <button id="menu-settings" type="button">設定</button>
+    <a href="https://enoutowa.github.io/official-site/">公式サイト・お問い合わせ案内</a>
+    <form id="menu-logout" method="post" action="/auth/logout" hidden><button type="submit">ログアウト</button></form>
+  </dialog>
 
   <a class="home-link" href="index.html">
     公式サイトへ戻る
@@ -543,6 +554,7 @@
 </header>
 
 <main>
+  <section id="crown-panel" hidden><h2>♛ 所持クラウン</h2><strong data-crown-balance>—</strong><p>本日の獲得クラウン <span id="crown-today">—</span></p><div class="progress-track"><div class="progress-fill" id="crown-fill"></div></div><p id="crown-remaining"></p><small>毎日0時（日本時間）にリセット</small></section>
 
   <section id="kingdom" hidden>
 
@@ -1150,5 +1162,19 @@ window.addEventListener("DOMContentLoaded", () => {
 
 </script>
 
+<script>
+(() => {
+ const menu=document.getElementById('royal-menu'), open=document.getElementById('royal-menu-open');
+ open.onclick=()=>menu.showModal();
+ document.getElementById('royal-menu-close').onclick=()=>menu.close();
+ menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close();}});
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.close()));
+ document.getElementById('menu-settings').onclick=()=>{menu.close();document.getElementById('settings-button').click();};
+ if(location.origin==='https://enou-towa-gacha.miyu-run-0220.workers.dev'){
+ document.getElementById('menu-logout').hidden=false;document.getElementById('menu-wallet').hidden=false;
+ }else document.getElementById('menu-profile').textContent='戸籍登録・ログイン';
+ document.querySelector('.home-link').href='https://enoutowa.github.io/official-site/';
+})();
+</script>
 </body>
 </html>

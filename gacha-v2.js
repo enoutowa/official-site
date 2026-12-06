@@ -1029,6 +1029,15 @@ function loadYouTubeAPI() {
   return youtubePromise;
 }
 
+let crown = null, dailyView = null;
+function showCrown(value){
+ if(!value) return; crown=value;
+ for(const node of document.querySelectorAll('[data-crown-balance]')) node.textContent=value.balance+' C';
+ $('crown-today').textContent=value.today+' / '+value.limit;
+ $('crown-fill').style.width=Math.min(100,value.today/value.limit*100)+'%';
+ $('crown-remaining').textContent='本日あと'+Math.max(0,value.limit-value.today)+'クラウン獲得可能';
+ $('crown-panel').hidden=false;
+}
 let serverPlayback = null;
 let serverBusy = false;
 let serverLast = 0;
@@ -1049,12 +1058,13 @@ async function sampleServer(song, position, state, rate) {
   if (final) { position = serverFinal.position; serverFinal = null; }
   serverBusy = true; serverLast = performance.now();
   try {
-    const response = await fetch('/api/playback', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:song.id,position,start:!previous,token:previous?.token})});
+    const response = await fetch('/api/playback', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:song.id,position,start:!previous,token:previous?.token,ended:state===0})});
     if (generation !== playerToken || current?.id !== song.id) return;
     if (!response.ok) { serverPlayback=null; serverFinal=null; return; }
     const data=await response.json();
     if (generation !== playerToken || current?.id !== song.id) return;
     listening[song.id]={duration:data.duration,ranges:data.ranges};
+    dailyView={id:song.id,ranges:data.dailyRanges||[],rewarded:data.crown?.rewarded}; showCrown(data.crown);
     serverPlayback=final ? null : {token:data.token};
     if(data.owned) completeSong(song,true);
     updateModalProgress();
@@ -1143,6 +1153,7 @@ function samplePlayback() {
 function stopPlayer() {
   serverPlayback = null;
   serverFinal = null;
+  dailyView = null;
   displayWatched = 0;
   displayTick = 0;
   playerToken++;
@@ -1226,7 +1237,7 @@ function updateModalProgress() {
   const percent = listeningPercent(current);
 
   $("modal-listening-percent").textContent =
-    percent.toFixed(1) + "%";
+    (percent >= 100 ? "100.0" : Math.min(99.9,Math.floor(percent*10)/10).toFixed(1)) + "%";
 
   const confirmed = watchedSeconds(current);
   if (kingdomMode) {
@@ -1240,7 +1251,7 @@ function updateModalProgress() {
     if (!playerReady || player?.getPlayerState() === 0 || player?.getPlayerState() === 2) displayWatched = confirmed;
   }
   $("modal-listening-time").textContent =
-    formatTime(kingdomMode ? displayWatched : confirmed) +
+    formatTime(percent >= 100 ? data.duration : confirmed) +
     " / " + formatTime(data.duration);
 
   setProgress(
@@ -1249,6 +1260,13 @@ function updateModalProgress() {
     percent
   );
 
+  if(kingdomMode){
+    let dailyNode=$('daily-crown-progress');
+    if(!dailyNode){dailyNode=element('p','listening-help'); dailyNode.id='daily-crown-progress'; $('modal-listening-panel').append(dailyNode);}
+    const valid=dailyView?.id===current.id && crown?.day===new Date(Date.now()+32400000).toISOString().slice(0,10);
+    const dailyPercent=valid&&data.duration?Math.min(100,dailyView.ranges.reduce((n,r)=>n+r[1]-r[0],0)/data.duration*100):0;
+    dailyNode.textContent=valid?'本日の視聴進捗：'+(Math.floor(dailyPercent*10)/10).toFixed(1)+'% ｜ '+(dailyView.rewarded?'本日の報酬獲得済み':crown.today>=crown.limit?'本日の上限に到達':'80％で50クラウン'):'本日の視聴進捗：確認中';
+  }
   const status = $("modal-listening-status");
 
   if (isOwned(current)) {
@@ -2432,7 +2450,7 @@ async function init() {
       const state = await response.json();
       collection=state.collection; owned=state.owned; drawHistory=state.history;
       favorites=Array.isArray(state.favorites)?state.favorites:[]; unlockedTitles=[]; listeningDays=[]; listening={};
-      kingdomReady=true;
+      kingdomReady=true; showCrown(state.crown);
       const notice=element("p","",state.name+" さん｜住民連携テスト：通常速度で80％視聴すると正式獲得。お気に入りはアカウントに保存されます。");
       const link=element("a","","住民証へ戻る"); link.href="/";
       notice.append(document.createTextNode(" "),link); $("status").before(notice);
