@@ -3762,10 +3762,10 @@ function renderResidentDisplay(){
   const choice=readBadge();
   const badge=choice==="none"?null:badgeItems().find(b=>b.id===choice&&b.available)||badgeItems().find(b=>b.id==="rank:"+RANKS.indexOf(getRank()));
   const emblem=$("rank-emblem"); emblem.replaceChildren(); emblem.hidden=!badge; if(badge) emblem.append(royalEmblem(badge.image,badge.name,badge.icon));
-  $("rank-name").textContent="現在の爵位："+getRank().name;
+  $("rank-name").hidden=true;
   const identity=element("div","resident-identity");identity.append(element("span","resident-avatar","♙"),element("span","resident-name",profileName));root.append(identity);
-  const title=profileTitles.find(t=>t.is_equipped===1)||profileTitles.find(t=>["kingdom_creator","kingdom_partner"].includes(t.id));
-  if(title){const row=element("div","resident-title-row");if(title.image){const img=document.createElement("img");img.src=title.image;img.alt=title.name;img.className="resident-banner";row.append(img);}else row.append(element("span","",title.name));root.append(row);}
+  const title=profileTitles.find(t=>!["kingdom_creator","kingdom_partner"].includes(t.id)&&Number(t.is_equipped)===1&&t.image);
+  if(title){const row=element("div","resident-title-row");const img=document.createElement("img");img.src=title.image;img.alt=title.name;img.className="resident-banner";img.addEventListener("error",()=>row.remove(),{once:true});row.append(img);root.append(row);}
 }
 const v32Kingdom=renderKingdom;renderKingdom=function(){v32Kingdom();renderResidentDisplay();$("kingdom-title-count").textContent=badgeItems().filter(b=>b.available).length;};
 renderTitles=function(){const items=badgeItems();$("title-count").textContent=items.filter(b=>b.available).length+" / "+items.length+" 個獲得";renderPage("title","title-list",items,b=>{const card=element("div","title-card "+(b.available?"unlocked":"locked"));card.append(royalEmblem(b.image,b.name,b.icon),element("p","title-name",b.name),element("p","title-description",b.description));if(b.available){const button=element("button","badge-choice",readBadge()===b.id?"装着中":"装着する");button.disabled=readBadge()===b.id;button.onclick=()=>chooseBadge(b.id);card.append(button);}else card.append(element("p","title-state","未獲得"));return card;},"バッジはまだありません");$("titles").hidden=false;const list=$("special-title-list");list.replaceChildren();for(const t of profileTitles){const box=element("div","",t.name);if(t.image){const img=document.createElement("img");img.src=t.image;img.alt=t.name;box.append(img);}list.append(box);}if(!profileTitles.length)list.textContent="獲得した特殊称号はまだありません";};renderers.title=renderTitles;
