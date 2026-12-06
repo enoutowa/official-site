@@ -1069,8 +1069,15 @@ function samplePlayback() {
 
   try {
     const duration = player.getDuration();
-    const position = player.getCurrentTime();
+    let position = player.getCurrentTime();
     const state = player.getPlayerState();
+    // At natural end, normalize only a sub-second endpoint discrepancy.
+    // Existing range validation and server-side verification remain in force.
+    if (state === 0 && Number.isFinite(duration) && duration > 0 &&
+        Number.isFinite(position) && position <= duration &&
+        duration - position <= 0.5) {
+      position = duration;
+    }
     const rate = player.getPlaybackRate() || 1;
     const now = performance.now();
     if (kingdomMode) {
