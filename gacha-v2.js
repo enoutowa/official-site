@@ -346,9 +346,11 @@ function playBGM() {
   audio.play().catch(() => {});
 }
 
-$("settings-button").onclick = () => {
+$("menu-settings").onclick = () => {
+  $("royal-menu").close();
   $("settings-panel").hidden =
     !$("settings-panel").hidden;
+  if (!$("settings-panel").hidden) $("settings-panel").scrollIntoView({block:"center",behavior:"smooth"});
 };
 
 $("bgm-toggle").onclick = () => {
@@ -472,11 +474,20 @@ const characters = [
 ];
 
 let guide = characters[0];
+let guideQueue = [];
 
 function changeGuide() {
-  guide = characters[
-    Math.floor(Math.random() * characters.length)
-  ];
+  if (!guideQueue.length) {
+    guideQueue = [...characters];
+    for (let i = guideQueue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [guideQueue[i], guideQueue[j]] = [guideQueue[j], guideQueue[i]];
+    }
+    if (guideQueue[0] === guide && guideQueue.length > 1) {
+      [guideQueue[0], guideQueue[1]] = [guideQueue[1], guideQueue[0]];
+    }
+  }
+  guide = guideQueue.shift();
 
   $("guide-character").src =
     ASSET + "character-" + guide.name + ".png";
@@ -2438,6 +2449,7 @@ async function init() {
 
   updateSoundSettings();
   setupMachine();
+  changeGuide();
 
   $("status").textContent =
     "楽曲読み込み中……";
@@ -2451,7 +2463,7 @@ async function init() {
       collection=state.collection; owned=state.owned; drawHistory=state.history;
       favorites=Array.isArray(state.favorites)?state.favorites:[]; unlockedTitles=[]; listeningDays=[]; listening={};
       kingdomReady=true; profileName=state.name; profileTitles=state.profileTitles||[]; profileKey=state.profileKey||null; showCrown(state.crown);
-      const notice=element("p","",state.name+" さん｜住民連携テスト：通常速度で80％視聴すると正式獲得。お気に入りはアカウントに保存されます。");
+      const notice=element("p","",state.name+" さん｜通常速度で80％視聴すると正式獲得。マイリストはアカウントに保存されます。");
       const link=element("a","","住民証へ戻る"); link.href="/";
       notice.append(document.createTextNode(" "),link); $("status").before(notice);
     }
@@ -3740,7 +3752,15 @@ function badgeItems(){return [...RANKS.map((r,i)=>({...r,id:"rank:"+i,available:
 function badgeStorageKey(){return kingdomMode?(profileKey?"towa-badge:"+profileKey:null):"towa-guest-badge";}
 function readBadge(){try{const key=badgeStorageKey();return key?localStorage.getItem(key):selectedBadge;}catch{return selectedBadge;}}
 function chooseBadge(id){selectedBadge=id;try{const key=badgeStorageKey();if(key)localStorage.setItem(key,id);}catch{}renderResidentDisplay();renderTitles();}
-function renderResidentDisplay(){const root=$("resident-display");root.replaceChildren();root.append(element("span","resident-avatar","♙"),element("span","resident-name",profileName));const title=profileTitles.find(t=>t.is_equipped===1)||profileTitles.find(t=>["kingdom_creator","kingdom_partner"].includes(t.id));if(title){if(title.image){const img=document.createElement("img");img.src=title.image;img.alt=title.name;img.className="resident-banner";root.append(img);}else root.append(element("span","",title.name));}const choice=readBadge();const badge=choice==="none"?null:badgeItems().find(b=>b.id===choice&&b.available)||badgeItems().find(b=>b.id==="rank:"+RANKS.indexOf(getRank()));if(badge)root.append(royalEmblem(badge.image,badge.name,badge.icon));}
+function renderResidentDisplay(){
+  const root=$("resident-display"); root.replaceChildren();
+  const choice=readBadge();
+  const badge=choice==="none"?null:badgeItems().find(b=>b.id===choice&&b.available)||badgeItems().find(b=>b.id==="rank:"+RANKS.indexOf(getRank()));
+  if(badge){const row=element("div","resident-badge-row");row.append(royalEmblem(badge.image,badge.name,badge.icon));root.append(row);}
+  const identity=element("div","resident-identity");identity.append(element("span","resident-avatar","♙"),element("span","resident-name",profileName));root.append(identity);
+  const title=profileTitles.find(t=>t.is_equipped===1)||profileTitles.find(t=>["kingdom_creator","kingdom_partner"].includes(t.id));
+  if(title){const row=element("div","resident-title-row");if(title.image){const img=document.createElement("img");img.src=title.image;img.alt=title.name;img.className="resident-banner";row.append(img);}else row.append(element("span","",title.name));root.append(row);}
+}
 const v32Kingdom=renderKingdom;renderKingdom=function(){v32Kingdom();renderResidentDisplay();$("kingdom-title-count").textContent=badgeItems().filter(b=>b.available).length;};
 renderTitles=function(){const items=badgeItems();$("title-count").textContent=items.filter(b=>b.available).length+" / "+items.length+" 個獲得";renderPage("title","title-list",items,b=>{const card=element("div","title-card "+(b.available?"unlocked":"locked"));card.append(royalEmblem(b.image,b.name,b.icon),element("p","title-name",b.name),element("p","title-description",b.description));if(b.available){const button=element("button","badge-choice",readBadge()===b.id?"装着中":"装着する");button.disabled=readBadge()===b.id;button.onclick=()=>chooseBadge(b.id);card.append(button);}else card.append(element("p","title-state","未獲得"));return card;},"バッジはまだありません");$("titles").hidden=false;const list=$("special-title-list");list.replaceChildren();for(const t of profileTitles){const box=element("div","",t.name);if(t.image){const img=document.createElement("img");img.src=t.image;img.alt=t.name;box.append(img);}list.append(box);}if(!profileTitles.length)list.textContent="獲得した特殊称号はまだありません";};renderers.title=renderTitles;
 const clearBadge=element("button","badge-choice","バッジを外す");clearBadge.onclick=()=>chooseBadge("none");$("title-count").after(clearBadge);

@@ -26,8 +26,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="gacha.css?v=32">
-  <script src="gacha-v2.js?v=32" defer></script>
+  <link rel="stylesheet" href="gacha.css?v=33">
+  <script src="gacha-v2.js?v=33" defer></script>
 
   <style id="final-design">
 
@@ -489,29 +489,7 @@
 
   <p>あなたに届く、音の贈り物。</p>
 
-  <nav class="gacha-nav">
 
-    <a href="#collection">
-      <img src="images/gacha/button-collection.png"
-           alt="図鑑">
-    </a>
-
-    <a href="#history">
-      <img src="images/gacha/button-history.png"
-           alt="獲得履歴">
-    </a>
-
-
-
-    <button id="settings-button"
-            class="image-button">
-
-      <img src="images/gacha/button-settings.png"
-           alt="設定">
-
-    </button>
-
-  </nav>
 
   <div id="settings-panel" hidden>
 
@@ -1176,7 +1154,7 @@ window.addEventListener("DOMContentLoaded", () => {
  function routeLibrary(){revealLibrary(location.hash.slice(1));}
  window.addEventListener('hashchange',routeLibrary);routeLibrary();
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>revealLibrary(a.hash.slice(1))));
- document.getElementById('menu-settings').onclick=()=>{menu.close();document.getElementById('settings-button').click();};
+
  if(location.origin==='https://enou-towa-gacha.miyu-run-0220.workers.dev'){
  document.getElementById('menu-logout').hidden=false;document.getElementById('menu-wallet').hidden=false;
  }else document.getElementById('menu-profile').textContent='戸籍登録・ログイン';
