@@ -1647,3 +1647,17 @@ body #title-list .title-name {font-size:clamp(10px,2.5vw,13px);}
 body #title-list .title-description {font-size:clamp(9px,2.2vw,11px);}
 #guide-character[src$="character-aura.png"] {width:48%;right:-12%;bottom:42px;}
 @media(max-width:600px){#guide-character[src$="character-aura.png"] {right:-5%;width:43%;bottom:40px;}}
+
+/* v35: rank panel only */
+body #kingdom .rank-card {max-width:600px;margin:0 auto;text-align:center;line-height:1.5;}
+body #kingdom #rank-emblem {width:clamp(100px,25vw,150px);height:auto;margin:0 auto 8px;}
+body #kingdom #rank-emblem[hidden] {display:none!important;}
+body #kingdom #resident-display {margin:4px auto 8px;gap:6px;}
+body #kingdom .resident-name {font-size:clamp(18px,4vw,24px);line-height:1.35;}
+body #kingdom #rank-name {font-size:14px;font-weight:500;margin:6px auto;line-height:1.5;}
+body #kingdom #rank-description {font-size:12px;margin:4px auto 12px;}
+body #kingdom #rank-next,body #kingdom #rank-count {font-size:14px;margin:5px auto;line-height:1.5;}
+body #kingdom #rank-remaining {font-size:12px;margin:6px auto 10px;}
+body #kingdom .kingdom-stats {max-width:600px;margin:12px auto;}
+body #kingdom .kingdom-stats strong {font-size:clamp(18px,4vw,22px);}
+body #kingdom .kingdom-stats p {font-size:clamp(10px,2.6vw,12px);}

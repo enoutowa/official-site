@@ -3761,7 +3761,8 @@ function renderResidentDisplay(){
   const root=$("resident-display"); root.replaceChildren();
   const choice=readBadge();
   const badge=choice==="none"?null:badgeItems().find(b=>b.id===choice&&b.available)||badgeItems().find(b=>b.id==="rank:"+RANKS.indexOf(getRank()));
-  if(badge){const row=element("div","resident-badge-row");row.append(royalEmblem(badge.image,badge.name,badge.icon));root.append(row);}
+  const emblem=$("rank-emblem"); emblem.replaceChildren(); emblem.hidden=!badge; if(badge) emblem.append(royalEmblem(badge.image,badge.name,badge.icon));
+  $("rank-name").textContent="現在の爵位："+getRank().name;
   const identity=element("div","resident-identity");identity.append(element("span","resident-avatar","♙"),element("span","resident-name",profileName));root.append(identity);
   const title=profileTitles.find(t=>t.is_equipped===1)||profileTitles.find(t=>["kingdom_creator","kingdom_partner"].includes(t.id));
   if(title){const row=element("div","resident-title-row");if(title.image){const img=document.createElement("img");img.src=title.image;img.alt=title.name;img.className="resident-banner";row.append(img);}else row.append(element("span","",title.name));root.append(row);}
