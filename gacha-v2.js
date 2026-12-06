@@ -763,7 +763,7 @@ function checkTitles(notify = true) {
       if (notify) {
         queueAchievement({
           type: "TITLE UNLOCKED",
-          heading: "特殊称号解放！",
+          heading: "特殊バッジ獲得！",
           name: title.name,
           icon: title.icon,
           message: title.description
@@ -803,7 +803,7 @@ function renderTitles() {
 
       return card;
     },
-    "称号はまだありません"
+    "バッジはまだありません"
   );
 
   $("titles").hidden = false;
@@ -2450,7 +2450,7 @@ async function init() {
       const state = await response.json();
       collection=state.collection; owned=state.owned; drawHistory=state.history;
       favorites=Array.isArray(state.favorites)?state.favorites:[]; unlockedTitles=[]; listeningDays=[]; listening={};
-      kingdomReady=true; showCrown(state.crown);
+      kingdomReady=true; profileName=state.name; profileTitles=state.profileTitles||[]; profileKey=state.profileKey||null; showCrown(state.crown);
       const notice=element("p","",state.name+" さん｜住民連携テスト：通常速度で80％視聴すると正式獲得。お気に入りはアカウントに保存されます。");
       const link=element("a","","住民証へ戻る"); link.href="/";
       notice.append(document.createTextNode(" "),link); $("status").before(notice);
@@ -3221,7 +3221,7 @@ renderTitles = function() {
 
       return card;
     },
-    "称号はまだありません"
+    "バッジはまだありません"
   );
 
   $("titles").hidden = false;
@@ -3734,4 +3734,15 @@ makeVisualCard = function(song, locked = false) {
 };
 
 // 全修正の登録後に初期化
+let profileName="ゲスト", profileTitles=[], profileKey=null;
+let selectedBadge=null;
+function badgeItems(){return [...RANKS.map((r,i)=>({...r,id:"rank:"+i,available:owned.length>=r.count})),...TITLES.map(t=>({...t,id:"badge:"+t.id,available:unlockedTitles.includes(t.id)}))];}
+function badgeStorageKey(){return kingdomMode?(profileKey?"towa-badge:"+profileKey:null):"towa-guest-badge";}
+function readBadge(){try{const key=badgeStorageKey();return key?localStorage.getItem(key):selectedBadge;}catch{return selectedBadge;}}
+function chooseBadge(id){selectedBadge=id;try{const key=badgeStorageKey();if(key)localStorage.setItem(key,id);}catch{}renderResidentDisplay();renderTitles();}
+function renderResidentDisplay(){const root=$("resident-display");root.replaceChildren();root.append(element("span","resident-avatar","♙"),element("span","resident-name",profileName));const title=profileTitles.find(t=>t.is_equipped===1)||profileTitles.find(t=>["kingdom_creator","kingdom_partner"].includes(t.id));if(title){if(title.image){const img=document.createElement("img");img.src=title.image;img.alt=title.name;img.className="resident-banner";root.append(img);}else root.append(element("span","",title.name));}const choice=readBadge();const badge=choice==="none"?null:badgeItems().find(b=>b.id===choice&&b.available)||badgeItems().find(b=>b.id==="rank:"+RANKS.indexOf(getRank()));if(badge)root.append(royalEmblem(badge.image,badge.name,badge.icon));}
+const v32Kingdom=renderKingdom;renderKingdom=function(){v32Kingdom();renderResidentDisplay();$("kingdom-title-count").textContent=badgeItems().filter(b=>b.available).length;};
+renderTitles=function(){const items=badgeItems();$("title-count").textContent=items.filter(b=>b.available).length+" / "+items.length+" 個獲得";renderPage("title","title-list",items,b=>{const card=element("div","title-card "+(b.available?"unlocked":"locked"));card.append(royalEmblem(b.image,b.name,b.icon),element("p","title-name",b.name),element("p","title-description",b.description));if(b.available){const button=element("button","badge-choice",readBadge()===b.id?"装着中":"装着する");button.disabled=readBadge()===b.id;button.onclick=()=>chooseBadge(b.id);card.append(button);}else card.append(element("p","title-state","未獲得"));return card;},"バッジはまだありません");$("titles").hidden=false;const list=$("special-title-list");list.replaceChildren();for(const t of profileTitles){const box=element("div","",t.name);if(t.image){const img=document.createElement("img");img.src=t.image;img.alt=t.name;box.append(img);}list.append(box);}if(!profileTitles.length)list.textContent="獲得した特殊称号はまだありません";};renderers.title=renderTitles;
+const clearBadge=element("button","badge-choice","バッジを外す");clearBadge.onclick=()=>chooseBadge("none");$("title-count").after(clearBadge);
+for(const [id,name] of [["towa","猫トワ"],["suguru","犬スグル"],["melverl","蜂メルヴェル"],["lucidus","ルーキドゥス"],["aura","アウラ"]]){const box=element("div","title-card");box.append(image("character-"+id+".png",name),element("p","",name),element("small","","詳細プロフィール準備中"));$("character-library").append(box);}
 init();

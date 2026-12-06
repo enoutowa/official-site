@@ -1613,7 +1613,7 @@ footer {
 #modal-listening-progress { display: block; width: 100%; }
 #modal-listening-progress-fill { display: block; height: 100%; max-width: 100%; transition: none; }
 /* 王国メニュー・クラウン・案内キャラ */
-#guide-character[src$="character-aura.png"], #guide-character[src$="character-lucidus.png"] {width:48%; right:-3%;}
+#guide-character[src$="character-aura.png"], #guide-character[src$="character-lucidus.png"] {width:62%; right:-5%;}
 #royal-menu-open {position:absolute;right:12px;top:8px;z-index:20;border-radius:12px;padding:6px 12px;}
 #royal-menu {position:fixed;inset:0 0 0 auto;margin:0;width:min(85vw,340px);height:100dvh;max-height:none;max-width:none;padding:22px;background:#24152f;color:var(--gold);border:1px solid var(--gold);overflow:auto;text-align:left;}
 #royal-menu[open]{animation:royal-slide .25s ease-out;}
@@ -1623,3 +1623,12 @@ footer {
 #crown-panel strong{font-size:30px;color:var(--gold);}
 @keyframes royal-slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#royal-menu[open]{animation:none;}}
+
+#favorites:not(.library-visible),#titles:not(.library-visible),.royal-library:not(.library-visible){display:none!important}
+.resident-display{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto;color:var(--gold)}
+.resident-display .resident-avatar{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:22px}
+.resident-display .resident-name{overflow-wrap:anywhere;max-width:100%;font-weight:bold}
+.resident-display .resident-banner{width:min(180px,45%);height:auto;object-fit:contain}
+.resident-display .royal-emblem-image{width:42px!important;height:42px!important;object-fit:contain}
+#character-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}#character-library img{width:100%;height:120px;object-fit:contain}
+#special-title-list img{width:min(100%,340px);display:block;margin:8px auto} .badge-choice{font-size:11px;padding:6px 10px}

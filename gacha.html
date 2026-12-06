@@ -26,8 +26,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="gacha.css?v=31">
-  <script src="gacha-v2.js?v=31" defer></script>
+  <link rel="stylesheet" href="gacha.css?v=32">
+  <script src="gacha-v2.js?v=32" defer></script>
 
   <style id="final-design">
 
@@ -35,7 +35,7 @@
 
     body .gacha-nav {
       display: grid !important;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: center !important;
       justify-items: center !important;
       gap: 6px !important;
@@ -472,9 +472,10 @@
     <h2>王国メニュー</h2>
     <p id="menu-wallet" hidden>所持クラウン：<strong data-crown-balance>—</strong></p>
     <a id="menu-profile" href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証・プロフィール</a>
-    <a href="#collection">楽曲図鑑</a><a href="#history">獲得履歴</a><a href="#favorites">お気に入り</a>
+    <a href="#collection">楽曲図鑑</a><a href="#history">獲得履歴</a><a href="#special-titles" data-library>特殊称号図鑑</a><a href="#titles" data-library>特殊バッジ図鑑</a><a href="#album" data-library>アルバム</a><a href="#books" data-library>本棚</a><a href="#characters" data-library>キャラクターの説明書</a><a href="#favorites" data-library>マイリスト</a>
     <button id="menu-settings" type="button">設定</button>
-    <a href="https://enoutowa.github.io/official-site/">公式サイト・お問い合わせ案内</a>
+    <a href="https://enoutowa.github.io/official-site/">公式サイトへ戻る</a>
+    <a href="https://enoutowa.github.io/official-site/contact.html">お問い合わせ</a><a href="https://enoutowa.github.io/official-site/terms.html">利用規約</a><a href="https://enoutowa.github.io/official-site/privacy.html">プライバシーポリシー</a>
     <form id="menu-logout" method="post" action="/auth/logout" hidden><button type="submit">ログアウト</button></form>
   </dialog>
 
@@ -500,10 +501,7 @@
            alt="獲得履歴">
     </a>
 
-    <a href="#favorites">
-      <img src="images/gacha/button-favorites.png"
-           alt="お気に入り">
-    </a>
+
 
     <button id="settings-button"
             class="image-button">
@@ -573,6 +571,7 @@
         旅人
       </h3>
 
+      <div id="resident-display" class="resident-display"></div>
       <p id="rank-description">
         鴛鴦王国へようこそ
       </p>
@@ -618,7 +617,7 @@
 
       <div>
         <strong id="kingdom-title-count">0</strong>
-        <p>特殊称号</p>
+        <p>獲得バッジ</p>
       </div>
 
     </div>
@@ -630,7 +629,7 @@
       </a>
 
       <a class="back-top" href="#titles">
-        特殊称号一覧
+        特殊バッジ図鑑
       </a>
 
     </div>
@@ -949,7 +948,7 @@
 
   <section id="favorites">
 
-    <h2>お気に入り</h2>
+    <h2>マイリスト</h2>
 
     <p class="subtitle">
       FAVORITE MUSIC
@@ -981,7 +980,7 @@
 
   <section id="titles" hidden>
 
-    <h2>特殊称号</h2>
+    <h2>特殊バッジ図鑑</h2>
 
     <p class="subtitle">
       ROYAL ACHIEVEMENTS
@@ -1015,6 +1014,10 @@
 
   </section>
 
+  <section id="special-titles" class="royal-library" hidden><h2>特殊称号図鑑</h2><div id="special-title-list"></div><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証で称号を変更</a></section>
+  <section id="album" class="royal-library" hidden><h2>アルバム</h2><p>スチル・記念イラストの収蔵準備中</p></section>
+  <section id="books" class="royal-library" hidden><h2>本棚</h2><p>小説・物語の収蔵準備中</p></section>
+  <section id="characters" class="royal-library" hidden><h2>キャラクターの説明書</h2><div id="character-library"></div></section>
 </main>
 
 <div id="achievement-overlay"
@@ -1169,6 +1172,10 @@ window.addEventListener("DOMContentLoaded", () => {
  document.getElementById('royal-menu-close').onclick=()=>menu.close();
  menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close();}});
  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.close()));
+ function revealLibrary(id){document.querySelectorAll('.royal-library,#favorites,#titles').forEach(el=>{el.classList.toggle('library-visible',el.id===id);if(el.id===id)el.hidden=false;});}
+ function routeLibrary(){revealLibrary(location.hash.slice(1));}
+ window.addEventListener('hashchange',routeLibrary);routeLibrary();
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>revealLibrary(a.hash.slice(1))));
  document.getElementById('menu-settings').onclick=()=>{menu.close();document.getElementById('settings-button').click();};
  if(location.origin==='https://enou-towa-gacha.miyu-run-0220.workers.dev'){
  document.getElementById('menu-logout').hidden=false;document.getElementById('menu-wallet').hidden=false;
