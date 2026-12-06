@@ -1609,3 +1609,6 @@ footer {
   padding-top: 4px;
   text-align: center;
 }
+/* 視聴進捗バーの描画 */
+#modal-listening-progress { display: block; width: 100%; }
+#modal-listening-progress-fill { display: block; height: 100%; max-width: 100%; transition: none; }
