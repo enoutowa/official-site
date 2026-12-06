@@ -1047,6 +1047,7 @@ function showCrown(value){
  $('crown-today').textContent=value.today+' / '+value.limit;
  $('crown-fill').style.width=Math.min(100,value.today/value.limit*100)+'%';
  $('crown-remaining').textContent='本日あと'+Math.max(0,value.limit-value.today)+'クラウン獲得可能';
+ const dup=$('duplicate-crown-today'); if(dup) dup.textContent=(value.duplicateToday??0)+' / '+(value.duplicateLimit??100);
  $('crown-panel').hidden=false;
 }
 let serverPlayback = null;
@@ -2209,6 +2210,7 @@ function makeDrawResult(entry) {
     )
   );
 
+  if(entry.reward) card.append(element("p","card-state","＋"+entry.reward+" クラウン"));
   makeClickable(card, song);
 
   return card;
@@ -2258,18 +2260,18 @@ async function draw(count = 1) {
     await wait(900);
 
     const results = [];
-    let serverIds = null;
+    let serverIds = null, rewards = [];
     if (kingdomMode) {
       if (!kingdomReady) throw new Error("Login required");
       const response = await fetch("/api/gacha/draw", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({count,pool:pool.map(s=>s.id)})});
       if (!response.ok) throw new Error("Server draw failed");
-      serverIds = (await response.json()).ids;
+      const data=await response.json(); serverIds=data.ids; rewards=data.rewards||[]; showCrown(data.crown);
     }
     for (let i = 0; i < count; i++) {
       const song = serverIds ? pool.find(s=>s.id===serverIds[i]) : pool[Math.floor(Math.random()*pool.length)];
       if (!song) throw new Error("Catalog mismatch");
 
-      results.push(acquire(song));
+      results.push({...acquire(song),reward:rewards[i]||0});
     }
 
     save();
@@ -2338,6 +2340,9 @@ async function draw(count = 1) {
         " 曲";
     }
 
+    const rewardTotal=rewards.reduce((a,b)=>a+b,0);
+    if(kingdomMode && rewardTotal) $("status").textContent += " ／ 重複変換 ＋"+rewardTotal+" クラウン";
+    else if(kingdomMode && crown?.duplicateToday>=crown?.duplicateLimit) $("status").textContent += " ／ 重複変換は本日の上限に到達";
     $("character-message").textContent =
       guide.result;
 
