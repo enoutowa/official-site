@@ -26,7 +26,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="gacha.css?v=66">
+  <link rel="stylesheet" href="gacha.css?v=66.1">
   <script src="gacha-v2.js?v=66" defer></script>
 
   <style id="final-design">
@@ -531,7 +531,7 @@
 </header>
 
 <main id="gacha-main" data-screen="home">
-  <nav id="library-back" aria-label="ガチャに戻る"><a class="back-top" href="#top">ガチャホームへ戻る</a></nav>
+  <nav id="library-back" aria-label="ガチャに戻る" hidden><a class="back-top" href="#top">ガチャホームへ戻る</a></nav>
   <section data-home id="crown-panel" hidden><h2>♛ 所持クラウン</h2><strong data-crown-balance>—</strong><p>本日の視聴報酬 <span id="crown-today">—</span></p><div class="progress-track"><div class="progress-fill" id="crown-fill"></div></div><p id="crown-remaining"></p><p>本日の重複変換 <span id="duplicate-crown-today">—</span></p><small>毎日0時（日本時間）にリセット</small></section>
 
   <section data-home id="kingdom" hidden>
@@ -982,10 +982,6 @@
 
     </div>
 
-    <a class="back-top" href="#top">
-      トップへ戻る
-    </a>
-
   </section>
 
   <section data-library-screen id="special-titles" class="royal-library" hidden><h2>特殊称号図鑑</h2><div id="special-title-list"></div><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証で称号を変更</a></section>
@@ -1021,10 +1017,6 @@
       </button>
 
     </div>
-
-    <a class="back-top" href="#top">
-      トップへ戻る
-    </a>
 
   </section>
 
@@ -1184,18 +1176,23 @@ window.addEventListener("DOMContentLoaded", () => {
  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.close()));
  const main = document.getElementById('gacha-main');
  const screens = Array.from(main.querySelectorAll('[data-library-screen]'));
+ const back = document.getElementById('library-back');
  function routeLibrary(scroll) {
    const screen = screens.find(section => '#' + section.id === location.hash);
    const previous = main.dataset.screen;
    main.dataset.screen = screen ? 'library' : 'home';
    for (const section of screens) section.classList.toggle('library-visible', section === screen);
-   if (screen) screen.hidden = false;
+   back.hidden = !screen;
+   if (screen) {
+     screen.hidden = false;
+     screen.append(back);
+   }
    if (!scroll) return;
    if (screen) {
      const heading = screen.querySelector('h2');
      heading.tabIndex = -1;
      heading.focus({preventScroll:true});
-     document.getElementById('library-back').scrollIntoView({block:'start'});
+     screen.scrollIntoView({block:'start'});
    } else if (previous === 'library') {
      document.getElementById(location.hash.slice(1) || 'top')?.scrollIntoView({block:'start'});
    }

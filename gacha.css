@@ -1613,13 +1613,13 @@ footer {
 
 #gacha-main[data-screen="library"] > [data-home],
 #gacha-main > [data-library-screen]:not(.library-visible),
-#gacha-main[data-screen="home"] > #library-back,
 #gacha-main > #history {
   display: none !important;
 }
 
 #library-back {
-  margin: 1rem auto;
+  margin: 1rem 0 0;
+  text-align: right;
 }
 .resident-display{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto;color:var(--gold)}
 .resident-display .resident-avatar{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:22px}
