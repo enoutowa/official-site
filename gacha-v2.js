@@ -11,6 +11,7 @@ const PAGE_SIZE = 6;
 const REQUIRED_PERCENT = 80;
 
 const kingdomMode = location.origin === "https://enou-towa-gacha.miyu-run-0220.workers.dev";
+const careSongId = new URLSearchParams(location.search).get("care_song");
 let kingdomReady = false;
 let songs = [];
 let current = null;
@@ -1616,6 +1617,14 @@ async function showSong(song, trigger = null) {
   favorite.onclick = () => toggleFavorite(song);
 
   const actions = element("div", "card-modal-actions");
+  let companion = null;
+  if (kingdomMode && song.id === careSongId) {
+    header.firstElementChild.textContent = "猫トワと音楽鑑賞";
+    companion = element("p", "listening-help", "猫トワ「いっしょに聴こぉ？」");
+    const returnToCare = element("a", "back-top", "猫トワの音楽鑑賞へ戻る");
+    returnToCare.href = "/care/music";
+    actions.append(returnToCare);
+  }
 
   const back = element("button", "", "一覧に戻る");
   back.onclick = closeModal;
@@ -1623,6 +1632,7 @@ async function showSong(song, trigger = null) {
 
   dialog.append(
     header,
+    ...(companion ? [companion] : []),
     visual,
     title,
     info,
@@ -2678,6 +2688,17 @@ async function init() {
 
     setControlsDisabled(false);
     updatePoolCount();
+
+    if (kingdomMode && careSongId) {
+      const song = getPool().find(entry => entry.id === careSongId && collection.includes(entry.id));
+      if (song) {
+        const tutorial = $("gacha-tutorial");
+        if (tutorial.open) tutorial.addEventListener("close", () => showSong(song), {once:true});
+        else void showSong(song);
+      } else {
+        $("status").textContent = "この曲を聴くには、先に楽曲ガチャで引いてください。";
+      }
+    }
 
     console.log(
       "MV楽曲数:",
