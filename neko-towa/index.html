@@ -54,8 +54,7 @@ function stopMusicPlayer(){musicEpoch++;clearInterval(musicTimer);musicTimer=nul
 const kingdomBase='https://enou-towa-gacha.miyu-run-0220.workers.dev';
 function music(){
  scene('トワといっしょに、どの曲を聴く？',[
-  ['ガチャで出会った曲を聴く',()=>{location.href=kingdomBase+'/care/music'}],
-  ['お部屋で音楽を聴く',roomMusic],back
+  ['ガチャで出会った曲を聴く',()=>{location.href=kingdomBase+'/care/music'}],back
  ],'happy');
 }
 function roomMusic(){if(musicActive)return;clearTimeout(idleTimer);idleMode='';musicActive=true;audio.pause();$('bgmPanel').hidden=true;$('musicRoom').hidden=false;$('musicPose').src=reaction()[0]+'.png';chooseMusic(hunger()>=3?"おんがくもいいけど、ごはんは？":musicAsk[stage()])}
@@ -85,7 +84,7 @@ function talk(){if(s.feastSecret&&hunger()===0&&stage()<=2&&Math.random()<.2){sc
  const id=varied('conversation:'+testTitle,pool.map(x=>x[0]));const t=pool.find(x=>x[0]===id);
  scene(t[1],[[t[2],()=>conversationReply(t,3)],[t[4],()=>conversationReply(t,5)],back],'curious');
 }
-function conversationReply(t,i){mood(3);gain(1);scene(t[i],[['もっとおはなし',talk],['なでなでする',pet],back],'sweet')}
+function conversationReply(t,i){mood(3);gain(1);scene(t[i],[['もっとおはなし',talk],back],'sweet')}
 
 function sleep(){unlock('sleep',false);scene('おやすみぃ……',[['おこす',()=>home('おはよぉ……')]],'sleep','猫トワ')}
 let hungryReunion=false;let reunionStage=0;function invite(){if(s.coins<200)return;reunionStage=stage();s.coins-=200;s.invites++;unlock('invite',false);checkEvents();scene('トワ、ただいま。おいで？',[['見守る',coupleStart]],'arrival','犬スグル')}
@@ -99,11 +98,6 @@ document.addEventListener('visibilitychange',scheduleIdle);document.querySelecto
 function giveFood(){if(s.food<=0)return false;s.food--;s.feeds++;s.lastFed=Date.now();mood(10);gain(2);return true}
 function normalFeed(){scene('ごはんくれるの？（残り '+s.food+'個）',s.food>0?[['ごはんをあげる',()=>{if(giveFood())scene((varied('feed'+testTitle,partner()?["スグルのごはん、おいしぃ♡", "あーんしてぇ", "スグルもたべる？", "いっしょにごはんうれしい", "おかわりあるぅ？", "スグルぅ、ごちそうさま♡", "おなかぽんぽん！", "おいしいからにこにこ", "おくちふいてぇ", "つぎもいっしょにたべよ？"]:["おいしぃ♡", "もぐもぐ……♡", "ごちそうさまぁ！", "おなかいっぱい！", "おいしいごはんありがと", "ふふ、おみみまでげんき！", "おかわりはまたこんどね", "しあわせのあじだぁ", "おくちについてない？", "ごはんだいすき！", "スグルにもたべさせたいな", "おなかぽかぽか", "ゆっくりたべるね", "きょうのごはんおいしい！", "ありがと、げんきでたよ"])),[back],'eating')}],back]:[['お店へ',()=>$('shop').click()],back],'hungry')}
 function foodPanel(mode){clearTimeout(idleTimer);idleMode='';const panel=$('foodPanel');panel.hidden=false;panel.replaceChildren();const h=document.createElement('h2');h.textContent=mode==='shop'?'育成のお店':'ごはんをあげる';panel.append(h);
-if(mode==='shop'){
- const link=document.createElement('button');link.type='button';link.textContent='王国商店へ';
- link.onclick=()=>{location.href=kingdomBase+'/shop?from=care'};panel.append(link);
- const help=document.createElement('p');help.textContent='王国商店では住民証のクラウンを使います。下のお店は育成の所持金でお買い物できます。';panel.append(help);
-}
 const balance=document.createElement('p');balance.textContent='👑 '+s.coins+' クラウン';panel.append(balance);for(const [key,name,img,price,desc] of [['food','いつものごはん','food_normal.png',20,'空腹を6時間解消・機嫌+10'],['luxuryFood','ごちそう','food_luxury.png',100,'空腹を24時間解消・機嫌全回復・好感度3倍']]){const card=document.createElement('article');const pic=document.createElement('img');pic.src=img;pic.alt=name;const label=document.createElement('strong');label.textContent=name;const info=document.createElement('p');info.textContent=desc+' ／ 所持 '+s[key]+'個';const btn=document.createElement('button');btn.textContent=mode==='shop'?'購入（'+price+'クラウン）':'あげる';btn.disabled=mode==='shop'?s.coins<price:s[key]<=0;btn.onclick=()=>{if(mode==='shop'){if(s.coins<price)return;s.coins-=price;s[key]++;save();foodPanel(mode)}else{if(s[key]<=0)return;panel.hidden=true;if(key==='food'){normalFeed();$('choices').querySelector('button')?.click()}else giveLuxury()}};card.append(pic,label,info,btn);panel.append(card)}const close=document.createElement('button');close.textContent='お部屋にもどる';close.onclick=()=>{panel.hidden=true;home()};panel.append(close);if(mode==='feed'){const shop=document.createElement('button');shop.textContent='お店へ';shop.onclick=()=>foodPanel('shop');panel.append(shop)}}
 function feed(){foodPanel('feed')}
 function feastStill(id,next){unlock(id,false);save();clearTimeout(idleTimer);const p=$('foodPanel');p.hidden=false;p.replaceChildren();const h=document.createElement('h2');h.textContent=events[id][0];const img=document.createElement('img');img.src=id+'.webp';img.alt=events[id][0];img.className='feastStill';const line=document.createElement('p');line.textContent=events[id][1];const b=document.createElement('button');b.textContent='つづける';b.onclick=()=>{p.hidden=true;next()};p.append(h,img,line,b)}
