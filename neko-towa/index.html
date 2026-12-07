@@ -82,7 +82,7 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 <a href="/care/play?character=suguru">通常の育成へ戻る</a>
 </section>
 <p id="suguruTestState" hidden aria-live="polite"></p>
-<section id="foodPanel" hidden></section><header><div id="money"></div><button id="feed">ごはん</button><button id="reset" hidden>初期化</button></header><button id="shop">🛍 お店</button><button id="profileOpen">♙ プロフィール</button><section id="profilePanel" hidden><a id="suguruTestLink" href="/care/suguru-test" hidden>犬スグルのテスト</a><button id="profileClose">お部屋にもどる</button><h2>プロフィール</h2><button id="characterOpen">キャラクター選択</button><section id="characterList" hidden></section><p id="profileStatus"></p><p id="careEquippedTitle" hidden></p><div id="careTitlePreview" hidden><label for="careTitleChoice">育成内の確認用称号</label><select id="careTitleChoice"></select><p id="careTitlePreviewStatus" aria-live="polite"></p></div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><button id="careImport" type="button">旧セーブを引き継ぐ</button><div id="titleTestPanel" hidden><label for="titleTestSelect">称号テスト（端末保存とは別）</label><select id="titleTestSelect"></select></div></section><audio id="bgmAudio" src="https://enoutowa.github.io/official-site/neko-towa/bgm.mp3" loop preload="none"></audio><button id="bgmToggle" aria-label="BGM設定" aria-expanded="false">♫</button><div id="bgmPanel" hidden><button id="bgmSwitch">BGM ON</button><label for="bgmVolume">音量 <span id="bgmPercent">30%</span></label><input id="bgmVolume" type="range" min="0" max="100" value="30"><button id="tutorialReplay">あそびかた</button><div id="bgmStatus" aria-live="polite"></div></div><button id="albumOpen">アルバム</button><section id="album" hidden><button id="albumClose">お部屋にもどる</button><h2>思い出アルバム</h2><div id="albumCount"></div><div id="albumGrid"></div><div id="albumDetail" hidden></div></section><button id="storyTest" hidden>物語テスト</button><div id="awayControls" hidden><select id="awayHours" aria-label="放置時間"><option value="0">通常</option><option value="1">1時間放置</option><option value="3">3時間放置</option><option value="6">6時間放置</option><option value="12">12時間放置</option><option value="24">24時間放置</option><option value="48">48時間放置</option><option value="72">72時間放置</option><option value="96">96時間放置</option><option value="168">168時間放置</option></select><button id="awayApply">再現</button><button id="awayExit">終了</button></div><div id="note">鴛鴦王国・共通クラウン</div><img id="char" alt="猫トワ"><p id="careStartupStatus" role="status" hidden>育成画面の一部を読み込めませんでした。<button type="button" id="careRetry">もう一度開く</button></p><div id="choices"></div><section id="dialog"><div id="name">猫トワ</div><div id="line"></div></section><nav id="nav"></nav><section id="musicRoom" hidden><h2>トワのおすすめ♪</h2><img id="musicPose" alt="猫トワ"><p id="musicLine" aria-live="polite"></p><h3 id="musicTitle"></h3><div id="musicPlayer"></div><progress id="musicProgress" max="100" value="0"></progress><p id="musicStatus" aria-live="polite"></p><button id="musicChange">ちがう曲にして？</button><button id="musicClose">お部屋にもどる</button></section></main><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-normal.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-titles.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-events.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-suguru.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-creator.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-normal.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-self.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-towa.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-titles.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story-suguru.js?v=1"></script><script>
+<section id="foodPanel" hidden></section><header><div id="money"></div><button id="feed">ごはん</button><button id="reset" hidden>初期化</button></header><button id="shop">🛍 お店</button><button id="profileOpen">♙ プロフィール</button><section id="profilePanel" hidden><a id="suguruTestLink" href="/care/suguru-test" hidden>犬スグルのテスト</a><button id="profileClose">お部屋にもどる</button><h2>プロフィール</h2><button id="characterOpen">キャラクター選択</button><section id="characterList" hidden></section><p id="profileStatus"></p><p id="careEquippedTitle" hidden></p><div id="careTitleEquip" hidden><label for="careTitleChoice">装備する称号</label><select id="careTitleChoice"></select><p id="careTitleEquipStatus" aria-live="polite"></p></div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><button id="careImport" type="button">旧セーブを引き継ぐ</button><div id="titleTestPanel" hidden><label for="titleTestSelect">称号テスト（端末保存とは別）</label><select id="titleTestSelect"></select></div></section><audio id="bgmAudio" src="https://enoutowa.github.io/official-site/neko-towa/bgm.mp3" loop preload="none"></audio><button id="bgmToggle" aria-label="BGM設定" aria-expanded="false">♫</button><div id="bgmPanel" hidden><button id="bgmSwitch">BGM ON</button><label for="bgmVolume">音量 <span id="bgmPercent">30%</span></label><input id="bgmVolume" type="range" min="0" max="100" value="30"><button id="tutorialReplay">あそびかた</button><div id="bgmStatus" aria-live="polite"></div></div><button id="albumOpen">アルバム</button><section id="album" hidden><button id="albumClose">お部屋にもどる</button><h2>思い出アルバム</h2><div id="albumCount"></div><div id="albumGrid"></div><div id="albumDetail" hidden></div></section><button id="storyTest" hidden>物語テスト</button><div id="awayControls" hidden><select id="awayHours" aria-label="放置時間"><option value="0">通常</option><option value="1">1時間放置</option><option value="3">3時間放置</option><option value="6">6時間放置</option><option value="12">12時間放置</option><option value="24">24時間放置</option><option value="48">48時間放置</option><option value="72">72時間放置</option><option value="96">96時間放置</option><option value="168">168時間放置</option></select><button id="awayApply">再現</button><button id="awayExit">終了</button></div><div id="note">鴛鴦王国・共通クラウン</div><img id="char" alt="猫トワ"><p id="careStartupStatus" role="status" hidden>育成画面の一部を読み込めませんでした。<button type="button" id="careRetry">もう一度開く</button></p><div id="choices"></div><section id="dialog"><div id="name">猫トワ</div><div id="line"></div></section><nav id="nav"></nav><section id="musicRoom" hidden><h2>トワのおすすめ♪</h2><img id="musicPose" alt="猫トワ"><p id="musicLine" aria-live="polite"></p><h3 id="musicTitle"></h3><div id="musicPlayer"></div><progress id="musicProgress" max="100" value="0"></progress><p id="musicStatus" aria-live="polite"></p><button id="musicChange">ちがう曲にして？</button><button id="musicClose">お部屋にもどる</button></section></main><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-normal.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-titles.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-events.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-suguru.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-creator.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-normal.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-self.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-towa.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-titles.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story-suguru.js?v=1"></script><script>
 const kingdomBase='https://enou-towa-gacha.miyu-run-0220.workers.dev';
 const careAssetBase='https://enoutowa.github.io/official-site/neko-towa/';
 const officialOrigin='https://enoutowa.github.io';
@@ -146,16 +146,22 @@ async function getMusicList(){if(musicList)return musicList;for(const url of ['.
 function stopMusicPlayer(){musicEpoch++;clearInterval(musicTimer);musicTimer=null;if(musicYT){try{musicYT.destroy()}catch{}musicYT=null}musicLast=null;$('musicPlayer').replaceChildren()}
 let wallet={balance:null,food:0,luxuryFood:0};
 let equippedCareTitle=null;
-let previewCareTitle='';
-const previewTitleKey='kingdom-care-title-preview:'+careResident;
+let ownedCareTitles=null;
+let announcedCareTitle='';
 const normalCreator=()=>creatorAccess&&!testEconomy;
-const careTitleId=()=>titleTest?testTitle:normalCreator()&&previewCareTitle?previewCareTitle:equippedCareTitle?.id||'';
+const careTitleId=()=>titleTest?testTitle:equippedCareTitle?.id||'';
 const effectiveLove=()=>normalCreator()?100:s.love;
 function titleReaction(lines,key){
- return lines?.length&&Math.random()<.33?varied('care-title:'+careTitleId()+':'+key,lines):null;
+ const title=careTitleId();
+ if(!title)return null;
+ const fallback=equippedCareTitle?.name;
+ const options=lines?.length?lines:fallback?[dog?`「${fallback}」の称号をお持ちなんですね。`:`「${fallback}」の称号、かっこいいねぇ！`]:[];
+ if(!options.length)return null;
+ if(announcedCareTitle===title&&Math.random()>=.33)return null;
+ announcedCareTitle=title;
+ return varied('care-title:'+title+':'+key,options);
 }
 const catTitleReaction=key=>titleReaction(typeof specialLines==='undefined'?[]:specialLines[careTitleId()],key);
-
 let updateTitleScene=()=>{};
 let walletBusy=false;
 let walletRevision=0;
@@ -169,6 +175,9 @@ function showWallet(state){
  $('profileCoins').textContent='所持クラウン：'+label;
  const previous=equippedCareTitle?.id;
  equippedCareTitle=state.equippedTitle??null;
+ if(Array.isArray(state.ownedTitles))ownedCareTitles=state.ownedTitles;
+ showCareTitleChoices();
+ if(previous!==equippedCareTitle?.id)announcedCareTitle='';
  const equipped=$('careEquippedTitle');
  equipped.hidden=false;
  equipped.textContent=equippedCareTitle?'装備中の称号：'+equippedCareTitle.name:'装備中の称号：なし';
@@ -348,28 +357,43 @@ function visitMenu(){visitActive=false;scene('確認するイベントを選ん�
 const titleNames={'':'通常プレイヤー',kingdom_creator:'鴛鴦王国の創造主',kingdom_partner:'王国唯一の伴侶',monthly_rank_1:'王国の筆頭側近',monthly_rank_2:'白銀の守護騎士',monthly_rank_3:'琥珀の近衛騎士',monthly_rank_4_10:'紫苑の七星',christmas:'クリスマスの妖精',launch_memorial:'鴛鴦王国 建国記念'};
 const partner=()=>titleTest?testTitle==='kingdom_partner':!testEconomy&&equippedCareTitle?.id==='kingdom_partner'&&!normalCreator();
 const catCreator=()=>normalCreator()||(titleTest&&testTitle==='kingdom_creator');
-if(normalCreator()){
+function showCareTitleChoices(){
+ if(testEconomy||!ownedCareTitles)return;
  const select=$('careTitleChoice');
- const status=$('careTitlePreviewStatus');
- const choices=Object.entries(titleNames);
- for(const [id,name] of choices){
+ select.replaceChildren();
+ const choices=[{id:'',period:'',name:'称号を外す'},...ownedCareTitles];
+ for(const entry of choices){
   const option=document.createElement('option');
-  option.value=id;option.textContent=id?name:'本来の称号に戻す';
+  option.value=JSON.stringify([entry.id,entry.period]);
+  option.textContent=entry.name+(entry.period&&entry.period!=='permanent'?'（'+entry.period+'）':'');
   select.append(option);
  }
- try{
-  const previous=sessionStorage.getItem(previewTitleKey);
-  if(previous&&Object.hasOwn(titleNames,previous))previewCareTitle=previous;
- }catch{}
- select.value=previewCareTitle;
- const describe=()=>{status.textContent=previewCareTitle?'育成のみ：'+titleNames[previewCareTitle]:'住民証で装備中の称号を使用';};
- select.onchange=()=>{
-  previewCareTitle=Object.hasOwn(titleNames,select.value)?select.value:'';
-  try{if(previewCareTitle)sessionStorage.setItem(previewTitleKey,previewCareTitle);else sessionStorage.removeItem(previewTitleKey);}catch{}
-  describe();
- };
- describe();$('careTitlePreview').hidden=false;
+ select.value=JSON.stringify([equippedCareTitle?.id||'',equippedCareTitle?.period||'']);
+ $('careTitleEquip').hidden=false;
 }
+$('careTitleChoice').onchange=async()=>{
+ if(testEconomy||!ownedCareTitles)return;
+ if(walletBusy){showCareTitleChoices();return;}
+ const select=$('careTitleChoice');
+ const status=$('careTitleEquipStatus');
+ walletBusy=true;walletRevision++;select.disabled=true;
+ status.textContent='称号を切り替え中…';
+ try{
+  const response=await fetch(kingdomBase+'/profile/title',{
+   method:'POST',headers:{Accept:'application/json'},
+   body:new URLSearchParams({title_choice:select.value}),signal:AbortSignal.timeout(12000)
+  });
+  if(!response.ok)throw Error();
+  showWallet(await response.json());
+  status.textContent='住民証と育成の装備を更新しました。';
+ }catch{
+  status.textContent='更新結果を確認できませんでした。';
+ }finally{
+  walletBusy=false;select.disabled=false;
+  await refreshWallet();
+ }
+};
+
 function specialHome(){if(partner()){if(hunger())return 'スグルぅ、ごはんちょうだい？';if(stage()>=8)return '……もうトワのこと、すきじゃなくなっちゃったの……？';if(stage()>=4)return 'スグルのばかぁ！ ずっとまってたのにぃ！';if(stage()>=2)return 'スグルぅ……さみしかったぁ';return varied('partnerHome',['スグルぅぅぅ！！♡','だっこ！ だっこしてぇ！','トワのこと、かわいいっていって？♡','きょうはいっしょにねんねする？','おかえりスグルぅ♡','トワのおひざじゃなくてスグルのおひざがいい！','きょうもだいすきだよ','おつかれさまぁ♡','ぎゅーしてからあそぼ？','ずっとまってたよぉ','スグルとおんがくききたいな'])}if(titleTest&&stage()<=2&&specialLines[testTitle])return varied('titleHome',specialLines[testTitle]);return null}
 function pamper(){if(!partner())return;scene('スグルぅ、いっぱいあまやかしてぇ♡',[['だっこ',()=>pamperEnd(varied("スグルのおひざ、トワのばしょぉ♡",["スグルのおひざ、トワのばしょぉ♡", "だっこだぁ！", "もっとちかくぅ", "おろしちゃやだ", "おひざあったかいね"]))],['なでなで',()=>pamperEnd(varied("んふふ……もっとぉ♡",["スグルのなでなで、だいすきぃ♡", "んぅ……もっとなでてぇ♡", "スグルのおてて、あったかぁい", "そこすきぃ……♡", "トワ、いいこでしょぉ？", "おひざにのってもいい？", "きょうのスグルあまあまだぁ♡", "そんなになでたらとけちゃうよぉ", "んにゃぁ……しあわせぇ", "もうトワ、うごけなぁい♡", "やめちゃやだぁ！", "おみみのうしろもぉ", "スグルのにおい、すき", "ずっとこうしてたいなぁ", "トワだけなでてね？", "おてて、にぎっていい？", "えへへ、スグルみーつけた♡", "ほっぺもなでてぇ", "もっとちかくにきて？", "スグルのおひざはトワのもの！", "しっぽまでうれしいの", "だいすきっていって？", "トワかわいい？", "もういっかいだけ……うそ、いっぱい！", "ねむくなっちゃったぁ", "スグルぅ、ぎゅーも！", "おでこもおねがい♡", "トワもなでなでするぅ", "きょうもあえてうれしい", "おかえりのなでなでだぁ", "ふふ、くすぐったい！", "スグルのそばがいちばん", "おててはなさないでね", "トワのことみてて？", "あまえんぼでもいい？", "スグルにだけだよ？", "もうちょっとだけおひざかして", "んふふ、しっぽふりふり", "トワのごほうびだぁ", "スグルもつかれてない？", "トワがいやしてあげる♡", "おみみぺたんってなっちゃう", "なでなでのあともいっしょね", "きょうはいっぱいあまえる！", "スグルのて、みつけた♡", "ふにゃぁ……", "トワのだいじなひとぉ", "ここがいちばんおちつくの", "もういっかい、ね？", "スグル、だいだいだいすき♡"]))],['ぎゅー',()=>pamperEnd(varied("もうちょっとこのままがいい……",["もうちょっとこのままがいい……", "ぎゅーってしてぇ", "スグルのにおいだぁ", "はなれたくないな", "トワもぎゅー♡"]))],['かわいいって言う',()=>pamperEnd(varied("トワかわいい？ ほんとぉ？♡",["トワかわいい？ ほんとぉ？♡", "えへへ、もっといって！", "スグルのいちばん？", "うれしくてしっぽふりふり！", "トワもスグルかっこいいっておもう！"]))],['添い寝',()=>pamperEnd(varied("スグルもいっしょにねんねしよ？",["スグルもいっしょにねんねしよ？", "おててつないでね", "おやすみのぎゅー♡", "あしたもいっしょね", "すぅ……スグルぅ……"]),'sleep')],back],'sweet')}
 function pamperEnd(line,pose='sweet'){if(!partner())return;s.mood=100;gain(2);scene(line,[back],pose)}
@@ -380,6 +404,12 @@ async function finishTutorial(reward){s.tutorialStep=7;document.querySelector('m
 $('tutorialReplay').onclick=()=>{$('bgmPanel').hidden=true;s.tutorialStep=0;tutorial()};
 
 $('characterOpen').onclick=()=>{const panel=$('characterList');panel.hidden=!panel.hidden;panel.replaceChildren();for(const [id,name,img] of [['towa','猫トワ','normal.png'],['suguru','犬スグル','suguru_idle.png']]){const b=document.createElement('button'),pic=document.createElement('img');pic.src=careAsset(img);pic.alt=name;b.append(pic,document.createTextNode(name+((dog?'suguru':'towa')===id?'（育成中）':'')));b.disabled=(dog?'suguru':'towa')===id;b.onclick=()=>{save();const u=new URL(kingdomBase+'/care/play');u.search=location.search;if(id==='suguru')u.searchParams.set('character',id);else u.searchParams.delete('character');location.href=u.href};panel.append(b)}};
+if(!dog)updateTitleScene=()=>{
+ if(idleMode==='home'&&!storyActive&&$('profilePanel').hidden&&$('album').hidden&&$('foodPanel').hidden&&$('bgmPanel').hidden&&stage()<=2&&!hunger()){
+  const line=catTitleReaction('home');
+  if(line)$('line').textContent=line;
+ }
+};
 if(dog){
  const role=()=>{
   if(suguruTest)return $('suguruRole').value;
@@ -395,8 +425,9 @@ if(dog){
  scene=function(line,opts=[],p='normal',speaker='犬スグル',paged=false){oldScene(line,opts,p,speaker,paged);setPortrait('char',imageFor(p));if(suguruTest)$('suguruTestState').textContent='テスト中 ｜ 機嫌 '+s.mood+' ｜ 空腹 '+hunger()+' / 5 ｜ 好感度 '+s.love};
  document.title=suguruTest?'犬スグルの動作確認':'犬スグルのいる暮らし';$('char').alt='犬スグル';$('musicPose').alt='犬スグル';
  const dogTitleReaction=key=>{
-  if(testEconomy||typeof getSuguruTitleLines!=='function')return null;
-  return titleReaction(getSuguruTitleLines(careTitleId(),effectiveLove(),normalCreator()),key);
+  if(testEconomy)return null;
+  const lines=typeof getSuguruTitleLines==='function'?getSuguruTitleLines(careTitleId(),effectiveLove(),normalCreator()):[];
+  return titleReaction(lines,key);
  };
  const greet=()=>{
   if(hunger())return data().hungerLines[hunger()];
