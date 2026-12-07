@@ -1680,4 +1680,10 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 #resident-display .resident-avatar .resident-frame{position:absolute;inset:0;pointer-events:none}
 
 /* v42: frame outside portrait */
-#resident-display .resident-avatar .resident-frame{inset:-15%;width:130%;height:130%;max-width:none;}
+#resident-display .resident-avatar .resident-frame{inset:-20%;width:140%;height:140%;max-width:none;}
+
+/* v43: collection grid only */
+#collection-list .collection-card { padding:4px; border-width:1px; justify-content:flex-start; }
+#collection-list .collection-card .visual-card { width:100%!important; aspect-ratio:1/2!important; height:auto!important; flex:0 0 auto; }
+#collection-list .collection-card .card-title { margin:4px 0; }
+#collection-list .collection-card.locked .card-badge { margin-top:4px; }
