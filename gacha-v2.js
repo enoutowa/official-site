@@ -1175,14 +1175,15 @@ let serverPlayback = null;
 let serverBusy = false;
 let serverLast = 0;
 let serverFinal = null;
-let displayWatched = 0;
-let displayTick = 0;
 async function sampleServer(song, position, state, rate) {
   const generation = playerToken;
   const active = state === 1 && rate === 1;
   const stopped = (state === 0 || state === 2) && rate === 1;
-  if (active) serverFinal = null;
-  else if (stopped && (serverPlayback || serverBusy) &&
+  if (active) {
+    serverFinal = null;
+    if (serverPlayback?.paused) serverPlayback = null;
+  } else if (stopped && (serverPlayback || serverBusy) &&
+      (!serverPlayback?.paused || state === 0) &&
       (!serverFinal || (state === 0 && !serverFinal.ended))) {
     serverFinal = {position, ended: state === 0};
   } else if (!stopped) {
@@ -1216,7 +1217,7 @@ async function sampleServer(song, position, state, rate) {
     dailyView = {id:song.id,ranges:data.dailyRanges||[],rewarded:data.crown?.rewarded};
     showCrown(data.crown);
     if (final && serverFinal === final) {
-      serverPlayback = null;
+      serverPlayback = final.ended ? null : {token:data.token, paused:true};
       serverFinal = null;
     } else {
       serverPlayback = {token:data.token};
@@ -1230,7 +1231,7 @@ async function sampleServer(song, position, state, rate) {
   }
 }
 
-function samplePlayback() {
+function samplePlayback(reportedState) {
   if (!player || !current || !playerReady) {
     lastSample = null;
     return;
@@ -1238,15 +1239,8 @@ function samplePlayback() {
 
   try {
     const duration = player.getDuration();
-    let position = player.getCurrentTime();
-    const state = player.getPlayerState();
-    // At natural end, normalize only a sub-second endpoint discrepancy.
-    // Existing range validation and server-side verification remain in force.
-    if (state === 0 && Number.isFinite(duration) && duration > 0 &&
-        Number.isFinite(position) && position <= duration &&
-        duration - position <= 0.5) {
-      position = duration;
-    }
+    const position = player.getCurrentTime();
+    const state = reportedState ?? player.getPlayerState();
     const rate = player.getPlaybackRate() || 1;
     const now = performance.now();
     if (kingdomMode) {
@@ -1283,16 +1277,15 @@ function samplePlayback() {
         delta > 0 &&
         delta <= expected + 0.4
       ) {
-        addRange(
-          data,
-          lastSample.position,
-          position
-        );
+        const end = state === 0 && Math.abs(duration - position) <= 1.25
+          ? duration
+          : position;
+        addRange(data, lastSample.position, end);
       }
     }
 
-    if (state === 0 && position === duration &&
-        data.ranges.length === 1 && data.ranges[0][0] <= 0.5 && data.ranges[0][1] === duration) {
+    if (state === 0 && Math.abs(duration - position) <= 1.25 &&
+        data.ranges.length === 1 && data.ranges[0][0] <= 1.25 && data.ranges[0][1] === duration) {
       data.ranges[0][0] = 0;
     }
     lastSample = state === 1
@@ -1317,8 +1310,6 @@ function stopPlayer() {
   serverPlayback = null;
   serverFinal = null;
   dailyView = null;
-  displayWatched = 0;
-  displayTick = 0;
   playerToken++;
 
   if (playerTimer) {
@@ -1403,16 +1394,6 @@ function updateModalProgress() {
     (percent >= 100 ? "100.0" : Math.min(99.9,Math.floor(percent*10)/10).toFixed(1)) + "%";
 
   const confirmed = watchedSeconds(current);
-  if (kingdomMode) {
-    const now = performance.now();
-    if (!displayTick || confirmed < displayWatched) displayWatched = confirmed;
-    else if (now - displayTick >= 1000) {
-      displayWatched = Math.min(confirmed, displayWatched + Math.floor((now-displayTick)/1000));
-      displayTick = now;
-    }
-    if (!displayTick) displayTick = now;
-    if (!playerReady || player?.getPlayerState() === 0 || player?.getPlayerState() === 2) displayWatched = confirmed;
-  }
   $("modal-listening-time").textContent =
     formatTime(percent >= 100 ? data.duration : confirmed) +
     " / " + formatTime(data.duration);
@@ -1730,7 +1711,7 @@ async function showSong(song, trigger = null) {
         onStateChange: event => {
           if (token !== playerToken) return;
 
-          samplePlayback();
+          samplePlayback(event.data);
 
           if (event.data !== 1) {
             lastSample = null;

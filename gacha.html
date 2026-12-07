@@ -26,8 +26,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="gacha.css?v=64">
-  <script src="gacha-v2.js?v=64" defer></script>
+  <link rel="stylesheet" href="gacha.css?v=65">
+  <script src="gacha-v2.js?v=65" defer></script>
 
   <style id="final-design">
 
@@ -472,7 +472,7 @@
     <h2>王国メニュー</h2>
     <p id="menu-wallet" hidden>所持クラウン：<strong data-crown-balance>—</strong></p>
     <a id="menu-profile" href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証・プロフィール</a>
-    <a href="#collection">楽曲図鑑</a><a href="#history">獲得履歴</a><a href="#special-titles" data-library>特殊称号図鑑</a><a href="#titles" data-library>特殊バッジ図鑑</a><a href="#album" data-library>アルバム</a><a href="#books" data-library>本棚</a><a href="#characters" data-library>キャラクターの説明書</a><a href="#favorites" data-library>マイリスト</a>
+    <a href="#special-titles" data-library>特殊称号図鑑</a><a href="#titles" data-library>特殊バッジ図鑑</a><a href="#album" data-library>アルバム</a><a href="#books" data-library>本棚</a><a href="#characters" data-library>キャラクターの説明書</a><a href="#favorites" data-library>マイリスト</a>
     <button id="menu-settings" type="button">設定</button>
     <a href="https://enoutowa.github.io/official-site/">公式サイトへ戻る</a>
     <a href="https://enoutowa.github.io/official-site/contact.html">お問い合わせ</a><a href="https://enoutowa.github.io/official-site/terms.html">利用規約</a><a href="https://enoutowa.github.io/official-site/privacy.html">プライバシーポリシー</a>
@@ -529,10 +529,11 @@
 
 </header>
 
-<main>
-  <section id="crown-panel" hidden><h2>♛ 所持クラウン</h2><strong data-crown-balance>—</strong><p>本日の視聴報酬 <span id="crown-today">—</span></p><div class="progress-track"><div class="progress-fill" id="crown-fill"></div></div><p id="crown-remaining"></p><p>本日の重複変換 <span id="duplicate-crown-today">—</span></p><small>毎日0時（日本時間）にリセット</small></section>
+<main id="gacha-main" data-screen="home">
+  <nav id="library-back" aria-label="ガチャに戻る"><a class="back-top" href="#top">ガチャホームへ戻る</a></nav>
+  <section data-home id="crown-panel" hidden><h2>♛ 所持クラウン</h2><strong data-crown-balance>—</strong><p>本日の視聴報酬 <span id="crown-today">—</span></p><div class="progress-track"><div class="progress-fill" id="crown-fill"></div></div><p id="crown-remaining"></p><p>本日の重複変換 <span id="duplicate-crown-today">—</span></p><small>毎日0時（日本時間）にリセット</small></section>
 
-  <section id="kingdom" hidden>
+  <section data-home id="kingdom" hidden>
 
     <h2 aria-label="鴛鴦王国"></h2>
 
@@ -604,15 +605,11 @@
         未視聴の楽曲
       </a>
 
-      <a class="back-top" href="#titles">
-        特殊バッジ図鑑
-      </a>
-
     </div>
 
   </section>
 
-  <section id="gacha">
+  <section data-home id="gacha">
 
     <h2>楽曲ガチャ</h2>
 
@@ -800,7 +797,7 @@
 
   </section>
 
-  <section id="collection">
+  <section data-home id="collection">
 
     <h2>楽曲コレクション</h2>
 
@@ -881,7 +878,7 @@
 
   </section>
 
-  <section id="pending" hidden>
+  <section data-home id="pending" hidden>
 
     <h2>未視聴の楽曲</h2>
 
@@ -922,7 +919,7 @@
 
   </section>
 
-  <section id="history">
+  <section id="history" hidden>
 
     <h2>獲得履歴</h2>
 
@@ -954,7 +951,7 @@
 
   </section>
 
-  <section id="favorites">
+  <section data-library-screen id="favorites">
 
     <h2>マイリスト</h2>
 
@@ -986,11 +983,11 @@
 
   </section>
 
-  <section id="special-titles" class="royal-library" hidden><h2>特殊称号図鑑</h2><div id="special-title-list"></div><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証で称号を変更</a></section>
-  <section id="album" class="royal-library" hidden><h2>アルバム</h2><p>スチル・記念イラストの収蔵準備中</p></section>
-  <section id="books" class="royal-library" hidden><h2>本棚</h2><p>小説・物語の収蔵準備中</p></section>
-  <section id="characters" class="royal-library" hidden><h2>キャラクターの説明書</h2><div id="character-library"></div></section>
-  <section id="titles">
+  <section data-library-screen id="special-titles" class="royal-library" hidden><h2>特殊称号図鑑</h2><div id="special-title-list"></div><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証で称号を変更</a></section>
+  <section data-library-screen id="album" class="royal-library" hidden><h2>アルバム</h2><p>スチル・記念イラストの収蔵準備中</p></section>
+  <section data-library-screen id="books" class="royal-library" hidden><h2>本棚</h2><p>小説・物語の収蔵準備中</p></section>
+  <section data-library-screen id="characters" class="royal-library" hidden><h2>キャラクターの説明書</h2><div id="character-library"></div></section>
+  <section data-library-screen id="titles">
 
     <h2>特殊バッジ図鑑</h2>
 
@@ -1180,10 +1177,26 @@ window.addEventListener("DOMContentLoaded", () => {
  document.getElementById('royal-menu-close').onclick=()=>menu.close();
  menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close();}});
  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.close()));
- function revealLibrary(id){document.querySelectorAll('.royal-library,#favorites').forEach(el=>{el.classList.toggle('library-visible',el.id===id);if(el.id===id)el.hidden=false;});}
- function routeLibrary(){revealLibrary(location.hash.slice(1));}
- window.addEventListener('hashchange',routeLibrary);routeLibrary();
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>revealLibrary(a.hash.slice(1))));
+ const main = document.getElementById('gacha-main');
+ const screens = Array.from(main.querySelectorAll('[data-library-screen]'));
+ function routeLibrary(scroll) {
+   const screen = screens.find(section => '#' + section.id === location.hash);
+   const previous = main.dataset.screen;
+   main.dataset.screen = screen ? 'library' : 'home';
+   for (const section of screens) section.classList.toggle('library-visible', section === screen);
+   if (screen) screen.hidden = false;
+   if (!scroll) return;
+   if (screen) {
+     const heading = screen.querySelector('h2');
+     heading.tabIndex = -1;
+     heading.focus({preventScroll:true});
+     document.getElementById('library-back').scrollIntoView({block:'start'});
+   } else if (previous === 'library') {
+     document.getElementById(location.hash.slice(1) || 'top')?.scrollIntoView({block:'start'});
+   }
+ }
+ window.addEventListener('hashchange', () => routeLibrary(true));
+ routeLibrary(Boolean(location.hash));
 
  if(location.origin==='https://enou-towa-gacha.miyu-run-0220.workers.dev'){
  document.getElementById('menu-logout').hidden=false;document.getElementById('menu-wallet').hidden=false;
