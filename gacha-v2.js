@@ -1040,9 +1040,130 @@ function loadYouTubeAPI() {
   return youtubePromise;
 }
 
+let economy = null;
+let economyRefresh = 0;
+let economyTimer = null;
+let gachaPending = null;
+let gachaPendingKey = null;
+
+function drawKind(count) {
+  return count === 10 ? "ten" : economy?.freeAvailable ? "free" : "single";
+}
+
+function canDraw(count) {
+  if (!kingdomMode) return true;
+  if (!kingdomReady || !economy?.tutorialComplete) return false;
+  if (gachaPending) return (gachaPending.kind === "ten") === (count === 10);
+  const cost = count === 10 ? 500 : economy.freeAvailable ? 0 : 50;
+  return economy.balance >= cost;
+}
+
+function updateDrawButtons() {
+  const available = getPool().length > 0;
+  $("draw-button").disabled = drawing || !available || !canDraw(1);
+  $("ten-draw-button").disabled = drawing || !available || !canDraw(10);
+  if (!kingdomMode) return;
+  const single = economy?.freeAvailable ? "本日1回無料 · 0クラウン" : "50クラウン";
+  $("single-draw-price").textContent = gachaPending && gachaPending.kind !== "ten"
+    ? "同じ抽選を再確認" : !economy ? "料金確認中" : single;
+  $("ten-draw-price").textContent = gachaPending?.kind === "ten"
+    ? "同じ抽選を再確認" : "500クラウン";
+  const note = $("draw-economy-status");
+  note.textContent = gachaPending ? "前回の抽選結果を再確認できます。追加の引き落としはありません。"
+    : economy?.tutorialComplete && economy.balance < 500
+      ? "残高 " + economy.balance + " C ｜ " +
+        (economy.freeAvailable || economy.balance >= 50 ? "10連には500 C必要です。" : "有料ガチャには50 Cから必要です。")
+      : "";
+}
+
+function applyEconomy(value) {
+  if (!value) return;
+  economyRefresh++;
+  economy = value;
+  for (const node of document.querySelectorAll("[data-crown-balance]")) {
+    node.textContent = value.balance + " C";
+  }
+  clearTimeout(economyTimer);
+  economyTimer = setTimeout(refreshEconomy, Math.max(300, value.resetInMs + 250));
+  updateDrawButtons();
+}
+
+async function refreshEconomy() {
+  if (!kingdomReady || drawing) {
+    if (kingdomReady) economyTimer = setTimeout(refreshEconomy, 1000);
+    return;
+  }
+  const request = ++economyRefresh;
+  clearTimeout(economyTimer);
+  try {
+    const response = await fetch("/api/gacha/economy", {cache:"no-store"});
+    if (response.status === 401) { location.replace("/"); return; }
+    if (!response.ok) throw new Error("Economy load failed");
+    const data = await response.json();
+    if (request === economyRefresh && !drawing) applyEconomy(data);
+  } catch {
+    if (request === economyRefresh) economyTimer = setTimeout(refreshEconomy, 30000);
+  }
+}
+
+function savePendingDraw(value) {
+  gachaPending = value;
+  try {
+    if (value) sessionStorage.setItem(gachaPendingKey, JSON.stringify(value));
+    else sessionStorage.removeItem(gachaPendingKey);
+  } catch {}
+}
+
+function setupGachaTutorial() {
+  const dialog = $("gacha-tutorial");
+  const steps = [...dialog.querySelectorAll(".gacha-tutorial-step")];
+  const next = $("gacha-tutorial-next");
+  const status = $("gacha-tutorial-status");
+  let step = 0;
+  dialog.addEventListener("cancel", event => event.preventDefault());
+  next.onclick = async () => {
+    if (step < steps.length - 1) {
+      steps[step++].hidden = true;
+      steps[step].hidden = false;
+      if (step === steps.length - 1) next.textContent = "ガチャへ進む";
+      return;
+    }
+    next.disabled = true;
+    status.textContent = "完了を保存中……";
+    try {
+      const response = await fetch("/api/gacha/tutorial", {method:"POST"});
+      if (response.status === 401) { location.replace("/"); return; }
+      if (!response.ok) throw new Error("Tutorial save failed");
+      applyEconomy(await response.json());
+      dialog.close();
+      $("draw-button").focus();
+    } catch {
+      status.textContent = "保存できませんでした。もう一度押してください。";
+    } finally {
+      next.disabled = false;
+    }
+  };
+  dialog.showModal();
+}
+
+if (kingdomMode) {
+  $("draw-prices").hidden = false;
+  for (const node of document.querySelectorAll(".draw-price")) node.hidden = false;
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && kingdomReady) void refreshEconomy();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted && kingdomReady) void refreshEconomy();
+  });
+}
+
 let crown = null, dailyView = null;
 function showCrown(value){
  if(!value) return; crown=value;
+ if(economy && value.day===economy.day) {
+   economy={...economy,balance:value.balance};
+   updateDrawButtons();
+ }
  for(const node of document.querySelectorAll('[data-crown-balance]')) node.textContent=value.balance+' C';
  $('crown-today').textContent=value.today+' / '+value.limit;
  $('crown-fill').style.width=Math.min(100,value.today/value.limit*100)+'%';
@@ -1059,28 +1180,54 @@ let displayTick = 0;
 async function sampleServer(song, position, state, rate) {
   const generation = playerToken;
   const active = state === 1 && rate === 1;
-  const final = (state === 0 || state === 2) && rate === 1;
-  if (!active && !final) { serverPlayback = null; serverFinal = null; return; }
-  if (final && serverPlayback) serverFinal = {song, position, generation};
-  if (serverBusy) return;
-  if (!active && !serverFinal) return;
+  const stopped = (state === 0 || state === 2) && rate === 1;
+  if (active) serverFinal = null;
+  else if (stopped && (serverPlayback || serverBusy) &&
+      (!serverFinal || (state === 0 && !serverFinal.ended))) {
+    serverFinal = {position, ended: state === 0};
+  } else if (!stopped) {
+    serverPlayback = null;
+    serverFinal = null;
+    return;
+  }
+
+  if (serverBusy || (!active && (!serverFinal || !serverPlayback))) return;
+  const final = active ? null : serverFinal;
   const age = performance.now() - serverLast;
-  if (serverPlayback && age < (final ? 2100 : 5000)) return;
+  if (serverPlayback && age < (final ? 2250 : 5000)) return;
   const previous = serverPlayback;
-  if (final) { position = serverFinal.position; serverFinal = null; }
-  serverBusy = true; serverLast = performance.now();
+  serverBusy = true;
+  serverLast = performance.now();
   try {
-    const response = await fetch('/api/playback', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:song.id,position,start:!previous,token:previous?.token,ended:state===0})});
+    const response = await fetch("/api/playback", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        id: song.id, position: final?.position ?? position,
+        start: !previous, token: previous?.token, ended: final?.ended === true
+      })
+    });
     if (generation !== playerToken || current?.id !== song.id) return;
-    if (!response.ok) { serverPlayback=null; serverFinal=null; return; }
-    const data=await response.json();
+    if (response.status === 429) return;
+    if (!response.ok) { serverPlayback = null; serverFinal = null; return; }
+    const data = await response.json();
     if (generation !== playerToken || current?.id !== song.id) return;
-    listening[song.id]={duration:data.duration,ranges:data.ranges};
-    dailyView={id:song.id,ranges:data.dailyRanges||[],rewarded:data.crown?.rewarded}; showCrown(data.crown);
-    serverPlayback=final ? null : {token:data.token};
-    if(data.owned) completeSong(song,true);
+    listening[song.id] = {duration:data.duration,ranges:data.ranges};
+    dailyView = {id:song.id,ranges:data.dailyRanges||[],rewarded:data.crown?.rewarded};
+    showCrown(data.crown);
+    if (final && serverFinal === final) {
+      serverPlayback = null;
+      serverFinal = null;
+    } else {
+      serverPlayback = {token:data.token};
+    }
+    if (data.owned) completeSong(song,true);
     updateModalProgress();
-  } catch { if(generation===playerToken) {serverPlayback=null; serverFinal=null;} } finally { serverBusy=false; }
+  } catch {
+    if (generation === playerToken) { serverPlayback = null; serverFinal = null; }
+  } finally {
+    serverBusy = false;
+  }
 }
 
 function samplePlayback() {
@@ -1144,8 +1291,12 @@ function samplePlayback() {
       }
     }
 
+    if (state === 0 && position === duration &&
+        data.ranges.length === 1 && data.ranges[0][0] <= 0.5 && data.ranges[0][1] === duration) {
+      data.ranges[0][0] = 0;
+    }
     lastSample = state === 1
-      ? { position, now, state, rate }
+      ? { position: !lastSample && position <= 0.5 ? 0 : position, now, state, rate }
       : null;
 
     if (
@@ -1979,31 +2130,6 @@ function renderLists() {
   renderTitles();
 }
 
-// ===== 今日のおすすめ =====
-
-function dailySong() {
-  if (!songs.length) return;
-
-  const now = new Date();
-
-  const date =
-    now.getFullYear() * 10000 +
-    (now.getMonth() + 1) * 100 +
-    now.getDate();
-
-  const sorted = [...songs].sort(
-    (a, b) => a.id.localeCompare(b.id)
-  );
-
-  const index =
-    Math.abs(Math.imul(date, 2654435761)) %
-    sorted.length;
-
-  $("daily-song").replaceChildren(
-    makeCard(sorted[index])
-  );
-}
-
 // ===== 絞り込み =====
 
 const seriesSelect = element("select");
@@ -2090,11 +2216,7 @@ function updatePoolCount() {
     ? count + " 曲から抽選できます！"
     : "該当する楽曲がありません";
 
-  $("draw-button").disabled =
-    drawing || count === 0;
-
-  $("ten-draw-button").disabled =
-    drawing || count === 0;
+  updateDrawButtons();
 
   for (const type of [
     "vocal",
@@ -2217,7 +2339,8 @@ function makeDrawResult(entry) {
 }
 
 async function draw(count = 1) {
-  if (drawing) return;
+  if (drawing || !canDraw(count)) return;
+  const kind = drawKind(count);
 
   const pool = getPool();
 
@@ -2262,14 +2385,40 @@ async function draw(count = 1) {
     const results = [];
     let serverIds = null, rewards = [];
     if (kingdomMode) {
-      if (!kingdomReady) throw new Error("Login required");
-      const response = await fetch("/api/gacha/draw", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({count,pool:pool.map(s=>s.id)})});
-      if (!response.ok) throw new Error("Server draw failed");
-      const data=await response.json(); serverIds=data.ids; rewards=data.rewards||[]; showCrown(data.crown);
+      if (!gachaPending) savePendingDraw({kind,requestId:crypto.randomUUID()});
+      const response = await fetch("/api/gacha/draw", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(gachaPending), signal:AbortSignal.timeout(15000)
+      });
+      if (response.status === 401) { location.replace("/"); return; }
+      const data = await response.json();
+      if (!response.ok) {
+        const errors = {
+          insufficient_balance: "クラウンが足りません。残高を確認してください。",
+          price_changed: "無料分の状況が変わりました。ボタンの料金を確認してから引き直してください。",
+          request_conflict: "抽選情報が一致しません。料金を確認して引き直してください。",
+          tutorial_required: "ガチャの案内を完了してください。"
+        };
+        if (errors[data.error] || (response.status === 400 && data.error === "Invalid draw")) {
+          savePendingDraw(null);
+          applyEconomy(data.economy);
+          if (data.error === "tutorial_required" && !$("gacha-tutorial").open) setupGachaTutorial();
+          throw new Error(errors[data.error] || "抽選情報を更新しました。料金を確認して引き直してください。");
+        }
+        throw new Error("抽選結果を確認できませんでした。同じボタンで再確認してください。");
+      }
+      if (!Array.isArray(data.ids) || data.ids.length !== count) {
+        throw new Error("抽選結果を確認できませんでした。同じボタンで再確認してください。");
+      }
+      showCrown(data.crown);
+      applyEconomy(data.economy);
+      savePendingDraw(null);
+      serverIds = data.ids;
+      rewards = data.rewards || [];
     }
     for (let i = 0; i < count; i++) {
       const song = serverIds ? pool.find(s=>s.id===serverIds[i]) : pool[Math.floor(Math.random()*pool.length)];
-      if (!song) throw new Error("Catalog mismatch");
+      if (!song) throw new Error("抽選結果は保存されました。ページを再読み込みして抽選履歴を確認してください。");
 
       results.push({...acquire(song),reward:rewards[i]||0});
     }
@@ -2351,8 +2500,9 @@ async function draw(count = 1) {
   } catch (error) {
     console.error(error);
 
-    $("status").textContent =
-      "演出中にエラーが発生しました";
+    $("status").textContent = gachaPending
+      ? "抽選結果を確認できませんでした。同じボタンで再確認してください。"
+      : error.message || "演出中にエラーが発生しました";
 
     renderLists();
 
@@ -2363,10 +2513,7 @@ async function draw(count = 1) {
 
     setControlsDisabled(false);
 
-    const available = getPool().length > 0;
-
-    $("draw-button").disabled = !available;
-    $("ten-draw-button").disabled = !available;
+    updateDrawButtons();
   }
 }
 
@@ -2413,7 +2560,7 @@ for (const [key, controls] of Object.entries(PAGE_CONTROLS)) {
 // ===== YouTube楽曲データ =====
 
 async function fetchSongs() {
-  const sources = [
+  const sources = kingdomMode ? ["gacha-videos.json"] : [
     "https://raw.githubusercontent.com/enoutowa/official-site/main/gacha-videos.json",
     "gacha-videos.json"
   ];
@@ -2468,7 +2615,15 @@ async function init() {
       collection=state.collection; owned=state.owned; drawHistory=state.history;
       favorites=Array.isArray(state.favorites)?state.favorites:[]; unlockedTitles=[]; listeningDays=[]; listening={};
       kingdomReady=true; profileAdmin=state.profileAdmin===true; profileName=state.name; profileTitles=state.profileTitles||[]; profileKey=state.profileKey||null; profileIcon=state.profileIcon||null; profileFrame=state.profileFrame||null; showCrown(state.crown);
-      const notice=element("p","",state.name+" さん｜通常速度で80％視聴すると正式獲得。マイリストはアカウントに保存されます。");
+      gachaPendingKey = "towa-gacha-v64-pending:" + profileKey;
+      try {
+        const pending = JSON.parse(sessionStorage.getItem(gachaPendingKey));
+        if (pending && ["free","single","ten"].includes(pending.kind) &&
+            typeof pending.requestId === "string" && /^[0-9a-f-]{36}$/.test(pending.requestId)) gachaPending = pending;
+      } catch {}
+      applyEconomy(state.economy);
+      if (state.economy && !state.economy.tutorialComplete) setupGachaTutorial();
+      const notice=element("p","",state.name+" さん｜通常速度で80％視聴すると正式獲得。マイリストは住民データに保存されます。");
       const link=element("a","","住民証へ戻る"); link.href="/";
       notice.append(document.createTextNode(" "),link); $("status").before(notice);
     }
@@ -2523,7 +2678,6 @@ async function init() {
     checkTitles(false);
 
     setupFilters();
-    dailySong();
     renderLists();
 
     save();
@@ -2780,11 +2934,7 @@ updatePoolCount = function() {
     ? count + " 曲からランダム抽選！"
     : "抽選できる楽曲がありません";
 
-  $("draw-button").disabled =
-    drawing || count === 0;
-
-  $("ten-draw-button").disabled =
-    drawing || count === 0;
+  updateDrawButtons();
 };
 
 // 図鑑の複数条件絞り込み

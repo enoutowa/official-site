@@ -507,11 +507,6 @@ img {
   margin: 12px auto;
 }
 
-#daily-song {
-  max-width: 380px;
-  margin: auto;
-}
-
 /* 視聴ミッション */
 
 #listening-panel,
@@ -656,14 +651,6 @@ img {
   width: 100%;
   max-width: 160px;
   margin: 4px auto;
-}
-
-#daily-song .song-card {
-  padding: 12px;
-}
-
-#daily-song .song-card p {
-  font-size: 14px;
 }
 
 .history-date {
@@ -1703,3 +1690,86 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 #resident-display .resident-avatar .resident-frame[src$="/sapphire.png"]{width:129.5%;height:129.5%;left:50%;}
 #resident-display .resident-avatar .resident-frame[src$="/ruby.png"]{width:130.34%;height:130.34%;left:51.5%;}
 #resident-display .resident-avatar .resident-frame[src$="/amethyst.png"]{width:129.5%;height:129.5%;left:50%;}
+/* ガチャ料金・初回案内 */
+#draw-button,
+#ten-draw-button {
+  position: relative;
+}
+
+.draw-price {
+  position: absolute;
+  right: 6%;
+  bottom: 5%;
+  padding: 3px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: #24152f;
+  color: var(--gold);
+  font-size: clamp(12px, 3vw, 16px);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+#draw-economy-status:empty,
+.gacha-tutorial-step[hidden] {
+  display: none;
+}
+
+.gacha-economy-help {
+  max-width: 40rem;
+  margin: 1rem auto;
+}
+
+.gacha-economy-help summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+
+.gacha-economy-help p {
+  text-align: left;
+}
+
+#gacha-tutorial {
+  box-sizing: border-box;
+  width: min(34rem, 92vw);
+  max-height: 85vh;
+  overflow: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: #24152f;
+  color: #fff;
+  text-align: center;
+}
+
+#gacha-tutorial::backdrop {
+  background: #09050de6;
+}
+
+#gacha-tutorial h2,
+#gacha-tutorial h3 {
+  margin: 0;
+  color: var(--gold);
+}
+
+#gacha-tutorial .gacha-tutorial-step {
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gacha-tutorial-step img {
+  width: min(35vw, 130px);
+  max-height: 22vh;
+  object-fit: contain;
+}
+
+.gacha-tutorial-step p {
+  margin: 0.5rem 0;
+}
+
+#gacha-tutorial-status:empty {
+  display: none;
+}

@@ -26,8 +26,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="gacha.css?v=40">
-  <script src="gacha-v2.js?v=40" defer></script>
+  <link rel="stylesheet" href="gacha.css?v=64">
+  <script src="gacha-v2.js?v=64" defer></script>
 
   <style id="final-design">
 
@@ -612,14 +612,6 @@
 
   </section>
 
-  <section id="daily">
-
-    <h2>今日のおすすめ曲</h2>
-
-    <div id="daily-song"></div>
-
-  </section>
-
   <section id="gacha">
 
     <h2>楽曲ガチャ</h2>
@@ -726,6 +718,7 @@
 
         <img src="images/gacha/button-draw.png"
              alt="ガチャを回す！">
+        <span id="single-draw-price" class="draw-price" hidden>料金確認中</span>
 
       </button>
 
@@ -735,10 +728,49 @@
 
         <img src="images/gacha/button-ten.png"
              alt="10回引く">
+        <span id="ten-draw-price" class="draw-price" hidden>500クラウン</span>
 
       </button>
 
     </div>
+
+    <div id="draw-prices" hidden>
+      <p id="draw-economy-status" role="status"></p>
+      <details class="gacha-economy-help">
+        <summary>クラウンとランキングポイント</summary>
+        <p>クラウンは王国で使える通貨です。単発は毎日1回無料で、その後は50クラウン。10連は500クラウンで無料分を使いません。無料分は日本時間の午前0時に戻ります。</p>
+        <p>通常速度で80％視聴するとカードを正式獲得します。視聴報酬は同じ曲につき1日1回50クラウンで、1日最大500クラウンです。</p>
+        <p>ランキングポイントは月間順位を決めるための点数です。80％視聴で1曲につき月1回10ptを獲得します。</p>
+      </details>
+    </div>
+
+    <dialog id="gacha-tutorial" aria-labelledby="gacha-tutorial-title">
+      <h2 id="gacha-tutorial-title">はじめてのトワガチャ</h2>
+      <section class="gacha-tutorial-step">
+        <img src="images/gacha/character-towa.png" alt="猫トワ">
+        <div>
+          <h3>猫トワ</h3>
+          <p>ようこそ！ 単発ガチャは毎日1回無料。日本時間の午前0時に無料分が戻るよ。</p>
+          <p>無料分を使ったあとは単発50クラウン。10連はいつでも500クラウンで、無料分は残るよ。</p>
+        </div>
+      </section>
+      <section class="gacha-tutorial-step" hidden>
+        <img src="images/gacha/character-melverl.png" alt="蜂メルヴェル">
+        <div>
+          <h3>蜂メルヴェル</h3>
+          <p>クラウンはガチャに使える王国の通貨だよ。引いた曲を通常速度で80％聴くとカードを正式獲得。視聴報酬は同じ曲につき1日1回50クラウンで、1日最大500クラウンだよ。</p>
+        </div>
+      </section>
+      <section class="gacha-tutorial-step" hidden>
+        <img src="images/gacha/character-suguru.png" alt="犬スグル">
+        <div>
+          <h3>犬スグル</h3>
+          <p>ランキングポイントは月間順位を決めるための点数だよ。80％聴いた曲ごとに10pt。同じ曲は同じ月に1回だけ加算されるよ。</p>
+        </div>
+      </section>
+      <button id="gacha-tutorial-next" type="button" autofocus>次へ</button>
+      <p id="gacha-tutorial-status" role="status"></p>
+    </dialog>
 
     <p id="status" role="status">
       楽曲読み込み中……
