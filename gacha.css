@@ -1697,6 +1697,7 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 
 /* v47: portrait horizontal alignment, framed only */
 #resident-display .resident-avatar:has(.resident-frame) img:not(.resident-frame){transform:translateX(1.5%) scale(1.03);}
+#resident-display .resident-avatar:has(.resident-frame:not([src$="/ruby.png"])) img:not(.resident-frame){transform:translateX(1.5%) scale(1.0609);}
 
 #resident-display .resident-avatar .resident-frame[src$="/diamond.png"]{width:128.5%;height:128.5%;left:50%;}
 #resident-display .resident-avatar .resident-frame[src$="/sapphire.png"]{width:129.5%;height:129.5%;left:50%;}
