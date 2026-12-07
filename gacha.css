@@ -1680,7 +1680,7 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 #resident-display .resident-avatar .resident-frame{position:absolute;inset:0;pointer-events:none}
 
 /* v42: frame outside portrait */
-#resident-display .resident-avatar .resident-frame{inset:-20%;width:140%;height:140%;max-width:none;}
+#resident-display .resident-avatar .resident-frame{inset:-17.5%;width:135%;height:135%;max-width:none;}
 
 /* v43: collection grid only */
 #collection-list .collection-card { padding:4px; border-width:1px; justify-content:flex-start; }
