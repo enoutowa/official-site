@@ -5193,13 +5193,14 @@ function suguruTitleTier(love) { const n=Number(love); return n>=100?3:n>=50?2:n
 for (const [id, tiers] of Object.entries(suguruTitleDialogue)) {
   suguruTitleLines[id] = tiers.map((d,i)=>[...(suguruTitleLines[id]?.[i] || []), ...d.talk]);
 }
+// 一般称号は実好感度のみ。第3引数は旧呼び出しとの互換性のため残す。
 function getSuguruTitleLines(titleId, love, isCreator=false) {
   if (!Object.prototype.hasOwnProperty.call(suguruTitleLines,titleId)) return [];
-  return suguruTitleLines[titleId][suguruTitleTier(isCreator ? 100 : love)].slice();
+  return suguruTitleLines[titleId][suguruTitleTier(love)].slice();
 }
 // choices: [質問, 選択肢1, 返答1, 選択肢2, 返答2]
 function getSuguruTitleDialogue(titleId, action, love, isCreator=false) {
   if (!Object.prototype.hasOwnProperty.call(suguruTitleDialogue,titleId)) return [];
-  const d=suguruTitleDialogue[titleId][suguruTitleTier(isCreator ? 100 : love)];
+  const d=suguruTitleDialogue[titleId][suguruTitleTier(love)];
   return Object.prototype.hasOwnProperty.call(d,action) ? d[action].map(x=>Array.isArray(x)?x.slice():x) : [];
 }
