@@ -2615,8 +2615,11 @@ async function init() {
       applyEconomy(state.economy);
       if (state.economy && !state.economy.tutorialComplete) setupGachaTutorial();
       const notice=element("p","",state.name+" さん｜通常速度で80％視聴すると正式獲得。マイリストは住民データに保存されます。");
-      const link=element("a","","住民証へ戻る"); link.href="/";
-      notice.append(document.createTextNode(" "),link); $("status").before(notice);
+      const link=element("a","gacha-profile-return","住民証へ戻る");
+      link.href="/";
+      const actions=element("div","gacha-profile-actions");
+      actions.append(link);
+      $("status").before(notice,actions);
     }
     const data = await fetchSongs();
 
