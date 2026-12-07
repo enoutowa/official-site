@@ -3762,7 +3762,7 @@ function renderResidentDisplay(){
   const root=$("resident-display"); root.replaceChildren();
   const choice=readBadge();
   try{const key=badgeStorageKey();if(key)localStorage.setItem(key+":available",JSON.stringify(badgeItems().filter(b=>b.available).map(b=>b.id)));}catch{}
-  const badge=choice==="none"?null:badgeItems().find(b=>b.id===choice&&b.available)||(kingdomMode?null:badgeItems().find(b=>b.id==="rank:"+RANKS.indexOf(getRank())));
+  const badge=badgeItems().find(b=>b.id===choice&&b.available)||badgeItems().find(b=>b.id==="rank:"+RANKS.indexOf(getRank()));
   const emblem=$("rank-emblem"); emblem.replaceChildren(); emblem.hidden=!badge; if(badge) emblem.append(royalEmblem(badge.image,badge.name,badge.icon));
   $("rank-name").hidden=true;
   const identity=element("div","resident-identity");const avatar=element("span","resident-avatar","♙");if(profileIcon){const img=document.createElement("img");img.src=profileIcon;img.alt="";img.onload=()=>{avatar.replaceChildren(img);if(profileFrame){const frame=document.createElement("img");frame.src=profileFrame;frame.alt="";frame.className="resident-frame";avatar.append(frame);}};}identity.append(avatar,element("span","resident-name",profileName));root.append(identity);
