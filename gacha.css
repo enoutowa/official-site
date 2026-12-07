@@ -1798,3 +1798,19 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 #gacha-tutorial-status:empty {
   display: none;
 }
+
+#shop-entry {
+  width: min(100%, 540px);
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+#shop-entry a,
+#shop-entry img {
+  display: block;
+  width: 100%;
+}
+
+#shop-entry img {
+  height: auto;
+}
