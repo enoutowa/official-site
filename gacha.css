@@ -1687,3 +1687,10 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 #collection-list .collection-card .visual-card { width:100%!important; aspect-ratio:1/2!important; height:auto!important; flex:0 0 auto; }
 #collection-list .collection-card .card-title { margin:4px 0; }
 #collection-list .collection-card.locked .card-badge { margin-top:4px; }
+
+/* v45: frame alignment and reserved space */
+#resident-display .resident-avatar:has(.resident-frame){margin:6px 8px 8px;}
+#resident-display .resident-avatar .resident-frame{inset:auto;left:50%;top:56%;width:138%;height:138%;transform:translate(-50%,-50%);object-fit:contain;}
+#resident-display .resident-avatar .resident-frame[src$="/sapphire.png"]{top:55%;}
+#resident-display .resident-avatar .resident-frame[src$="/amethyst.png"]{top:54%;width:137%;height:137%;}
+#resident-display .resident-avatar .resident-frame[src$="/ruby.png"]{width:137%;height:137%;}
