@@ -52,6 +52,9 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 #suguruTestState{top:11%;left:3%;max-width:65%;font-size:.75rem}
 #suguruTestOpen{bottom:2%;left:3%;bottom:22%;z-index:20}
 #suguruTestOpen[hidden],#suguruTestPanel[hidden],#suguruTestState[hidden],#suguruTestLink[hidden],#shop[hidden]{display:none!important}
+#careTitleEquip{display:grid;gap:6px;max-width:100%;margin:12px 0}
+#careTitleEquip[hidden],#careTitleEquipStatus:empty,#profileStatus:empty{display:none}
+#careTitleChoice{max-width:100%;width:100%;padding:8px;font:inherit;color:#30213f;background:#f5e3ff;border-radius:8px;border:1px solid #d4ae66}
 </style><main><button id="suguruTestOpen" hidden>テスト設定</button>
 <section id="suguruTestPanel" hidden aria-labelledby="suguruTestHeading">
 <div class="test-heading"><h2 id="suguruTestHeading">犬スグルの動作確認</h2><button type="button" id="suguruPanelClose">閉じる</button></div>
@@ -82,7 +85,7 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 <a href="/care/play?character=suguru">通常の育成へ戻る</a>
 </section>
 <p id="suguruTestState" hidden aria-live="polite"></p>
-<section id="foodPanel" hidden></section><header><div id="money"></div><button id="feed">ごはん</button><button id="reset" hidden>初期化</button></header><button id="shop">🛍 お店</button><button id="profileOpen">♙ プロフィール</button><section id="profilePanel" hidden><a id="suguruTestLink" href="/care/suguru-test" hidden>犬スグルのテスト</a><button id="profileClose">お部屋にもどる</button><h2>プロフィール</h2><button id="characterOpen">キャラクター選択</button><section id="characterList" hidden></section><p id="profileStatus"></p><p id="careEquippedTitle" hidden></p><div id="careTitleEquip" hidden><label for="careTitleChoice">装備する称号</label><select id="careTitleChoice"></select><p id="careTitleEquipStatus" aria-live="polite"></p></div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><button id="careImport" type="button">旧セーブを引き継ぐ</button><div id="titleTestPanel" hidden><label for="titleTestSelect">称号テスト（端末保存とは別）</label><select id="titleTestSelect"></select></div></section><audio id="bgmAudio" src="https://enoutowa.github.io/official-site/neko-towa/bgm.mp3" loop preload="none"></audio><button id="bgmToggle" aria-label="BGM設定" aria-expanded="false">♫</button><div id="bgmPanel" hidden><button id="bgmSwitch">BGM ON</button><label for="bgmVolume">音量 <span id="bgmPercent">30%</span></label><input id="bgmVolume" type="range" min="0" max="100" value="30"><button id="tutorialReplay">あそびかた</button><div id="bgmStatus" aria-live="polite"></div></div><button id="albumOpen">アルバム</button><section id="album" hidden><button id="albumClose">お部屋にもどる</button><h2>思い出アルバム</h2><div id="albumCount"></div><div id="albumGrid"></div><div id="albumDetail" hidden></div></section><button id="storyTest" hidden>物語テスト</button><div id="awayControls" hidden><select id="awayHours" aria-label="放置時間"><option value="0">通常</option><option value="1">1時間放置</option><option value="3">3時間放置</option><option value="6">6時間放置</option><option value="12">12時間放置</option><option value="24">24時間放置</option><option value="48">48時間放置</option><option value="72">72時間放置</option><option value="96">96時間放置</option><option value="168">168時間放置</option></select><button id="awayApply">再現</button><button id="awayExit">終了</button></div><div id="note">鴛鴦王国・共通クラウン</div><img id="char" alt="猫トワ"><p id="careStartupStatus" role="status" hidden>育成画面の一部を読み込めませんでした。<button type="button" id="careRetry">もう一度開く</button></p><div id="choices"></div><section id="dialog"><div id="name">猫トワ</div><div id="line"></div></section><nav id="nav"></nav><section id="musicRoom" hidden><h2>トワのおすすめ♪</h2><img id="musicPose" alt="猫トワ"><p id="musicLine" aria-live="polite"></p><h3 id="musicTitle"></h3><div id="musicPlayer"></div><progress id="musicProgress" max="100" value="0"></progress><p id="musicStatus" aria-live="polite"></p><button id="musicChange">ちがう曲にして？</button><button id="musicClose">お部屋にもどる</button></section></main><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-normal.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-titles.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-events.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-suguru.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-creator.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-normal.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-self.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-towa.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-titles.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story-suguru.js?v=1"></script><script>
+<section id="foodPanel" hidden></section><header><div id="money"></div><button id="feed">ごはん</button><button id="reset" hidden>初期化</button></header><button id="shop">🛍 お店</button><button id="profileOpen">♙ プロフィール</button><section id="profilePanel" hidden><a id="suguruTestLink" href="/care/suguru-test" hidden>犬スグルのテスト</a><button id="profileClose">お部屋にもどる</button><h2>プロフィール</h2><button id="characterOpen">キャラクター選択</button><section id="characterList" hidden></section><p id="profileStatus"></p><div id="careTitleEquip" hidden><label for="careTitleChoice">称号切り替え</label><select id="careTitleChoice"></select><p id="careTitleEquipStatus" aria-live="polite"></p></div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><button id="careImport" type="button">旧セーブを引き継ぐ</button><div id="titleTestPanel" hidden><label for="titleTestSelect">称号テスト（端末保存とは別）</label><select id="titleTestSelect"></select></div></section><audio id="bgmAudio" src="https://enoutowa.github.io/official-site/neko-towa/bgm.mp3" loop preload="none"></audio><button id="bgmToggle" aria-label="BGM設定" aria-expanded="false">♫</button><div id="bgmPanel" hidden><button id="bgmSwitch">BGM ON</button><label for="bgmVolume">音量 <span id="bgmPercent">30%</span></label><input id="bgmVolume" type="range" min="0" max="100" value="30"><button id="tutorialReplay">あそびかた</button><div id="bgmStatus" aria-live="polite"></div></div><button id="albumOpen">アルバム</button><section id="album" hidden><button id="albumClose">お部屋にもどる</button><h2>思い出アルバム</h2><div id="albumCount"></div><div id="albumGrid"></div><div id="albumDetail" hidden></div></section><button id="storyTest" hidden>物語テスト</button><div id="awayControls" hidden><select id="awayHours" aria-label="放置時間"><option value="0">通常</option><option value="1">1時間放置</option><option value="3">3時間放置</option><option value="6">6時間放置</option><option value="12">12時間放置</option><option value="24">24時間放置</option><option value="48">48時間放置</option><option value="72">72時間放置</option><option value="96">96時間放置</option><option value="168">168時間放置</option></select><button id="awayApply">再現</button><button id="awayExit">終了</button></div><div id="note">鴛鴦王国・共通クラウン</div><img id="char" alt="猫トワ"><p id="careStartupStatus" role="status" hidden>育成画面の一部を読み込めませんでした。<button type="button" id="careRetry">もう一度開く</button></p><div id="choices"></div><section id="dialog"><div id="name">猫トワ</div><div id="line"></div></section><nav id="nav"></nav><section id="musicRoom" hidden><h2>トワのおすすめ♪</h2><img id="musicPose" alt="猫トワ"><p id="musicLine" aria-live="polite"></p><h3 id="musicTitle"></h3><div id="musicPlayer"></div><progress id="musicProgress" max="100" value="0"></progress><p id="musicStatus" aria-live="polite"></p><button id="musicChange">ちがう曲にして？</button><button id="musicClose">お部屋にもどる</button></section></main><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-normal.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-titles.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-events.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-suguru.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-creator.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-normal.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-self.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-towa.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-titles.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story-suguru.js?v=1"></script><script>
 const kingdomBase='https://enou-towa-gacha.miyu-run-0220.workers.dev';
 const careAssetBase='https://enoutowa.github.io/official-site/neko-towa/';
 const officialOrigin='https://enoutowa.github.io';
@@ -137,7 +140,7 @@ function checkEvents(){if(dog)return;unlock('first');if(s.pets>=1)unlock('pet');
 const hunger=()=>{const h=(Date.now()-Math.max(s.lastFed,(s.feastUntil||0)-6*3600000))/3600000;return h>=72?5:h>=48?4:h>=24?3:h>=12?2:h>=6?1:0};const hungerLines=["","おなかすいてきたぁ","ごはんまだぁ？","トワのごはん、わすれてない？","なでなでより、ごはんがいい！！","……スグルぅ、おなかすいたぁ……"];const stage=()=>Math.max(moods.findIndex(v=>s.mood>=v),[0,1,2,3,4,6][hunger()]);const reaction=()=>reactions[stage()];const recent={};function varied(key,items){const history=recent[key]||[];const unique=[...new Set(items)];const a=unique.filter(x=>!history.includes(x));const x=pick(a.length?a:unique.filter(x=>x!==history.at(-1)).length?unique.filter(x=>x!==history.at(-1)):unique);recent[key]=[...history,x].slice(-Math.min(8,Math.max(1,unique.length-1)));return x}function say(i,key){const pool=reaction()[i].split('|');if(stage()<=1&&i===2)pool.push(...tiers[tier()]);return varied(key,pool)}
 function scene(line,opts=[],pose='normal',speaker='猫トワ',paged=false){if(visitActive&&!paged&&Array.from(line).length>38){const chars=Array.from(line),pages=[];while(chars.length>38){let n=38;for(let j=37;j>=18;j--){if('。！？!?、\n'.includes(chars[j])){n=j+1;break}}pages.push(chars.splice(0,n).join(''))}if(chars.length)pages.push(chars.join(''));const show=i=>scene(pages[i],i<pages.length-1?[['つづける',()=>show(i+1)]]:opts,pose,speaker,true);show(0);return;}document.querySelector('main').classList.toggle('visit',visitActive);clearTimeout(idleTimer);idleMode='';save();$('line').textContent=line;$('name').textContent=speaker;if(!dog)setPortrait('char',['arrival','couple'].includes(pose)?pose+'.webp':pose+'.png');$('choices').replaceChildren();for(const [label,fn,disabled] of opts){let b=document.createElement('button');b.textContent=label;b.disabled=!!disabled;b.onclick=fn;$('choices').append(b)}}
 let idleTimer=null,idleMode='',lastIdle=-1;const back=['もどる',()=>home()];
-function home(line){if(!awayTest&&!eventTest&&!albumTest&&!titleTest&&s.tutorialStep<7){tutorial();return}if(s.storyProgress){beginStory(s.storyProgress.chapter,false,s.storyProgress.step);return}checkEvents();if(s.pending.length){const id=s.pending.shift(),e=events[id];if(e){scene(e[1],[['つづける',()=>home()]],e[2]);return}}if(offerStory())return;scene(line||(hunger()?hungerLines[hunger()]:((stage()<=2?catTitleReaction('home'):null)||specialHome()||say(1,'home'))),[['おんがくをきく',music],['トワと遊ぶ',()=>{if(stage()<=2&&maybeVisit('rps',.15))return;play()}],(partner()?['トワを甘やかす ♡',pamper]:['スグルを呼ぶ（200クラウン）',invite,(wallet.balance??0)<200&&!priorAction])],hunger()?'hungry':reaction()[0]);idleMode='home';scheduleIdle()}
+function home(line){if(!awayTest&&!eventTest&&!albumTest&&!titleTest&&s.tutorialStep<7){tutorial();return}if(s.storyProgress){beginStory(s.storyProgress.chapter,false,s.storyProgress.step);return}checkEvents();if(s.pending.length){const id=s.pending.shift(),e=events[id];if(e){scene(e[1],[['つづける',()=>home()]],e[2]);return}}if(offerStory())return;scene(line||takeTitleGreeting(catTitleReaction)||(hunger()?hungerLines[hunger()]:((stage()<=2?catTitleReaction('home'):null)||specialHome()||say(1,'home'))),[['おんがくをきく',music],['トワと遊ぶ',()=>{if(stage()<=2&&maybeVisit('rps',.15))return;play()}],(partner()?['トワを甘やかす ♡',pamper]:['スグルを呼ぶ（200クラウン）',invite,(wallet.balance??0)<200&&!priorAction])],hunger()?'hungry':reaction()[0]);idleMode='home';scheduleIdle()}
 const musicAsk=['トワのおすすめ、きいてみる？','いっしょにおんがくきこぉ？','この曲、いっしょにききたいなぁ','きいてくれたら、ゆるしてあげる','おんがくきいて！！ ちゃんとさいごまで！','……これ、きいて','この曲……すきなの','きいてるあいだは、そばにいてね？','……きいてくれるの？'];
 const musicChangeLines=['いいよぉ！ じゃあこれは？','こっちの曲もすきだよ！','これ、きいてほしかったなぁ……','むぅ……じゃあ、これ！','だめ！！ トワがえらんだの！','……これがいいの','この曲じゃ、だめ……？','……いっしょにきいてほしいの','……すきなの、えらんでいいよ'];
 let musicActive=false,musicEpoch=0,musicYT=null,musicTimer=null,musicSong=null,musicList=null,musicApi=null,musicRanges=[],musicLast=null,musicDone=false,musicStarted=false;
@@ -148,20 +151,26 @@ let wallet={balance:null,food:0,luxuryFood:0};
 let equippedCareTitle=null;
 let ownedCareTitles=null;
 let announcedCareTitle='';
+let pendingTitleGreeting=false;
 const normalCreator=()=>creatorAccess&&!testEconomy;
 const careTitleId=()=>titleTest?testTitle:equippedCareTitle?.id||'';
 const effectiveLove=()=>normalCreator()?100:s.love;
-function titleReaction(lines,key){
+function titleReaction(lines,key,force=false){
  const title=careTitleId();
  if(!title)return null;
  const fallback=equippedCareTitle?.name;
  const options=lines?.length?lines:fallback?[dog?`「${fallback}」の称号をお持ちなんですね。`:`「${fallback}」の称号、かっこいいねぇ！`]:[];
  if(!options.length)return null;
- if(announcedCareTitle===title&&Math.random()>=.33)return null;
+ if(!force&&announcedCareTitle===title&&Math.random()>=.33)return null;
  announcedCareTitle=title;
  return varied('care-title:'+title+':'+key,options);
 }
-const catTitleReaction=key=>titleReaction(typeof specialLines==='undefined'?[]:specialLines[careTitleId()],key);
+const catTitleReaction=(key,force=false)=>titleReaction(typeof specialLines==='undefined'?[]:specialLines[careTitleId()],key,force);
+function takeTitleGreeting(reaction){
+ if(!pendingTitleGreeting)return null;
+ pendingTitleGreeting=false;
+ return reaction('home',true);
+}
 let updateTitleScene=()=>{};
 let walletBusy=false;
 let walletRevision=0;
@@ -177,10 +186,10 @@ function showWallet(state){
  equippedCareTitle=state.equippedTitle??null;
  if(Array.isArray(state.ownedTitles))ownedCareTitles=state.ownedTitles;
  showCareTitleChoices();
- if(previous!==equippedCareTitle?.id)announcedCareTitle='';
- const equipped=$('careEquippedTitle');
- equipped.hidden=false;
- equipped.textContent=equippedCareTitle?'装備中の称号：'+equippedCareTitle.name:'装備中の称号：なし';
+ if(previous!==equippedCareTitle?.id){
+  announcedCareTitle='';
+  pendingTitleGreeting=Boolean(equippedCareTitle)&&!testEconomy;
+ }
  if(previous!==equippedCareTitle?.id)updateTitleScene();
 }
 async function refreshWallet(){
@@ -377,7 +386,7 @@ $('careTitleChoice').onchange=async()=>{
  const select=$('careTitleChoice');
  const status=$('careTitleEquipStatus');
  walletBusy=true;walletRevision++;select.disabled=true;
- status.textContent='称号を切り替え中…';
+ status.textContent='';
  try{
   const response=await fetch(kingdomBase+'/profile/title',{
    method:'POST',headers:{Accept:'application/json'},
@@ -385,7 +394,7 @@ $('careTitleChoice').onchange=async()=>{
   });
   if(!response.ok)throw Error();
   showWallet(await response.json());
-  status.textContent='住民証と育成の装備を更新しました。';
+
  }catch{
   status.textContent='更新結果を確認できませんでした。';
  }finally{
@@ -397,7 +406,7 @@ $('careTitleChoice').onchange=async()=>{
 function specialHome(){if(partner()){if(hunger())return 'スグルぅ、ごはんちょうだい？';if(stage()>=8)return '……もうトワのこと、すきじゃなくなっちゃったの……？';if(stage()>=4)return 'スグルのばかぁ！ ずっとまってたのにぃ！';if(stage()>=2)return 'スグルぅ……さみしかったぁ';return varied('partnerHome',['スグルぅぅぅ！！♡','だっこ！ だっこしてぇ！','トワのこと、かわいいっていって？♡','きょうはいっしょにねんねする？','おかえりスグルぅ♡','トワのおひざじゃなくてスグルのおひざがいい！','きょうもだいすきだよ','おつかれさまぁ♡','ぎゅーしてからあそぼ？','ずっとまってたよぉ','スグルとおんがくききたいな'])}if(titleTest&&stage()<=2&&specialLines[testTitle])return varied('titleHome',specialLines[testTitle]);return null}
 function pamper(){if(!partner())return;scene('スグルぅ、いっぱいあまやかしてぇ♡',[['だっこ',()=>pamperEnd(varied("スグルのおひざ、トワのばしょぉ♡",["スグルのおひざ、トワのばしょぉ♡", "だっこだぁ！", "もっとちかくぅ", "おろしちゃやだ", "おひざあったかいね"]))],['なでなで',()=>pamperEnd(varied("んふふ……もっとぉ♡",["スグルのなでなで、だいすきぃ♡", "んぅ……もっとなでてぇ♡", "スグルのおてて、あったかぁい", "そこすきぃ……♡", "トワ、いいこでしょぉ？", "おひざにのってもいい？", "きょうのスグルあまあまだぁ♡", "そんなになでたらとけちゃうよぉ", "んにゃぁ……しあわせぇ", "もうトワ、うごけなぁい♡", "やめちゃやだぁ！", "おみみのうしろもぉ", "スグルのにおい、すき", "ずっとこうしてたいなぁ", "トワだけなでてね？", "おてて、にぎっていい？", "えへへ、スグルみーつけた♡", "ほっぺもなでてぇ", "もっとちかくにきて？", "スグルのおひざはトワのもの！", "しっぽまでうれしいの", "だいすきっていって？", "トワかわいい？", "もういっかいだけ……うそ、いっぱい！", "ねむくなっちゃったぁ", "スグルぅ、ぎゅーも！", "おでこもおねがい♡", "トワもなでなでするぅ", "きょうもあえてうれしい", "おかえりのなでなでだぁ", "ふふ、くすぐったい！", "スグルのそばがいちばん", "おててはなさないでね", "トワのことみてて？", "あまえんぼでもいい？", "スグルにだけだよ？", "もうちょっとだけおひざかして", "んふふ、しっぽふりふり", "トワのごほうびだぁ", "スグルもつかれてない？", "トワがいやしてあげる♡", "おみみぺたんってなっちゃう", "なでなでのあともいっしょね", "きょうはいっぱいあまえる！", "スグルのて、みつけた♡", "ふにゃぁ……", "トワのだいじなひとぉ", "ここがいちばんおちつくの", "もういっかい、ね？", "スグル、だいだいだいすき♡"]))],['ぎゅー',()=>pamperEnd(varied("もうちょっとこのままがいい……",["もうちょっとこのままがいい……", "ぎゅーってしてぇ", "スグルのにおいだぁ", "はなれたくないな", "トワもぎゅー♡"]))],['かわいいって言う',()=>pamperEnd(varied("トワかわいい？ ほんとぉ？♡",["トワかわいい？ ほんとぉ？♡", "えへへ、もっといって！", "スグルのいちばん？", "うれしくてしっぽふりふり！", "トワもスグルかっこいいっておもう！"]))],['添い寝',()=>pamperEnd(varied("スグルもいっしょにねんねしよ？",["スグルもいっしょにねんねしよ？", "おててつないでね", "おやすみのぎゅー♡", "あしたもいっしょね", "すぅ……スグルぅ……"]),'sleep')],back],'sweet')}
 function pamperEnd(line,pose='sweet'){if(!partner())return;s.mood=100;gain(2);scene(line,[back],pose)}
-$('profileOpen').onclick=()=>{clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('profileStatus').textContent=titleTest?'テスト称号：'+titleNames[testTitle]:'育成プロフィール';void refreshWallet();$('profilePanel').hidden=false};$('profileClose').onclick=()=>{$('profilePanel').hidden=true;home()};if(titleTest){$('titleTestPanel').hidden=false;for(const [id,name] of Object.entries(titleNames)){const o=document.createElement('option');o.value=id;o.textContent=name;$('titleTestSelect').append(o)}$('titleTestSelect').onchange=()=>{testTitle=$('titleTestSelect').value;$('profileStatus').textContent='テスト称号：'+titleNames[testTitle]};}
+$('profileOpen').onclick=()=>{clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('profileStatus').textContent=titleTest?'テスト称号：'+titleNames[testTitle]:'';void refreshWallet();$('profilePanel').hidden=false};$('profileClose').onclick=()=>{$('profilePanel').hidden=true;home()};if(titleTest){$('titleTestPanel').hidden=false;for(const [id,name] of Object.entries(titleNames)){const o=document.createElement('option');o.value=id;o.textContent=name;$('titleTestSelect').append(o)}$('titleTestSelect').onchange=()=>{testTitle=$('titleTestSelect').value;$('profileStatus').textContent='テスト称号：'+titleNames[testTitle]};}
 
 function tutorial(){document.querySelector('main').classList.add('tutorial');const step=s.tutorialStep;const next=()=>{s.tutorialStep++;tutorial()};const skip=['スキップ',()=>finishTutorial(false)];const lines=[['あなた、だぁれ？ これからよろしくね♡','curious'],['10かいなでなでしてくれたら、5クラウンあげるね！','sweet'],['ごはんもわすれないでね？ おなかがすくとすねちゃうよ！','hungry'],['お店では20クラウンでごはんがかえるよ。200クラウンでスグルもよべるの♡','happy'],['おんがくは80%以上きいてね。きげんもよくなるよ！','happy'],['あそぶはミニゲーム、はなすはおはなし。おやすみでねんねするよ。','normal'],['アルバムで思い出をみられるよ。長く会えないとさみしいな。あしたもきてね？','sweet']];if(step>=lines.length){finishTutorial(true);return}let action=['つづける',next];if(step===1)action=['なでなでする',async()=>{s.pets++;mood(10);gain(2);await careAction('pet');next()}];if(step===2&&s.food>0)action=['ごはんをあげる',()=>{giveFood();next()}];scene(lines[step][0],[action,skip],lines[step][1])}
 async function finishTutorial(reward){s.tutorialStep=7;document.querySelector('main').classList.remove('tutorial');if(reward&&!s.tutorialReward){const result=await careAction('tutorial');if(result)s.tutorialReward=true;scene(result?.delta===50?'これからよろしくね♡（50クラウン獲得）':'これからよろしくね♡',[['お部屋へ',()=>home()]],'happy');return}home()}
@@ -406,7 +415,7 @@ $('tutorialReplay').onclick=()=>{$('bgmPanel').hidden=true;s.tutorialStep=0;tuto
 $('characterOpen').onclick=()=>{const panel=$('characterList');panel.hidden=!panel.hidden;panel.replaceChildren();for(const [id,name,img] of [['towa','猫トワ','normal.png'],['suguru','犬スグル','suguru_idle.png']]){const b=document.createElement('button'),pic=document.createElement('img');pic.src=careAsset(img);pic.alt=name;b.append(pic,document.createTextNode(name+((dog?'suguru':'towa')===id?'（育成中）':'')));b.disabled=(dog?'suguru':'towa')===id;b.onclick=()=>{save();const u=new URL(kingdomBase+'/care/play');u.search=location.search;if(id==='suguru')u.searchParams.set('character',id);else u.searchParams.delete('character');location.href=u.href};panel.append(b)}};
 if(!dog)updateTitleScene=()=>{
  if(idleMode==='home'&&!storyActive&&$('profilePanel').hidden&&$('album').hidden&&$('foodPanel').hidden&&$('bgmPanel').hidden&&stage()<=2&&!hunger()){
-  const line=catTitleReaction('home');
+  const line=takeTitleGreeting(catTitleReaction)||catTitleReaction('home');
   if(line)$('line').textContent=line;
  }
 };
@@ -424,10 +433,10 @@ if(dog){
  const oldScene=scene;const imageFor=(p)=>{const map={normal:'idle',eating:'eat',eating_luxury:'eat',crying:'sad',curious:'talk',sweet:'love',sulky:'sulk',arrival:'call_towa',couple:'with_towa'};let n=p.replace(/^suguru_/,'');n=map[n]||n;return 'suguru_'+(['idle','angry','back','call_towa','eat','excited','happy','hungry','love','sad','sleep','sulk','talk','with_towa'].includes(n)?n:'idle')+'.png'};
  scene=function(line,opts=[],p='normal',speaker='犬スグル',paged=false){oldScene(line,opts,p,speaker,paged);setPortrait('char',imageFor(p));if(suguruTest)$('suguruTestState').textContent='テスト中 ｜ 機嫌 '+s.mood+' ｜ 空腹 '+hunger()+' / 5 ｜ 好感度 '+s.love};
  document.title=suguruTest?'犬スグルの動作確認':'犬スグルのいる暮らし';$('char').alt='犬スグル';$('musicPose').alt='犬スグル';
- const dogTitleReaction=key=>{
+ const dogTitleReaction=(key,force=false)=>{
   if(testEconomy)return null;
   const lines=typeof getSuguruTitleLines==='function'?getSuguruTitleLines(careTitleId(),effectiveLove(),normalCreator()):[];
-  return titleReaction(lines,key);
+  return titleReaction(lines,key,force);
  };
  const greet=()=>{
   if(hunger())return data().hungerLines[hunger()];
@@ -440,7 +449,7 @@ if(dog){
   const choices=[['おんがくをきく',music],['スグルと遊ぶ',play]];
   if(role()==='creator'&&data().pamper?.length)choices.push(['甘やかしてもらう',()=>scene(dPick('pamper'),[back],'happy')]);
   else choices.push(['トワを連れてくる（200クラウン）',invite,(wallet.balance??0)<200&&!priorAction]);
-  scene(line||greet(),choices,pose());idleMode='home';scheduleIdle();
+  scene(line||takeTitleGreeting(dogTitleReaction)||greet(),choices,pose());idleMode='home';scheduleIdle();
  };
  updateTitleScene=()=>{
   if(idleMode==='home'&&!storyActive&&$('profilePanel').hidden&&$('album').hidden&&$('foodPanel').hidden&&$('bgmPanel').hidden)home();
