@@ -1678,3 +1678,6 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 #resident-display .resident-avatar{position:relative;border:0;border-radius:0}
 #resident-display .resident-avatar img{border-radius:0}
 #resident-display .resident-avatar .resident-frame{position:absolute;inset:0;pointer-events:none}
+
+/* v42: frame outside portrait */
+#resident-display .resident-avatar .resident-frame{inset:-15%;width:130%;height:130%;max-width:none;}
