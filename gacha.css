@@ -1690,7 +1690,10 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 
 /* v45: frame alignment and reserved space */
 #resident-display .resident-avatar:has(.resident-frame){margin:6px 8px 8px;}
-#resident-display .resident-avatar .resident-frame{inset:auto;left:50%;top:56%;width:134%;height:134%;transform:translate(-50%,-50%);object-fit:contain;}
+#resident-display .resident-avatar .resident-frame{inset:auto;left:50%;top:56%;width:131.32%;height:131.32%;transform:translate(-50%,-50%);object-fit:contain;}
 #resident-display .resident-avatar .resident-frame[src$="/sapphire.png"]{top:55%;}
-#resident-display .resident-avatar .resident-frame[src$="/amethyst.png"]{top:54%;width:133%;height:133%;}
-#resident-display .resident-avatar .resident-frame[src$="/ruby.png"]{width:133%;height:133%;}
+#resident-display .resident-avatar .resident-frame[src$="/amethyst.png"]{top:54%;width:130.34%;height:130.34%;}
+#resident-display .resident-avatar .resident-frame[src$="/ruby.png"]{width:130.34%;height:130.34%;}
+
+/* v47: portrait horizontal alignment, framed only */
+#resident-display .resident-avatar:has(.resident-frame) img:not(.resident-frame){transform:translateX(1.5%);}
