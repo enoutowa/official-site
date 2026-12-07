@@ -1298,8 +1298,20 @@ for (const [id, data] of Object.entries(towaTitleDialogue)) {
   specialLines[id] = [...(specialLines[id] || []), ...data.talk];
 }
 // 新本体用：行動別取得。choices は [質問, 選択肢1, 返答1, 選択肢2, 返答2]。
-function getTowaTitleDialogue(titleId, action) {
+function getTowaTitleDialogue(titleId, action, love = 0) {
   const data = Object.prototype.hasOwnProperty.call(towaTitleDialogue, titleId) ? towaTitleDialogue[titleId] : null;
   const lines = data && Object.prototype.hasOwnProperty.call(data, action) ? data[action] : [];
-  return lines.map(line => Array.isArray(line) ? line.slice() : line);
+  const tier = love >= 100 ? 3 : love >= 50 ? 2 : love >= 20 ? 1 : 0;
+  const prefixes = {
+    greeting: ['はじめまして。', 'またきてくれたんだね。', 'おかえりぃ♡ ', 'まってたよぉ、だいじなかぞく♡ '],
+    talk: ['ねぇ、あなたにきいてもいい？ ', 'すこしなかよくなれたかな？ ', 'ねぇねぇ、いっしょにおはなししよ♡ ', 'あなたとおはなしするの、だいすき♡ '],
+    pet: ['そっとなでてね。', 'すこしなれてきたよ。', 'えへへ、もっとなでて？ ', 'だいすきななでなでだぁ♡ '],
+    choices: ['あなたにきいてみたいな。', 'こんどはこれ、きいてもいい？ ', 'ねぇねぇ、いっしょにえらぼ♡ ', 'あなたのこたえ、きくのたのしみ♡ ']
+  };
+  const prefix = prefixes[action]?.[tier] || '';
+  return lines.map(line => {
+    if (Array.isArray(line)) { const copy = line.slice(); copy[0] = prefix + copy[0]; return copy; }
+    const text = tier === 0 ? line.replace(/おかえり[ぃぁー]*[！!♡、。]?/g,'こんにちは。').replace(/きょうも/g,'きょうは').replace(/またきて/g,'きて').replace(/♡/g,'') : line;
+    return prefix + text;
+  });
 }
