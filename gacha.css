@@ -1673,3 +1673,8 @@ body #kingdom #resident-display .resident-banner {display:block;width:min(320px,
 /* v39 */
 #resident-display .resident-avatar img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
 @media(min-width: 761px){body #title-list{max-width:900px;width:100%;gap:16px}body #title-list .title-card{padding:16px 12px}body #title-list .royal-emblem-image{width:min(100%,180px)!important}body #title-list .title-name{font-size:17px}body #title-list .title-description,body #title-list .title-state{font-size:14px}body #title-list .badge-choice{font-size:14px;padding:8px 16px}}
+
+/* v40 profile cosmetics */
+#resident-display .resident-avatar{position:relative;border:0;border-radius:0}
+#resident-display .resident-avatar img{border-radius:0}
+#resident-display .resident-avatar .resident-frame{position:absolute;inset:0;pointer-events:none}
