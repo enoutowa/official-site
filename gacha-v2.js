@@ -3764,7 +3764,7 @@ function renderResidentDisplay(){
   const emblem=$("rank-emblem"); emblem.replaceChildren(); emblem.hidden=!badge; if(badge) emblem.append(royalEmblem(badge.image,badge.name,badge.icon));
   $("rank-name").hidden=true;
   const identity=element("div","resident-identity");identity.append(element("span","resident-avatar","♙"),element("span","resident-name",profileName));root.append(identity);
-  const title=profileTitles.find(t=>!["kingdom_creator","kingdom_partner"].includes(t.id)&&Number(t.is_equipped)===1&&t.image);
+  const title=profileTitles.find(t=>Number(t.is_equipped)===1&&t.image);
   if(title){const row=element("div","resident-title-row");const img=document.createElement("img");img.src=title.image;img.alt=title.name;img.className="resident-banner";img.addEventListener("error",()=>row.remove(),{once:true});row.append(img);root.append(row);}
 }
 const v32Kingdom=renderKingdom;renderKingdom=function(){v32Kingdom();renderResidentDisplay();$("kingdom-title-count").textContent=badgeItems().filter(b=>b.available).length;};

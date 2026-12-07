@@ -1624,7 +1624,7 @@ footer {
 @keyframes royal-slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#royal-menu[open]{animation:none;}}
 
-#favorites:not(.library-visible),#titles:not(.library-visible),.royal-library:not(.library-visible){display:none!important}
+#favorites:not(.library-visible),.royal-library:not(.library-visible){display:none!important}
 .resident-display{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto;color:var(--gold)}
 .resident-display .resident-avatar{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:22px}
 .resident-display .resident-name{overflow-wrap:anywhere;max-width:100%;font-weight:bold}
@@ -1661,3 +1661,11 @@ body #kingdom #rank-remaining {font-size:12px;margin:6px auto 10px;}
 body #kingdom .kingdom-stats {max-width:600px;margin:12px auto;}
 body #kingdom .kingdom-stats strong {font-size:clamp(18px,4vw,22px);}
 body #kingdom .kingdom-stats p {font-size:clamp(10px,2.6vw,12px);}
+
+/* v36: equipped title plate */
+body #kingdom #rank-name {display:none!important;}
+body #kingdom #resident-display .resident-title-row {width:100%;margin:2px auto 0;}
+body #kingdom #resident-display .resident-banner {display:block;width:min(320px,90%);max-width:100%;height:auto;object-fit:contain;margin:0 auto;}
+
+/* v38: mobile Aura only */
+@media(max-width:600px){body #guide-character[src$="character-aura.png"]{width:52%;right:-8%;bottom:40px;}}

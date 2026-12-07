@@ -26,8 +26,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="gacha.css?v=36">
-  <script src="gacha-v2.js?v=37" defer></script>
+  <link rel="stylesheet" href="gacha.css?v=38">
+  <script src="gacha-v2.js?v=38" defer></script>
 
   <style id="final-design">
 
@@ -954,7 +954,11 @@
 
   </section>
 
-  <section id="titles" hidden>
+  <section id="special-titles" class="royal-library" hidden><h2>特殊称号図鑑</h2><div id="special-title-list"></div><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証で称号を変更</a></section>
+  <section id="album" class="royal-library" hidden><h2>アルバム</h2><p>スチル・記念イラストの収蔵準備中</p></section>
+  <section id="books" class="royal-library" hidden><h2>本棚</h2><p>小説・物語の収蔵準備中</p></section>
+  <section id="characters" class="royal-library" hidden><h2>キャラクターの説明書</h2><div id="character-library"></div></section>
+  <section id="titles">
 
     <h2>特殊バッジ図鑑</h2>
 
@@ -990,10 +994,6 @@
 
   </section>
 
-  <section id="special-titles" class="royal-library" hidden><h2>特殊称号図鑑</h2><div id="special-title-list"></div><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証で称号を変更</a></section>
-  <section id="album" class="royal-library" hidden><h2>アルバム</h2><p>スチル・記念イラストの収蔵準備中</p></section>
-  <section id="books" class="royal-library" hidden><h2>本棚</h2><p>小説・物語の収蔵準備中</p></section>
-  <section id="characters" class="royal-library" hidden><h2>キャラクターの説明書</h2><div id="character-library"></div></section>
 </main>
 
 <div id="achievement-overlay"
@@ -1148,7 +1148,7 @@ window.addEventListener("DOMContentLoaded", () => {
  document.getElementById('royal-menu-close').onclick=()=>menu.close();
  menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close();}});
  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.close()));
- function revealLibrary(id){document.querySelectorAll('.royal-library,#favorites,#titles').forEach(el=>{el.classList.toggle('library-visible',el.id===id);if(el.id===id)el.hidden=false;});}
+ function revealLibrary(id){document.querySelectorAll('.royal-library,#favorites').forEach(el=>{el.classList.toggle('library-visible',el.id===id);if(el.id===id)el.hidden=false;});}
  function routeLibrary(){revealLibrary(location.hash.slice(1));}
  window.addEventListener('hashchange',routeLibrary);routeLibrary();
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>revealLibrary(a.hash.slice(1))));
