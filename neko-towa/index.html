@@ -36,27 +36,49 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 #foodPanel{position:absolute;inset:0;z-index:30;background:linear-gradient(#67477d,#251831);color:#f5e3ff;padding:16px;overflow:auto;text-align:center}#foodPanel[hidden]{display:none}#foodPanel article{border:1px solid #c9a55c;border-radius:14px;margin:12px 0;padding:10px;background:#48345d}#foodPanel article img{display:block;width:100%;height:15dvh;object-fit:contain}#foodPanel button{background:#f5e3ff;color:#482650;border:1px solid #c9a55c;border-radius:9px;padding:10px;margin:5px}#foodPanel button:disabled{opacity:.45}#foodPanel .feastStill{width:100%;border:2px solid #c9a55c;border-radius:10px}  #characterList{display:grid;grid-template-columns:1fr 1fr;gap:10px}#characterList[hidden]{display:none}#characterList img{width:100%;height:130px;object-fit:contain}#characterList button{display:grid;justify-items:center;gap:5px} #careStartupStatus{position:absolute;inset:auto 5% 44%;z-index:12;padding:10px;background:#30213f;color:white;border-radius:8px}
 #careStartupStatus a{color:#ffe39c}
 #suguruTestPanel,#suguruTestState,#suguruTestOpen{position:absolute;color:#fff;background:#30213f;border:1px solid #d4ae66;border-radius:10px;padding:8px;z-index:35}
-#suguruTestPanel{inset:4%;overflow:auto}
-#suguruTestPanel label,#suguruTestPanel button,#suguruTestPanel a{display:block;margin:9px 0}
-#suguruTestPanel button{border:1px solid #d4ae66;border-radius:7px;padding:6px}
+#suguruTestPanel{inset:2%;overflow:auto;padding:14px;overscroll-behavior:contain}
+#suguruTestPanel .test-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#suguruTestPanel h2{font-size:1.1rem;margin:0}
+#suguruTestPanel>p{font-size:.875rem;margin:6px 0 14px}
+#suguruTestPanel fieldset{min-inline-size:0;margin:0 0 14px;padding:8px 12px 12px;border:1px solid #aa88c6;border-radius:8px}
+#suguruTestPanel legend{color:#ffe39c;font-weight:700;padding:0 6px}
+#suguruTestPanel label{display:grid;grid-template-columns:minmax(5em,auto) minmax(0,1fr);align-items:center;gap:8px;margin:8px 0}
+#suguruTestPanel select{min-width:0;width:100%;font:inherit;color:#291b37;background:#fbf0ff;border:1px solid #d4ae66;border-radius:6px;padding:6px}
+#suguruTestPanel button{border:1px solid #d4ae66;border-radius:7px;padding:7px 9px;background:#f5e3ff;color:#30213f;margin:4px 0}
+#suguruTestPanel ol{margin:6px 0 0;padding-inline-start:24px}
+#suguruTestPanel li{padding:6px 0;line-height:1.5;overflow-wrap:anywhere}
+#suguruLineStatus:empty{display:none}
 #suguruTestPanel a,#suguruTestLink{color:#ffe39c}
 #suguruTestState{top:11%;left:3%;max-width:65%;font-size:.75rem}
 #suguruTestOpen{bottom:2%;left:3%;bottom:22%;z-index:20}
 #suguruTestOpen[hidden],#suguruTestPanel[hidden],#suguruTestState[hidden],#suguruTestLink[hidden],#shop[hidden]{display:none!important}
 </style><main><button id="suguruTestOpen" hidden>テスト設定</button>
-<section id="suguruTestPanel" hidden aria-label="犬スグルのテスト設定">
-<h2>犬スグルのテスト</h2><p>この画面の操作は本番に保存されません。</p>
+<section id="suguruTestPanel" hidden aria-labelledby="suguruTestHeading">
+<div class="test-heading"><h2 id="suguruTestHeading">犬スグルの動作確認</h2><button type="button" id="suguruPanelClose">閉じる</button></div>
+<p>テスト中の操作は保存されません。</p>
+<fieldset>
+<legend>お世話と反応</legend>
 <label>放置時間 <select id="suguruHours"></select></label>
 <label>空腹 <select id="suguruHunger"><option value="-1">放置時間と連動</option></select></label>
 <label>好感度 <select id="suguruLove"></select></label>
-<label>会話の相手 <select id="suguruRole"><option value="normal">通常の住民</option><option value="creator">創造主</option><option value="self">スグル本人</option></select></label>
-<label>称号 <select id="suguruTitle"></select></label>
-<button id="suguruApply">状態を適用してお部屋へ</button>
-<button id="suguruLine">専用・称号セリフを確認</button>
-<button id="suguruTone">好感度別の口調を確認</button>
-<label>立ち絵 <select id="suguruPose"></select></label><button id="suguruShowPose">立ち絵を表示</button>
-<label>ストーリー <select id="suguruChapter"></select></label><button id="suguruReadChapter">選んだ章を読む</button>
-<button id="suguruPanelClose">設定を閉じる</button>
+<label>話し相手 <select id="suguruRole"><option value="normal">通常の住民</option><option value="creator">創造主</option><option value="self">スグル本人</option></select></label>
+<button id="suguruApply">この状態でお世話を試す</button>
+</fieldset>
+<fieldset>
+<legend>セリフ一覧</legend>
+<label>好感度 <select id="suguruPreviewLove"></select></label>
+<label>確認するセリフ <select id="suguruTitle"></select></label>
+<button id="suguruLine">セリフを表示</button>
+<p id="suguruLineStatus" role="status"></p>
+<ol id="suguruLines"></ol>
+</fieldset>
+<fieldset>
+<legend>立ち絵とストーリー</legend>
+<label>立ち絵 <select id="suguruPose"></select></label>
+<button id="suguruShowPose">立ち絵を表示</button>
+<label>ストーリー <select id="suguruChapter"></select></label>
+<button id="suguruReadChapter">選んだ章を読む</button>
+</fieldset>
 <a href="/care/play?character=suguru">通常の育成へ戻る</a>
 </section>
 <p id="suguruTestState" hidden aria-live="polite"></p>
@@ -350,8 +372,12 @@ if(dog){
   };
   addOptions('suguruHours',[0,1,3,6,12,24,48,72,168].map(hours=>[hours,hours+'時間']));
   addOptions('suguruHunger',['満腹','空腹1','空腹2','空腹3','空腹4','空腹5'].map((label,i)=>[i,label]));
-  addOptions('suguruLove',[[0,'0（私）'],[20,'20（私）'],[50,'50（俺）'],[100,'100（俺）']]);
-  addOptions('suguruTitle',Object.entries(titleNames).filter(([id])=>!['kingdom_creator','kingdom_partner'].includes(id)));
+  const affectionLevels=[[0,'0（私）'],[20,'20（私）'],[50,'50（俺）'],[100,'100（俺）']];
+  addOptions('suguruLove',affectionLevels);
+  addOptions('suguruPreviewLove',affectionLevels);
+  const dialogueOptions=[['tone','通常の口調'],['creator','創造主専用'],['self','スグル本人向け'],
+   ...Object.entries(titleNames).filter(([id])=>id&&!['kingdom_creator','kingdom_partner'].includes(id))];
+  addOptions('suguruTitle',dialogueOptions);
   const poses={idle:'通常',angry:'怒り',back:'後ろ姿',call_towa:'トワを呼ぶ',eat:'食事',excited:'わくわく',happy:'ごきげん',hungry:'空腹',love:'甘え',sad:'悲しい',sleep:'睡眠',sulk:'不機嫌',talk:'会話',with_towa:'トワと一緒'};
   addOptions('suguruPose',Object.entries(poses));
   addOptions('suguruChapter',dogChapters.map((chapter,i)=>[i,'第'+(i+1)+'章 '+chapter.title]));
@@ -369,24 +395,30 @@ if(dog){
    s=initial();s.tutorialStep=7;s.luxuryFood=1;s.mood=moods[timeStage(hours)];
    s.love=Number($('suguruLove').value);
    s.lastFed=Date.now()-(level<0?hours:[0,6,12,24,48,72][level])*3600000;
-   testTitle=$('suguruTitle').value;
    showPanel(false);home();
   };
   const previewLine=()=>{
-   stopPreview();
-   testTitle=$('suguruTitle').value;
-   const currentRole=role();
-   const previewLove=Number($('suguruLove').value);
-   let lines=[];
-   if(currentRole==='creator'&&typeof getSuguruTowaDialogue==='function')lines=getSuguruTowaDialogue().pamper||[];
-   if(currentRole==='creator'&&!lines.length&&typeof getSuguruTitleLines==='function')lines=getSuguruTitleLines('kingdom_creator',100,true);
-   if(currentRole==='self'&&typeof getSuguruSelfDialogue==='function'){
-    const own=getSuguruSelfDialogue(previewLove);
+   const id=$('suguruTitle').value;
+   const love=Number($('suguruPreviewLove').value);
+   const output=$('suguruLines');
+   output.replaceChildren();
+   let lines;
+   if(id==='tone')lines=getSuguruNormalDialogue(love).tierLines;
+   else if(id==='self'&&typeof getSuguruSelfDialogue==='function'){
+    const own=getSuguruSelfDialogue(love);
     lines=own.pamper?.length?own.pamper:own.normalSmallTalk;
+   }else if(id==='creator'){
+    if(typeof getSuguruTowaDialogue==='function')lines=getSuguruTowaDialogue().pamper;
+    if(!lines?.length&&typeof getSuguruTitleLines==='function')lines=getSuguruTitleLines('kingdom_creator',100,true);
+   }else if(typeof getSuguruTitleLines==='function')lines=getSuguruTitleLines(id,love,false);
+   const label=dialogueOptions.find(([key])=>key===id)?.[1]||'セリフ';
+   $('suguruLineStatus').textContent=lines?.length
+    ?label+' ／ '+(id==='creator'?'創造主用':'好感度 '+love)+' ／ '+lines.length+'件'
+    :label+'のセリフデータを読み込めませんでした。';
+   for(const text of lines||[]){
+    const item=document.createElement('li');
+    item.textContent=text;output.append(item);
    }
-   if(currentRole==='normal'&&typeof getSuguruTitleLines==='function')lines=getSuguruTitleLines(testTitle,previewLove,false);
-   showPanel(false);
-   scene(lines?.length?varied('suguru-test-'+currentRole+'-'+testTitle,lines):'この設定に対応する専用セリフはありません。',[['次のセリフ',previewLine],back],'love');
   };
   $('suguruTestOpen').hidden=false;
   $('suguruTestState').hidden=false;
@@ -394,11 +426,8 @@ if(dog){
   $('suguruPanelClose').onclick=()=>showPanel(false);
   $('suguruApply').onclick=apply;
   $('suguruLine').onclick=previewLine;
-  $('suguruTone').onclick=()=>{
-   stopPreview();showPanel(false);
-   const lines=getSuguruNormalDialogue(s.love).tierLines;
-   scene(varied('suguru-test-tone-'+s.love,lines),[['次のセリフ',$('suguruTone').onclick],back],'talk');
-  };
+  $('suguruTitle').onchange=previewLine;
+  $('suguruPreviewLove').onchange=previewLine;
   $('suguruShowPose').onclick=()=>{
    stopPreview();const pose=$('suguruPose').value;
    showPanel(false);scene(poses[pose],[back],pose);
@@ -421,7 +450,7 @@ if(dog){
 
 $('suguruTestLink').hidden=!creatorAccess||suguruTest;
 async function startCare(){
- if(suguruTest){$('suguruRole').value='normal';$('suguruHours').value='0';$('suguruHunger').value='-1';$('suguruLove').value='0';$('suguruApply').click();$('suguruTestOpen').click();return;}
+ if(suguruTest){$('suguruRole').value='normal';$('suguruHours').value='0';$('suguruHunger').value='-1';$('suguruLove').value='0';$('suguruApply').click();$('suguruTestOpen').click();$('suguruLine').click();return;}
 void refreshWallet();if(titleTest){s.tutorialStep=7;home()}else if(eventTest){visitMenu()}else if(awayTest){$('awayControls').hidden=false;$('storyTest').hidden=true;$('awayApply').onclick=applyAwayTest;$('awayExit').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('awaytest');u.searchParams.delete('storytest');location.href=u.href};applyAwayTest()}else home();}
 void startCare().catch(error=>{
  console.error('育成ゲームの初期化に失敗しました',error);
