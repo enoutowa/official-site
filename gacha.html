@@ -26,8 +26,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="gacha.css?v=65">
-  <script src="gacha-v2.js?v=65" defer></script>
+  <link rel="stylesheet" href="gacha.css?v=66">
+  <script src="gacha-v2.js?v=66" defer></script>
 
   <style id="final-design">
 
@@ -473,7 +473,7 @@
     <p id="menu-wallet" hidden>所持クラウン：<strong data-crown-balance>—</strong></p>
     <a id="menu-profile" href="https://enou-towa-gacha.miyu-run-0220.workers.dev/">住民証・プロフィール</a>
     <a href="#special-titles" data-library>特殊称号図鑑</a><a href="#titles" data-library>特殊バッジ図鑑</a><a href="#album" data-library>アルバム</a><a href="#books" data-library>本棚</a><a href="#characters" data-library>キャラクターの説明書</a><a href="#favorites" data-library>マイリスト</a>
-    <button id="menu-settings" type="button">設定</button>
+    <button id="menu-settings" type="button" aria-controls="settings-panel" aria-expanded="false">設定</button>
     <a href="https://enoutowa.github.io/official-site/">公式サイトへ戻る</a>
     <a href="https://enoutowa.github.io/official-site/contact.html">お問い合わせ</a><a href="https://enoutowa.github.io/official-site/terms.html">利用規約</a><a href="https://enoutowa.github.io/official-site/privacy.html">プライバシーポリシー</a>
     <form id="menu-logout" method="post" action="/auth/logout" hidden><button type="submit">ログアウト</button></form>
@@ -493,7 +493,7 @@
 
   <div id="settings-panel" hidden>
 
-    <h2>サウンド設定</h2>
+    <h2 id="settings-heading" tabindex="-1">サウンド設定</h2>
 
     <button id="bgm-toggle">
       BGM：ON
@@ -525,6 +525,7 @@
            step="0.05"
            value="0.5">
 
+    <button id="settings-close" type="button">設定を閉じる</button>
   </div>
 
 </header>
@@ -747,22 +748,26 @@
         <img src="images/gacha/character-towa.png" alt="猫トワ">
         <div>
           <h3>猫トワ</h3>
-          <p>ようこそ！ 単発ガチャは毎日1回無料。日本時間の午前0時に無料分が戻るよ。</p>
-          <p>無料分を使ったあとは単発50クラウン。10連はいつでも500クラウンで、無料分は残るよ。</p>
+          <p>ようこそ！ 単発ガチャは毎日1回無料。<br>日本時間の午前0時に無料分が戻るよ。</p>
+          <p>無料分を使ったら、単発は50クラウン。</p>
+          <p>10連はいつでも500クラウン。<br>10連を引いても無料分は残るよ。</p>
         </div>
       </section>
       <section class="gacha-tutorial-step" hidden>
         <img src="images/gacha/character-melverl.png" alt="蜂メルヴェル">
         <div>
           <h3>蜂メルヴェル</h3>
-          <p>クラウンはガチャに使える王国の通貨だよ。引いた曲を通常速度で80％聴くとカードを正式獲得。視聴報酬は同じ曲につき1日1回50クラウンで、1日最大500クラウンだよ。</p>
+          <p>クラウンはガチャに使える王国の通貨だよ。</p>
+          <p>引いた曲を通常速度で80％聴くと、<br>カードを正式に獲得できるよ。</p>
+          <p>視聴報酬は1曲につき1日1回、<br>50クラウン。1日最大500クラウンだよ。</p>
         </div>
       </section>
       <section class="gacha-tutorial-step" hidden>
         <img src="images/gacha/character-suguru.png" alt="犬スグル">
         <div>
           <h3>犬スグル</h3>
-          <p>ランキングポイントは月間順位を決めるための点数だよ。80％聴いた曲ごとに10pt。同じ曲は同じ月に1回だけ加算されるよ。</p>
+          <p>ランキングポイントで月間順位が決まるよ。</p>
+          <p>曲を80％聴くと10pt。<br>同じ曲は月に1回だけ加算されるよ。</p>
         </div>
       </section>
       <button id="gacha-tutorial-next" type="button" autofocus>次へ</button>
