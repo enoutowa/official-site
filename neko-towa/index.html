@@ -391,8 +391,7 @@ function shopCategories(panel,selected){
  for(const [id,label] of [['food','ごはん'],['character','キャラクター'],['costume','衣装'],['payment','課金']]){
   const button=document.createElement('button');
   button.textContent=label;button.setAttribute('aria-pressed',String(id===selected));
-  button.disabled=id==='payment';
-  if(!button.disabled)button.onclick=()=>foodPanel('shop',id);
+  button.onclick=()=>foodPanel('shop',id);
   tabs.append(button);
  }
  panel.append(tabs);
@@ -426,6 +425,22 @@ const balance=document.createElement('p');balance.textContent='👑 '+(wallet.ba
 if(mode==='shop'){
  shopCategories(panel,category);
  if(category==='character')suguruProduct(panel);
+ if(category==='payment'){
+  for(const [label,title] of [
+   ['創造主の専用セリフ','鴛鴦王国の創造主'],
+   ['伴侶の専用セリフ','王国唯一の伴侶']
+  ]){
+   const card=document.createElement('article');
+   const name=document.createElement('strong');
+   name.textContent=label;
+   const description=document.createElement('p');
+   description.textContent='「'+title+'」の称号を持つ方が対象です。';
+   const price=document.createElement('p');
+   price.textContent='500円（販売予定）';
+   card.append(name,description,price);
+   panel.append(card);
+  }
+ }
  if(category==='costume'){const empty=document.createElement('p');empty.textContent='販売中の衣装はありません。';panel.append(empty);}
 }
 if(mode!=='shop'||category==='food')for(const [key,name,img,price,desc] of [['food','いつものごはん','food_normal.png',20,'空腹を6時間解消・機嫌+10'],['luxuryFood','ごちそう','food_luxury.png',100,'空腹を24時間解消・機嫌全回復・好感度3倍']]){const card=document.createElement('article');const pic=document.createElement('img');pic.src=careAsset(img);pic.alt=name;const label=document.createElement('strong');label.textContent=name;const info=document.createElement('p');info.textContent=desc+' ／ 所持 '+(s[key]+wallet[key])+'個';const btn=document.createElement('button');btn.textContent=mode==='shop'?'購入（'+price+'クラウン）':'あげる';btn.disabled=mode==='shop'?((wallet.balance===null||(dog&&wallet.balance<price))&&!priorAction):(s[key]+wallet[key]<=0&&!priorAction);btn.onclick=async()=>{
