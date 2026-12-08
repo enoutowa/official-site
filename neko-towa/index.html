@@ -48,7 +48,7 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 #suguruTestPanel ol{margin:6px 0 0;padding-inline-start:24px}
 #suguruTestPanel li{padding:6px 0;line-height:1.5;overflow-wrap:anywhere}
 #suguruLineStatus:empty{display:none}
-#suguruTestPanel a,#suguruTestLink,#careAlbumPreviewLink{color:#ffe39c}
+#suguruTestPanel a,#suguruTestLink{color:#ffe39c}
 #suguruTestState{top:11%;left:3%;max-width:65%;font-size:.75rem}
 #suguruTestOpen{bottom:2%;left:3%;bottom:22%;z-index:20}
 #suguruTestOpen[hidden],#suguruTestPanel[hidden],#suguruTestState[hidden],#suguruTestLink[hidden],#shop[hidden]{display:none!important}
@@ -85,7 +85,7 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 <a href="/care/play?character=suguru">通常の育成へ戻る</a>
 </section>
 <p id="suguruTestState" hidden aria-live="polite"></p>
-<section id="foodPanel" hidden></section><header><div id="money"></div><button id="feed">ごはん</button><button id="reset" hidden>初期化</button></header><button id="shop">🛍 お店</button><button id="profileOpen">♙ プロフィール</button><section id="profilePanel" hidden><a id="suguruTestLink" href="/care/suguru-test" hidden>犬スグルのテスト</a><a id="careAlbumPreviewLink" hidden>アルバム全件確認</a><button id="profileClose">お部屋にもどる</button><h2>プロフィール</h2><button id="characterOpen">キャラクター選択</button><section id="characterList" hidden></section><p id="profileStatus"></p><div id="careTitleEquip" hidden><label for="careTitleChoice">称号切り替え</label><select id="careTitleChoice"></select><p id="careTitleEquipStatus" aria-live="polite"></p></div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><button id="careImport" type="button">旧セーブを引き継ぐ</button><div id="titleTestPanel" hidden><label for="titleTestSelect">称号テスト（端末保存とは別）</label><select id="titleTestSelect"></select></div></section><audio id="bgmAudio" src="https://enoutowa.github.io/official-site/neko-towa/bgm.mp3" loop preload="none"></audio><button id="bgmToggle" aria-label="BGM設定" aria-expanded="false">♫</button><div id="bgmPanel" hidden><button id="bgmSwitch">BGM ON</button><label for="bgmVolume">音量 <span id="bgmPercent">30%</span></label><input id="bgmVolume" type="range" min="0" max="100" value="30"><button id="tutorialReplay">あそびかた</button><div id="bgmStatus" aria-live="polite"></div></div><button id="albumOpen">アルバム</button><section id="album" hidden><button id="albumClose">お部屋にもどる</button><h2>思い出アルバム</h2><div id="albumCount"></div><div id="albumGrid"></div><div id="albumDetail" hidden></div></section><button id="storyTest" hidden>物語テスト</button><div id="awayControls" hidden><select id="awayHours" aria-label="放置時間"><option value="0">通常</option><option value="1">1時間放置</option><option value="3">3時間放置</option><option value="6">6時間放置</option><option value="12">12時間放置</option><option value="24">24時間放置</option><option value="48">48時間放置</option><option value="72">72時間放置</option><option value="96">96時間放置</option><option value="168">168時間放置</option></select><button id="awayApply">再現</button><button id="awayExit">終了</button></div><div id="note">鴛鴦王国・共通クラウン</div><img id="char" alt="猫トワ"><p id="careStartupStatus" role="status" hidden>育成画面の一部を読み込めませんでした。<button type="button" id="careRetry">もう一度開く</button></p><div id="choices"></div><section id="dialog"><div id="name">猫トワ</div><div id="line"></div></section><nav id="nav"></nav><section id="musicRoom" hidden><h2>トワのおすすめ♪</h2><img id="musicPose" alt="猫トワ"><p id="musicLine" aria-live="polite"></p><h3 id="musicTitle"></h3><div id="musicPlayer"></div><progress id="musicProgress" max="100" value="0"></progress><p id="musicStatus" aria-live="polite"></p><button id="musicChange">ちがう曲にして？</button><button id="musicClose">お部屋にもどる</button></section></main><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-normal.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-titles.js?v=20261208d"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-events.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-suguru.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-creator.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-normal.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-self.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-towa.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-titles.js?v=20261208d"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story-suguru.js?v=1"></script><script>
+<section id="foodPanel" hidden></section><header><div id="money"></div><button id="feed">ごはん</button><button id="reset" hidden>初期化</button></header><button id="shop">🛍 お店</button><button id="profileOpen">♙ プロフィール</button><section id="profilePanel" hidden><a id="suguruTestLink" href="/care/suguru-test" hidden>犬スグルのテスト</a><button id="profileClose">お部屋にもどる</button><h2>プロフィール</h2><button id="characterOpen">キャラクター選択</button><section id="characterList" hidden></section><p id="profileStatus"></p><div id="careTitleEquip" hidden><label for="careTitleChoice">称号切り替え</label><select id="careTitleChoice"></select><p id="careTitleEquipStatus" aria-live="polite"></p></div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><button id="careImport" type="button">旧セーブを引き継ぐ</button><div id="titleTestPanel" hidden><label for="titleTestSelect">称号テスト（端末保存とは別）</label><select id="titleTestSelect"></select></div></section><audio id="bgmAudio" src="https://enoutowa.github.io/official-site/neko-towa/bgm.mp3" loop preload="none"></audio><button id="bgmToggle" aria-label="BGM設定" aria-expanded="false">♫</button><div id="bgmPanel" hidden><button id="bgmSwitch">BGM ON</button><label for="bgmVolume">音量 <span id="bgmPercent">30%</span></label><input id="bgmVolume" type="range" min="0" max="100" value="30"><button id="tutorialReplay">あそびかた</button><div id="bgmStatus" aria-live="polite"></div></div><button id="albumOpen">アルバム</button><section id="album" hidden><button id="albumClose">お部屋にもどる</button><h2>思い出アルバム</h2><div id="albumCount"></div><div id="albumGrid"></div><div id="albumDetail" hidden></div></section><button id="storyTest" hidden>物語テスト</button><div id="awayControls" hidden><select id="awayHours" aria-label="放置時間"><option value="0">通常</option><option value="1">1時間放置</option><option value="3">3時間放置</option><option value="6">6時間放置</option><option value="12">12時間放置</option><option value="24">24時間放置</option><option value="48">48時間放置</option><option value="72">72時間放置</option><option value="96">96時間放置</option><option value="168">168時間放置</option></select><button id="awayApply">再現</button><button id="awayExit">終了</button></div><div id="note">鴛鴦王国・共通クラウン</div><img id="char" alt="猫トワ"><p id="careStartupStatus" role="status" hidden>育成画面の一部を読み込めませんでした。<button type="button" id="careRetry">もう一度開く</button></p><div id="choices"></div><section id="dialog"><div id="name">猫トワ</div><div id="line"></div></section><nav id="nav"></nav><section id="musicRoom" hidden><h2>トワのおすすめ♪</h2><img id="musicPose" alt="猫トワ"><p id="musicLine" aria-live="polite"></p><h3 id="musicTitle"></h3><div id="musicPlayer"></div><progress id="musicProgress" max="100" value="0"></progress><p id="musicStatus" aria-live="polite"></p><button id="musicChange">ちがう曲にして？</button><button id="musicClose">お部屋にもどる</button></section></main><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-normal.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-titles.js?v=20261208d"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-events.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-suguru.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/dialogue-creator.js?v=9"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-normal.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-self.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-towa.js?v=1"></script><script src="https://enoutowa.github.io/official-site/neko-towa/suguru-dialogue-titles.js?v=20261208d"></script><script src="https://enoutowa.github.io/official-site/neko-towa/story-suguru.js?v=1"></script><script>
 const kingdomBase='https://enou-towa-gacha.miyu-run-0220.workers.dev';
 const careAssetBase='https://enoutowa.github.io/official-site/neko-towa/';
 const officialOrigin='https://enoutowa.github.io';
@@ -128,14 +128,12 @@ function setPortrait(id,file){
 const suguruTest=location.pathname==='/care/suguru-test'&&document.querySelector('meta[name="care-suguru-test"]')?.content==='1';
 const creatorAccess=document.querySelector('meta[name="care-creator"]')?.content==='1';
 const dog=suguruTest||careParams.get('character')==='suguru';
-const albumTest=creatorAccess&&!suguruTest&&careParams.has('storytest');
-const normalCareUrl=kingdomBase+'/care/play'+(dog?'?character=suguru':'');
 const DAY=86400000;const titleTest=!dog&&careParams.has('titletest');let testTitle='';
 const eventTest=!dog&&careParams.has('eventtest');const awayTest=!dog&&careParams.has('awaytest');
 const careKey='kingdom-care:'+careResident+':'+(dog?'suguru':'towa');
 const limits=[0,1,3,6,12,24,48,72,168], moods=[100,85,70,55,40,30,20,10,0];
 const timeStage=h=>limits.reduce((a,v,i)=>h>=v?i:a,0);
-const initial=()=>({food:2,luxuryFood:0,luxuryFeeds:0,feastUntil:0,comfortUntil:0,feastSecret:false,mood:100,love:0,songs:0,last:Date.now(),started:Date.now(),pets:0,feeds:0,invites:0,memories:{},pending:[],storyDone:[],storyProgress:null,lastFed:Date.now(),tutorialStep:0,tutorialReward:false});let s=initial(),away=0;try{let old=(suguruTest||awayTest||eventTest||titleTest||albumTest)?null:JSON.parse(localStorage.getItem(careKey));if(old){s={...s,...old};if(!old.lastFed)s.lastFed=Date.now();away=Math.max(0,Date.now()-s.last);if(away>=3600000)s.mood=Math.min(s.mood,moods[timeStage(Math.max(0,Date.now()-Math.max(s.last,s.comfortUntil||0))/3600000)])}}catch{};
+const initial=()=>({food:2,luxuryFood:0,luxuryFeeds:0,feastUntil:0,comfortUntil:0,feastSecret:false,mood:100,love:0,songs:0,last:Date.now(),started:Date.now(),pets:0,feeds:0,invites:0,memories:{},pending:[],storyDone:[],storyProgress:null,lastFed:Date.now(),tutorialStep:0,tutorialReward:false});let s=initial(),away=0;try{let old=(suguruTest||awayTest||eventTest||titleTest||(!dog&&careParams.has('storytest')))?null:JSON.parse(localStorage.getItem(careKey));if(old){s={...s,...old};if(!old.lastFed)s.lastFed=Date.now();away=Math.max(0,Date.now()-s.last);if(away>=3600000)s.mood=Math.min(s.mood,moods[timeStage(Math.max(0,Date.now()-Math.max(s.last,s.comfortUntil||0))/3600000)])}}catch{};
 function save(){s.last=Date.now();try{if(!suguruTest&&!awayTest&&!eventTest&&!titleTest&&!albumTest)localStorage.setItem(careKey,JSON.stringify(s))}catch{}$('money').textContent=wallet.balance===null?'—':wallet.balance.toLocaleString('ja-JP')};function mood(n){s.mood=Math.max(0,Math.min(100,s.mood+n))};function gain(n){s.love+=n;checkEvents()};
 const relockIds=['poor','pets','feeds','invites','late'];
 if(!dog&&!s.stillRulesV1){for(const id of relockIds)delete s.memories[id];s.pending=s.pending.filter(id=>!relockIds.includes(id));s.stillRulesV1=true;s.petTimes=[];s.fullFeeds=[];s.inviteTimes=[];}
@@ -186,6 +184,7 @@ let updateTitleScene=()=>{};
 let walletBusy=false;
 let walletRevision=0;
 const walletStatus=$('kingdomWalletStatus');
+const albumTest=!dog&&careParams.has('storytest');
 const testEconomy=suguruTest||titleTest||eventTest||awayTest||albumTest;
 function showWallet(state){
  wallet={balance:state.balance,food:state.food,luxuryFood:state.luxuryFood};
@@ -219,7 +218,7 @@ window.addEventListener('pageshow',refreshWallet);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshWallet()});
 const actionKey=careKey+':pending-crown-action';
 let priorAction=null;
-try{if(!suguruTest&&!albumTest)priorAction=JSON.parse(localStorage.getItem(actionKey))}catch{}
+try{if(!suguruTest)priorAction=JSON.parse(localStorage.getItem(actionKey))}catch{}
 async function careAction(action){
  if(walletBusy){walletStatus.textContent='前の操作を確認中です。';return null;}
  if(testEconomy){walletStatus.textContent='確認モードではクラウンを使いません。';return {applied:false,delta:0};}
@@ -246,14 +245,14 @@ async function careAction(action){
  finally{walletBusy=false}
 }
 const transferButton=$('careImport');
-transferButton.hidden=suguruTest||albumTest||Boolean(localStorageSafe(careKey+':imported'));
+transferButton.hidden=suguruTest||Boolean(localStorageSafe(careKey+':imported'));
 let transferTab=null;
 transferButton.onclick=()=>{
- if(suguruTest||albumTest)return;
+ if(suguruTest)return;
  transferTab=window.open(officialOrigin+'/official-site/neko-towa/?transfer=1'+(dog?'&character=suguru':''),'careProgressImport','popup,width=450,height=380');
 };
 window.addEventListener('message',e=>{
- if(suguruTest||albumTest||e.origin!==officialOrigin||!transferTab||e.source!==transferTab||e.data?.type!=='care-progress-v81')return;
+ if(suguruTest||e.origin!==officialOrigin||!transferTab||e.source!==transferTab||e.data?.type!=='care-progress-v81')return;
  transferTab=null;
  const old=e.data.save;
  if(!old||typeof old!=='object'||Array.isArray(old)){walletStatus.textContent='元の育成セーブが見つかりません。';return}
@@ -336,7 +335,7 @@ function giveLuxury(){if(s.luxuryFood<=0)return;nightCare();if(hunger()===0){if(
 $('feed').onclick=feed;$('shop').onclick=()=>foodPanel('shop');$('reset').hidden=!(awayTest||eventTest||new URLSearchParams(location.search).has('storytest'));$('reset').onclick=()=>{if(confirm('試遊データと思い出を初期化する？')){s=initial();home()}};
 for(const [n,f] of [['food',feed],['play',play],['talk',talk],['pet',pet],['sleep',sleep]]){let b=document.createElement('button');b.setAttribute('aria-label',n);b.innerHTML='<img alt="'+n+'" src="'+careAsset('button_'+n+'.png')+'">';b.onclick=f;$('nav').append(b)}if(away>=3*DAY)unlock('away');
 const audio=$('bgmAudio');let bgmSettings={enabled:true,volume:30};try{const saved=JSON.parse(localStorage.getItem('towa-care-bgm-v1'));if(saved){bgmSettings.enabled=saved.enabled!==false;const v=Number(saved.volume);if(Number.isFinite(v))bgmSettings.volume=Math.max(0,Math.min(100,v))}}catch{}
-function saveBgm(){try{if(!albumTest&&!suguruTest&&!awayTest&&!eventTest&&!titleTest)localStorage.setItem('towa-care-bgm-v1',JSON.stringify(bgmSettings))}catch{}}
+function saveBgm(){try{if(!suguruTest&&!awayTest&&!eventTest&&!titleTest)localStorage.setItem('towa-care-bgm-v1',JSON.stringify(bgmSettings))}catch{}}
 function renderBgm(){audio.volume=bgmSettings.volume/100;$('bgmVolume').value=bgmSettings.volume;$('bgmPercent').textContent=bgmSettings.volume+'%';$('bgmSwitch').textContent=bgmSettings.enabled?'BGM ON':'BGM OFF';$('bgmToggle').textContent=bgmSettings.enabled?'♫ BGM':'♫ BGM OFF'}
 function startBgm(){if(musicActive||!bgmSettings.enabled||!audio.paused)return;audio.play().then(()=>{$('bgmStatus').textContent=''}).catch(()=>{$('bgmStatus').textContent='再生できません。もう一度操作してください。'})}
 $('bgmToggle').onclick=()=>{const panel=$('bgmPanel');panel.hidden=!panel.hidden;$('bgmToggle').setAttribute('aria-expanded',String(!panel.hidden));scheduleIdle()};$('bgmSwitch').onclick=()=>{bgmSettings.enabled=!bgmSettings.enabled;saveBgm();renderBgm();if(bgmSettings.enabled)startBgm();else{audio.pause();$('bgmStatus').textContent=''}};$('bgmVolume').oninput=()=>{bgmSettings.volume=Number($('bgmVolume').value);renderBgm();saveBgm()};document.addEventListener('click',e=>{if(!e.target.closest('#bgmPanel,#bgmToggle'))startBgm()});audio.addEventListener('error',()=>{$('bgmStatus').textContent='BGMファイルを読み込めません。'});renderBgm();
@@ -354,7 +353,7 @@ const albumEntries=[...Object.entries(events).map(([id,e])=>({id,title:e[0],pose
 function albumOwned(e){return !!s.memories[e.id]||(e.chapter!==undefined&&s.storyDone.includes(e.chapter))}
 function albumImage(e){
  const img=document.createElement('img');
- const filename=e.stillId||stills[e.id];
+ const filename=stills[e.id];
  const portrait=e.pose+(['arrival','couple'].includes(e.pose)?'.webp':'.png');
  const candidates=filename?['stills/'+filename+'.webp',filename+'.webp',portrait]:[portrait];
  let index=0;
@@ -367,10 +366,10 @@ function albumImage(e){
  img.src=careAsset(candidates[0]);
  return img;
 }
-function albumList(){ $('albumDetail').hidden=true;$('albumGrid').hidden=false;$('albumGrid').replaceChildren();const cg=albumEntries.filter(e=>stills[e.id]);$('albumCount').textContent=albumTest?'管理者確認・全'+cg.length+'件':'スチル解放記録 '+cg.filter(albumOwned).length+' / '+cg.length;for(const group of [['日々の思い出',albumEntries.filter(e=>e.chapter===undefined&&e.id!=='secret')],['猫トワの記憶',albumEntries.filter(e=>e.chapter!==undefined)],['特別な思い出',albumEntries.filter(e=>e.id==='secret')]]){const h=document.createElement('h3');h.style.gridColumn='1 / -1';h.textContent=group[0];$('albumGrid').append(h);for(const e of group[1]){const b=document.createElement('button'),owned=albumOwned(e);b.disabled=!owned&&!albumTest;if(owned||albumTest)b.append(albumImage(e));const t=document.createElement('div');t.textContent=owned?e.title:albumTest?'試遊：'+e.title:'🔒 ？？？';b.append(t);b.onclick=()=>{if(albumTest&&!owned&&e.chapter===undefined){$('album').hidden=true;stillPanel(e.id,()=>{$('album').hidden=false;albumList()},true)}else albumDetail(e)};$('albumGrid').append(b)}}}
-function albumDetail(e){$('albumGrid').hidden=true;const d=$('albumDetail');d.hidden=false;d.replaceChildren();const b=document.createElement('button');b.textContent='一覧にもどる';b.onclick=()=>{switchTrack('bgm.mp3');albumList()};d.append(b);const h=document.createElement('h2');h.textContent=e.title;d.append(h,albumImage(e));let step=0;const lines=e.id==='world'?rareLines.map(([who,line])=>who+'：'+line):e.lines;const text=document.createElement('p');d.append(text);const next=document.createElement('button');d.append(next);function render(){text.textContent=lines[step]||'';next.textContent=step<lines.length-1?'つづける':'一覧にもどる'}next.onclick=()=>{if(++step<lines.length)render();else{switchTrack('bgm.mp3');albumList()}};if(e.chapter!==undefined){switchTrack('bgm2.mp3');const replay=document.createElement('button');replay.textContent=dog?'ストーリーを再生':'選択肢つきで再生';replay.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(e.chapter,true)};d.append(replay)}render()}
+function albumList(){ $('albumDetail').hidden=true;$('albumGrid').hidden=false;$('albumGrid').replaceChildren();const cg=albumEntries.filter(e=>stills[e.id]);$('albumCount').textContent='スチル解放記録 '+cg.filter(albumOwned).length+' / '+cg.length+'';for(const group of [['日々の思い出',albumEntries.filter(e=>e.chapter===undefined&&e.id!=='secret')],['猫トワの記憶',albumEntries.filter(e=>e.chapter!==undefined)],['特別な思い出',albumEntries.filter(e=>e.id==='secret')]]){const h=document.createElement('h3');h.style.gridColumn='1 / -1';h.textContent=group[0];$('albumGrid').append(h);for(const e of group[1]){const b=document.createElement('button'),owned=albumOwned(e);b.disabled=!owned&&!albumTest;if(owned)b.append(albumImage(e));const t=document.createElement('div');t.textContent=owned?e.title:albumTest?'試遊：'+e.title:'🔒 ？？？';b.append(t);b.onclick=()=>{if(albumTest&&!owned&&e.chapter===undefined){$('album').hidden=true;stillPanel(e.id,()=>{$('album').hidden=false;albumList()},true)}else albumDetail(e)};$('albumGrid').append(b)}}}
+function albumDetail(e){$('albumGrid').hidden=true;const d=$('albumDetail');d.hidden=false;d.replaceChildren();const b=document.createElement('button');b.textContent='一覧にもどる';b.onclick=()=>{switchTrack('bgm.mp3');albumList()};d.append(b);const h=document.createElement('h2');h.textContent=e.title;d.append(h,albumImage(e));let step=0;const lines=e.id==='world'?rareLines.map(([who,line])=>who+'：'+line):e.lines;const text=document.createElement('p');d.append(text);const next=document.createElement('button');d.append(next);function render(){text.textContent=lines[step]||'';next.textContent=step<lines.length-1?'つづける':'一覧にもどる'}next.onclick=()=>{if(++step<lines.length)render();else{switchTrack('bgm.mp3');albumList()}};if(e.chapter!==undefined){switchTrack('bgm2.mp3');const replay=document.createElement('button');replay.textContent='選択肢つきで再生';replay.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(e.chapter,true)};d.append(replay)}render()}
 let albumReplay=false;const originalFinish=finishStory;finishStory=function(i){if(!albumReplay)return originalFinish(i);albumReplay=false;storyActive=false;storyPreview=false;document.querySelector('main').classList.remove('story');switchTrack('bgm.mp3');$('album').hidden=false;albumList()};
-$('albumOpen').onclick=()=>{if(storyActive)return;clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('album').hidden=false;albumList()};$('albumClose').onclick=()=>{if(albumTest){location.href=normalCareUrl;return;}$('album').hidden=true;switchTrack('bgm.mp3');home()};
+$('albumOpen').onclick=()=>{if(storyActive)return;clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('album').hidden=false;albumList()};$('albumClose').onclick=()=>{$('album').hidden=true;switchTrack('bgm.mp3');home()};
 function applyAwayTest(){
  if(!awayTest)return;
  closeMusic(true);
@@ -494,28 +493,7 @@ if(dog){
  const dogChapters=typeof suguruStory==='undefined'?[]:suguruStory;offerStory=function(){let i=dogChapters.findIndex((c,i)=>!s.storyDone.includes(i));if(i<0)return false;let c=dogChapters[i];if(Date.now()-s.started<c.day*DAY||effectiveLove()<c.love)return false;beginStory(i);return true};
  beginStory=function(i,preview=false,step=0){let c=dogChapters[i];if(!c){s.storyProgress=null;return home()}storyActive=true;storyPreview=preview;document.querySelector('main').classList.add('story');switchTrack('bgm2.mp3');const next=j=>{if(!preview)s.storyProgress={chapter:i,step:j};scene(c.lines[j],[[j+1<c.lines.length?'つづける':'お部屋にもどる',()=>{if(j+1<c.lines.length)next(j+1);else{if(!preview){s.storyDone.push(i);s.storyProgress=null;save()}storyActive=false;document.querySelector('main').classList.remove('story');switchTrack('bgm.mp3');if(albumReplay){albumReplay=false;$('album').hidden=false;albumList()}else home()}}]],'normal')};next(step)};
  $('storyTest').onclick=()=>scene('確認する物語を選んでね。',dogChapters.map((c,i)=>[c.title,()=>beginStory(i,true)]).concat([back]),'normal','試遊モード');
- albumList=function(){
-  $('albumDetail').hidden=true;
-  const grid=$('albumGrid');
-  grid.hidden=false;grid.replaceChildren();
-  $('albumCount').textContent=albumTest?'管理者確認・全'+dogChapters.length+'章':'犬スグルの記憶 '+s.storyDone.length+' / '+dogChapters.length;
-  const heading=document.createElement('h3');
-  heading.textContent='犬スグルの記憶';heading.style.gridColumn='1 / -1';
-  grid.append(heading);
-  dogChapters.forEach((chapter,i)=>{
-   const entry={id:chapter.id,title:chapter.title,chapter:i,lines:chapter.lines,pose:'suguru_idle',stillId:chapter.id};
-   const visible=s.storyDone.includes(i)||albumTest;
-   const button=document.createElement('button');
-   button.disabled=!visible;
-   const label=document.createElement('div');
-   label.textContent=visible?entry.title:'🔒 ？？？';
-   if(visible){
-    button.append(albumImage(entry));
-    button.onclick=()=>albumDetail(entry);
-   }
-   button.append(label);grid.append(button);
-  });
- };
+ albumList=function(){$('albumDetail').hidden=true;$('albumGrid').hidden=false;$('albumGrid').replaceChildren();$('albumCount').textContent='犬スグルの記憶 '+s.storyDone.length+' / '+dogChapters.length;dogChapters.forEach((c,i)=>{let b=document.createElement('button');b.textContent=s.storyDone.includes(i)||albumTest?c.title:'🔒 ？？？';b.disabled=!s.storyDone.includes(i)&&!albumTest;b.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(i,true)};$('albumGrid').append(b)})};
  if(suguruTest){
   const panel=$('suguruTestPanel');
   const showPanel=visible=>{panel.hidden=!visible;};
@@ -605,20 +583,7 @@ if(dog){
 }
 
 $('suguruTestLink').hidden=!creatorAccess||suguruTest;
-const previewLink=$('careAlbumPreviewLink');
-if(creatorAccess&&!testEconomy){
- const previewUrl=new URL(normalCareUrl);
- previewUrl.searchParams.set('storytest','1');
- previewLink.href=previewUrl.href;
- previewLink.hidden=false;
-}
 async function startCare(){
- if(albumTest){
-  $('albumClose').textContent='通常プレイに戻る';
-  $('album').hidden=false;
-  albumList();
-  return;
- }
  if(suguruTest){$('suguruRole').value='normal';$('suguruHours').value='0';$('suguruHunger').value='-1';$('suguruLove').value='0';$('suguruApply').click();$('suguruTestOpen').click();$('suguruLine').click();return;}
 if(!testEconomy)await refreshWallet();if(titleTest){s.tutorialStep=7;home()}else if(eventTest){visitMenu()}else if(awayTest){$('awayControls').hidden=false;$('storyTest').hidden=true;$('awayApply').onclick=applyAwayTest;$('awayExit').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('awaytest');u.searchParams.delete('storytest');location.href=u.href};applyAwayTest()}else home();}
 void startCare().catch(error=>{
