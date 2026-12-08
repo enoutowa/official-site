@@ -1558,6 +1558,7 @@ async function showSong(song, trigger = null) {
   }
   const media=element("audio","music-player");
   media.controls=true;
+  media.setAttribute("controlsList", "nodownload");
   media.preload="metadata";
   media.style.width="100%";
   media.setAttribute("aria-label",song.title);
