@@ -152,6 +152,19 @@ const normalCareUrl=kingdomBase+'/care/play'+(dog?'?character=suguru':'');
 const DAY=86400000;const titleTest=!dog&&careParams.has('titletest');let testTitle='';
 const eventTest=!dog&&careParams.has('eventtest');const awayTest=!dog&&careParams.has('awaytest');
 const careKey='kingdom-care:'+careResident+':'+(dog?'suguru':'towa');
+const tutorialCompletionKey='kingdom-care:'+careResident+':tutorial-complete';
+let tutorialDeferredForShop=false;
+function needsCareTutorial(){
+ if(testEconomy||tutorialDeferredForShop||s.tutorialStep>=tutorialPages.length)return false;
+ if(localStorageSafe(tutorialCompletionKey)==='1')return false;
+ if(dog){
+  try{
+   const towa=JSON.parse(localStorageSafe('kingdom-care:'+careResident+':towa'));
+   if(towa?.tutorialStep>=tutorialPages.length)return false;
+  }catch{}
+ }
+ return true;
+}
 const limits=[0,1,3,6,12,24,48,72,168], moods=[100,85,70,55,40,30,20,10,0];
 const timeStage=h=>limits.reduce((a,v,i)=>h>=v?i:a,0);
 const initial=()=>({food:2,luxuryFood:0,luxuryFeeds:0,feastUntil:0,comfortUntil:0,feastSecret:false,mood:100,love:0,songs:0,last:Date.now(),started:Date.now(),pets:0,feeds:0,invites:0,memories:{},pending:[],storyDone:[],storyProgress:null,lastFed:Date.now(),tutorialStep:0,tutorialReward:false});let s=initial(),away=0;try{let old=(suguruTest||awayTest||eventTest||titleTest||albumTest)?null:JSON.parse(localStorage.getItem(careKey));if(old){s={...s,...old};if(!old.lastFed)s.lastFed=Date.now();away=Math.max(0,Date.now()-s.last);if(away>=3600000)s.mood=Math.min(s.mood,moods[timeStage(Math.max(0,Date.now()-Math.max(s.last,s.comfortUntil||0))/3600000)])}}catch{};
@@ -167,7 +180,7 @@ function checkEvents(){if(dog)return;unlock('first');if(s.pets>=1)unlock('pet');
 const hunger=()=>{const h=(Date.now()-Math.max(s.lastFed,(s.feastUntil||0)-6*3600000))/3600000;return h>=72?5:h>=48?4:h>=24?3:h>=12?2:h>=6?1:0};const hungerLines=["","おなかすいてきたぁ","ごはんまだぁ？","トワのごはん、わすれてない？","なでなでより、ごはんがいい！！","……スグルぅ、おなかすいたぁ……"];const stage=()=>Math.max(moods.findIndex(v=>s.mood>=v),[0,1,2,3,4,6][hunger()]);const reaction=()=>reactions[stage()];const recent={};function varied(key,items){const history=recent[key]||[];const unique=[...new Set(items)];const a=unique.filter(x=>!history.includes(x));const x=pick(a.length?a:unique.filter(x=>x!==history.at(-1)).length?unique.filter(x=>x!==history.at(-1)):unique);recent[key]=[...history,x].slice(-Math.min(8,Math.max(1,unique.length-1)));return x}function say(i,key){const pool=reaction()[i].split('|');if(stage()<=1&&i===2)pool.push(...tiers[tier()]);return varied(key,pool)}
 function scene(line,opts=[],pose='normal',speaker='猫トワ',paged=false){if(visitActive&&!paged&&Array.from(line).length>38){const chars=Array.from(line),pages=[];while(chars.length>38){let n=38;for(let j=37;j>=18;j--){if('。！？!?、\n'.includes(chars[j])){n=j+1;break}}pages.push(chars.splice(0,n).join(''))}if(chars.length)pages.push(chars.join(''));const show=i=>scene(pages[i],i<pages.length-1?[['つづける',()=>show(i+1)]]:opts,pose,speaker,true);show(0);return;}document.querySelector('main').classList.toggle('visit',visitActive);clearTimeout(idleTimer);idleMode='';save();$('line').textContent=line;$('name').textContent=speaker;if(!dog)setPortrait('char',['arrival','couple'].includes(pose)?pose+'.webp':pose+'.png');$('choices').replaceChildren();for(const [label,fn,disabled] of opts){let b=document.createElement('button');b.textContent=label;b.disabled=!!disabled;b.onclick=fn;$('choices').append(b)}}
 let idleTimer=null,idleMode='',lastIdle=-1;const back=['もどる',()=>home()];
-function home(line){if(!awayTest&&!eventTest&&!albumTest&&!titleTest&&s.tutorialStep<7){tutorial();return}if(s.storyProgress){beginStory(s.storyProgress.chapter,false,s.storyProgress.step);return}checkEvents();if(s.pending.length){const id=s.pending[0],e=events[id];if(e&&!s.memories[id]){save();stillPanel(id,home);return}s.pending.shift();return home(line)}if(offerStory())return;scene(line||takeTitleGreeting(catTitleReaction)||(hunger()?hungerLines[hunger()]:((stage()<=2?catTitleReaction('home'):null)||specialHome()||say(1,'home'))),[['おんがくをきく',music],['トワと遊ぶ',()=>{if(stage()<=2&&maybeVisit('rps',.15))return;play()}],(catPartnerDialogue()?['トワを甘やかす ♡',pamper]:['もっと話す',talk])],hunger()?'hungry':reaction()[0]);idleMode='home';scheduleIdle()}
+function home(line){if(needsCareTutorial()){tutorial();return}if(s.storyProgress){beginStory(s.storyProgress.chapter,false,s.storyProgress.step);return}checkEvents();if(s.pending.length){const id=s.pending[0],e=events[id];if(e&&!s.memories[id]){save();stillPanel(id,home);return}s.pending.shift();return home(line)}if(offerStory())return;scene(line||takeTitleGreeting(catTitleReaction)||(hunger()?hungerLines[hunger()]:((stage()<=2?catTitleReaction('home'):null)||specialHome()||say(1,'home'))),[['おんがくをきく',music],['トワと遊ぶ',()=>{if(stage()<=2&&maybeVisit('rps',.15))return;play()}],(catPartnerDialogue()?['トワを甘やかす ♡',pamper]:['もっと話す',talk])],hunger()?'hungry':reaction()[0]);idleMode='home';scheduleIdle()}
 const musicAsk=['トワのおすすめ、きいてみる？','いっしょにおんがくきこぉ？','この曲、いっしょにききたいなぁ','きいてくれたら、ゆるしてあげる','おんがくきいて！！ ちゃんとさいごまで！','……これ、きいて','この曲……すきなの','きいてるあいだは、そばにいてね？','……きいてくれるの？'];
 const musicChangeLines=['いいよぉ！ じゃあこれは？','こっちの曲もすきだよ！','これ、きいてほしかったなぁ……','むぅ……じゃあ、これ！','だめ！！ トワがえらんだの！','……これがいいの','この曲じゃ、だめ……？','……いっしょにきいてほしいの','……すきなの、えらんでいいよ'];
 let musicActive=false,musicEpoch=0,musicYT=null,musicTimer=null,musicSong=null,musicList=null,musicApi=null,musicRanges=[],musicLast=null,musicDone=false,musicStarted=false;
@@ -581,7 +594,12 @@ function leaveTutorial(){
 async function finishTutorial(reward){
  const replay=replayTutorial;
  replayTutorial=false;tutorialPage=0;
- if(!replay)s.tutorialStep=tutorialPages.length;
+ if(!replay){
+  s.tutorialStep=tutorialPages.length;
+  if(!testEconomy){
+   try{localStorage.setItem(tutorialCompletionKey,'1');}catch{}
+  }
+ }
  if(!replay&&reward&&!s.tutorialReward){
   tutorialBusy=true;
   const result=await careAction('tutorial');
@@ -776,7 +794,14 @@ async function startCare(){
   return;
  }
  if(suguruTest){$('suguruRole').value='normal';$('suguruHours').value='0';$('suguruHunger').value='-1';$('suguruLove').value='0';$('suguruApply').click();$('suguruTestOpen').click();$('suguruLine').click();return;}
-if(!testEconomy)await refreshWallet();if(!dog&&!testEconomy&&careParams.get('shop')==='character'){foodPanel('shop','character');return;}if(titleTest){s.tutorialStep=7;home()}else if(eventTest){visitMenu()}else if(awayTest){$('awayControls').hidden=false;$('storyTest').hidden=true;$('awayApply').onclick=applyAwayTest;$('awayExit').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('awaytest');u.searchParams.delete('storytest');location.href=u.href};applyAwayTest()}else if(!testEconomy&&s.tutorialStep<tutorialPages.length)tutorial();else home();}
+if(!testEconomy)await refreshWallet();if(!dog&&!testEconomy&&careParams.get('shop')==='character'){
+ tutorialDeferredForShop=true;
+ const roomUrl=new URL(location.href);
+ roomUrl.searchParams.delete('shop');
+ history.replaceState(history.state,'',roomUrl.href);
+ foodPanel('shop','character');
+ return;
+}if(titleTest){s.tutorialStep=7;home()}else if(eventTest){visitMenu()}else if(awayTest){$('awayControls').hidden=false;$('storyTest').hidden=true;$('awayApply').onclick=applyAwayTest;$('awayExit').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('awaytest');u.searchParams.delete('storytest');location.href=u.href};applyAwayTest()}else if(needsCareTutorial())tutorial();else home();}
 void startCare().catch(error=>{
  console.error('育成ゲームの初期化に失敗しました',error);
  $('careStartupStatus').hidden=false;
