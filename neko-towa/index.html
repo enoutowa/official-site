@@ -99,7 +99,7 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 </div><div class="profile-outfit">
 <label for="careBackgroundChoice">背景切り替え</label>
 <select id="careBackgroundChoice"></select>
-</div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><button id="careImport" type="button">旧セーブを引き継ぐ</button><div class="profile-navigation">
+</div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><div class="profile-navigation">
 <a id="careGachaLink" href="https://enou-towa-gacha.miyu-run-0220.workers.dev/gacha.html">ガチャへ戻る</a>
 <a id="careAccountSwitch" href="https://enou-towa-gacha.miyu-run-0220.workers.dev/auth/google?care=play">アカウント切り替え</a>
 <form method="post" action="https://enou-towa-gacha.miyu-run-0220.workers.dev/auth/logout"><button type="submit">ログアウト</button></form>
@@ -343,26 +343,6 @@ async function careAction(action){
  }catch{walletStatus.textContent='通信結果を確認できません。同じボタンで再確認できます。';return null}
  finally{walletBusy=false}
 }
-const transferButton=$('careImport');
-transferButton.hidden=suguruTest||albumTest||Boolean(localStorageSafe(careKey+':imported'));
-let transferTab=null;
-transferButton.onclick=()=>{
- if(suguruTest||albumTest)return;
- transferTab=window.open(officialOrigin+'/official-site/neko-towa/?transfer=1'+(dog?'&character=suguru':''),'careProgressImport','popup,width=450,height=380');
-};
-window.addEventListener('message',e=>{
- if(suguruTest||albumTest||e.origin!==officialOrigin||!transferTab||e.source!==transferTab||e.data?.type!=='care-progress-v81')return;
- transferTab=null;
- const old=e.data.save;
- if(!old||typeof old!=='object'||Array.isArray(old)){walletStatus.textContent='元の育成セーブが見つかりません。';return}
- if(!confirm('このキャラクターの現在の育成進捗を、以前の端末セーブで置き換えますか？'))return;
- try{
-  const {coins,...progress}=old;
-  localStorage.setItem(careKey,JSON.stringify(progress));
-  localStorage.setItem(careKey+':imported','1');
- }catch{walletStatus.textContent='セーブを保存できませんでした。';return}
- location.reload();
-});
 function localStorageSafe(key){try{return localStorage.getItem(key)}catch{return null}}
 function music(){
  scene('トワといっしょに、どの曲を聴く？',[
