@@ -2,6 +2,13 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <script>
+    if (location.origin === 'https://enoutowa.github.io') {
+      document.documentElement.style.display = 'none';
+      location.replace('https://enou-towa-gacha.miyu-run-0220.workers.dev/gacha.html' + location.search + location.hash);
+    }
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#24152f">
 
