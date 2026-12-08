@@ -19,7 +19,7 @@ let drawing = false;
 let player = null;
 let playerTimer = null;
 let playerToken = 0;
-let lastSample = null;
+let listeningEpoch = 0;
 let playerReady = false;
 let modalTrigger = null;
 let achievementQueue = [];
@@ -127,6 +127,7 @@ function songText(song) {
 }
 
 function classify(song) {
+  if (["unknown","vocal","instrumental","bgm"].includes(song.type)) return song.type;
   if (
     song.type === "instrumental" ||
     song.type === "vocal"
@@ -148,12 +149,13 @@ function classify(song) {
 }
 
 function isBGM(song) {
-  return song.genre === "bgm" ||
+  return song.type === "bgm" || song.genre === "bgm" ||
     (song.genres || []).includes("bgm") ||
     /フリーbgm/.test(songText(song));
 }
 
 function genres(song) {
+  if (Array.isArray(song.genres)) return song.genres.length ? song.genres : ["未分類"];
   const result = new Set();
 
   for (const value of [
@@ -196,6 +198,7 @@ function seriesNames(song) {
 }
 
 function isMV(song) {
+  if (typeof song.isMV === "boolean") return song.isMV;
   if (song.isMV === true || song.mv === true) {
     return true;
   }
@@ -998,58 +1001,7 @@ function completeSong(song, verified = false) {
 
 // ===== YouTube API =====
 
-let youtubePromise = null;
 
-function loadYouTubeAPI() {
-  if (window.YT && typeof window.YT.Player === "function") {
-    return Promise.resolve(window.YT);
-  }
-
-  if (youtubePromise) return youtubePromise;
-
-  youtubePromise = new Promise((resolve, reject) => {
-    let finished = false;
-
-    const finish = () => {
-      if (
-        !finished &&
-        window.YT &&
-        typeof window.YT.Player === "function"
-      ) {
-        finished = true;
-        clearInterval(check);
-        clearTimeout(timeout);
-        resolve(window.YT);
-      }
-    };
-
-    const check = setInterval(finish, 100);
-
-    const timeout = setTimeout(() => {
-      if (!finished) {
-        finished = true;
-        clearInterval(check);
-        reject(new Error("YouTube API timeout"));
-      }
-    }, 20000);
-
-    if (!document.querySelector(
-      'script[src="https://www.youtube.com/iframe_api"]'
-    )) {
-      const script = element("script");
-      script.src = "https://www.youtube.com/iframe_api";
-      script.async = true;
-      document.head.append(script);
-    }
-
-    finish();
-  }).catch(error => {
-    youtubePromise = null;
-    throw error;
-  });
-
-  return youtubePromise;
-}
 
 let economy = null;
 let economyRefresh = 0;
@@ -1070,7 +1022,7 @@ function canDraw(count) {
 }
 
 function updateDrawButtons() {
-  const available = getPool().length > 0;
+  const available = getPool().some(song=>song.drawable);
   $("draw-button").disabled = drawing || !available || !canDraw(1);
   $("ten-draw-button").disabled = drawing || !available || !canDraw(10);
   if (!kingdomMode) return;
@@ -1188,6 +1140,7 @@ let serverLast = 0;
 let serverFinal = null;
 async function sampleServer(song, position, state, rate) {
   const generation = playerToken;
+  const epoch = listeningEpoch;
   const active = state === 1 && rate === 1;
   const stopped = (state === 0 || state === 2) && rate === 1;
   if (active) {
@@ -1211,7 +1164,7 @@ async function sampleServer(song, position, state, rate) {
   serverBusy = true;
   serverLast = performance.now();
   try {
-    const response = await fetch("/api/playback", {
+    const response = await fetch("/api/music/playback", {
       method: "POST",
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
@@ -1219,11 +1172,11 @@ async function sampleServer(song, position, state, rate) {
         start: !previous, token: previous?.token, ended: final?.ended === true
       })
     });
-    if (generation !== playerToken || current?.id !== song.id) return;
+    if (generation !== playerToken || epoch !== listeningEpoch || current?.id !== song.id) return;
     if (response.status === 429) return;
     if (!response.ok) { serverPlayback = null; serverFinal = null; return; }
     const data = await response.json();
-    if (generation !== playerToken || current?.id !== song.id) return;
+    if (generation !== playerToken || epoch !== listeningEpoch || current?.id !== song.id) return;
     listening[song.id] = {duration:data.duration,ranges:data.ranges};
     dailyView = {id:song.id,ranges:data.dailyRanges||[],rewarded:data.crown?.rewarded};
     showCrown(data.crown);
@@ -1236,85 +1189,16 @@ async function sampleServer(song, position, state, rate) {
     if (data.owned) completeSong(song,true);
     updateModalProgress();
   } catch {
-    if (generation === playerToken) { serverPlayback = null; serverFinal = null; }
+    if (generation === playerToken && epoch === listeningEpoch) { serverPlayback = null; serverFinal = null; }
   } finally {
     serverBusy = false;
   }
 }
 
-function samplePlayback(reportedState) {
-  if (!player || !current || !playerReady) {
-    lastSample = null;
-    return;
-  }
-
-  try {
-    const duration = player.getDuration();
-    const position = player.getCurrentTime();
-    const state = reportedState ?? player.getPlayerState();
-    const rate = player.getPlaybackRate() || 1;
-    const now = performance.now();
-    if (kingdomMode) {
-      if (Number.isFinite(position)) void sampleServer(current, position, state, rate);
-      updateModalProgress();
-      return;
-    }
-
-    if (
-      !Number.isFinite(duration) ||
-      duration <= 0 ||
-      !Number.isFinite(position)
-    ) {
-      lastSample = null;
-      return;
-    }
-
-    const data = getListening(current);
-    data.duration = duration;
-
-    if (
-      lastSample &&
-      lastSample.state === 1 &&
-      (state === 1 || state === 0 || state === 2) &&
-      rate === lastSample.rate
-    ) {
-      const elapsed = (now - lastSample.now) / 1000;
-      const delta = position - lastSample.position;
-      const expected = elapsed * rate;
-
-      if (
-        elapsed > 0 &&
-        elapsed <= 2.5 &&
-        delta > 0 &&
-        delta <= expected + 0.4
-      ) {
-        const end = state === 0 && Math.abs(duration - position) <= 1.25
-          ? duration
-          : position;
-        addRange(data, lastSample.position, end);
-      }
-    }
-
-    if (state === 0 && Math.abs(duration - position) <= 1.25 &&
-        data.ranges.length === 1 && data.ranges[0][0] <= 1.25 && data.ranges[0][1] === duration) {
-      data.ranges[0][0] = 0;
-    }
-    lastSample = state === 1
-      ? { position: !lastSample && position <= 0.5 ? 0 : position, now, state, rate }
-      : null;
-
-    if (
-      isPending(current) &&
-      listeningPercent(current) >= REQUIRED_PERCENT
-    ) {
-      completeSong(current);
-    }
-
-    updateModalProgress();
-
-  } catch {
-    lastSample = null;
-  }
+function samplePlayback() {
+  if(!player || !current || !playerReady || player.seeking || player.readyState<2) return;
+  const state=player.ended?0:player.paused?2:1;
+  void sampleServer(current,player.currentTime,state,player.playbackRate);
 }
 
 function stopPlayer() {
@@ -1330,13 +1214,15 @@ function stopPlayer() {
 
   if (player) {
     try {
-      player.destroy();
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
     } catch {}
   }
 
   player = null;
   playerReady = false;
-  lastSample = null;
+  listeningEpoch++;
 
   save();
 }
@@ -1420,7 +1306,7 @@ function updateModalProgress() {
     if(!dailyNode){dailyNode=element('p','listening-help'); dailyNode.id='daily-crown-progress'; $('modal-listening-panel').append(dailyNode);}
     const valid=dailyView?.id===current.id && crown?.day===new Date(Date.now()+32400000).toISOString().slice(0,10);
     const dailyPercent=valid&&data.duration?Math.min(100,dailyView.ranges.reduce((n,r)=>n+r[1]-r[0],0)/data.duration*100):0;
-    dailyNode.textContent=valid?'本日の視聴進捗：'+(Math.floor(dailyPercent*10)/10).toFixed(1)+'% ｜ '+(dailyView.rewarded?'本日の報酬獲得済み':crown.today>=crown.limit?'本日の上限に到達':'80％で50クラウン'):'本日の視聴進捗：確認中';
+    dailyNode.textContent=valid?'本日の再生進捗：'+(Math.floor(dailyPercent*10)/10).toFixed(1)+'% ｜ '+(dailyView.rewarded?'本日の報酬獲得済み':crown.today>=crown.limit?'本日の上限に到達':'80％で50クラウン'):'本日の再生進捗：確認中';
   }
   const status = $("modal-listening-status");
 
@@ -1521,7 +1407,7 @@ function createListeningPanel() {
   time.id = "modal-listening-time";
 
   panel.append(
-    element("h3", "", "楽曲視聴ミッション"),
+    element("h3", "", "楽曲再生ミッション"),
     status,
     summary,
     track,
@@ -1654,143 +1540,55 @@ async function showSong(song, trigger = null) {
     preventScroll: true
   });
 
-  function showPlayerError() {
-    if (token !== playerToken) return;
-
-    playerBox.replaceChildren(
-      element(
-        "p",
-        "",
-        "動画を再生できませんでした。"
-      )
-    );
-
-    const retry = element("button", "", "再読み込み");
-    retry.onclick = () => showSong(song, trigger);
-
-    const link = element("a", "", "YouTubeで聴く");
-    link.href =
-      "https://www.youtube.com/watch?v=" +
-      encodeURIComponent(song.id);
-
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.style.color = "#f5d99b";
-
-    playerBox.append(retry, element("div"), link);
-
-    $("modal-listening-status").textContent =
-      "外部YouTubeでの再生は視聴進捗に加算されません。";
+  playerBox.replaceChildren();
+  if(isMV(song)){
+    playerBox.append(element("p","","MV楽曲"));
+    if(song.outfitId)playerBox.append(element("p","","衣装解放対象"));
+    if(/^[A-Za-z0-9_-]{11}$/.test(song.youtubeId||"")){
+      const link=element("a","","MVを観る");
+      link.href="https://www.youtube.com/watch?v="+encodeURIComponent(song.youtubeId);
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      playerBox.append(link);
+    }
   }
-
-  try {
-    await loadYouTubeAPI();
-
-    if (
-      token !== playerToken ||
-      modal.hidden
-    ) return;
-
-    const target = element("div");
-    playerBox.replaceChildren(target);
-
-    player = new YT.Player(target, {
-      width: "100%",
-      height: "220",
-      videoId: song.id,
-
-      playerVars: {
-        playsinline: 1,
-        autoplay: 0,
-        origin: location.origin
-      },
-
-      events: {
-        onReady: event => {
-          if (token !== playerToken) {
-            event.target.destroy();
-            return;
-          }
-
-          playerReady = true;
-          updateModalProgress();
-
-          let ticks = 0;
-
-          playerTimer = setInterval(() => {
-            samplePlayback();
-
-            ticks++;
-
-            if (ticks % 10 === 0) {
-              save();
-            }
-          }, 500);
-        },
-
-        onStateChange: event => {
-          if (token !== playerToken) return;
-
-          samplePlayback(event.data);
-
-          if (event.data !== 1) {
-            lastSample = null;
-            save();
-          }
-
-          if (
-            event.data === 0 &&
-            current &&
-            listeningPercent(current) >= REQUIRED_PERCENT
-          ) {
-            recordListeningDay();
-            checkTitles();
-            renderKingdom();
-            renderTitles();
-          }
-        },
-
-        onPlaybackRateChange: () => {
-          serverPlayback = null;
-          lastSample = null;
-        },
-
-        onError: () => {
-          if (token !== playerToken) return;
-
-          stopPlayer();
-
-          playerBox.replaceChildren(
-            element(
-              "p",
-              "",
-              "この動画はサイト内で再生できません。"
-            )
-          );
-
-          const retry = element(
-            "button",
-            "",
-            "再読み込み"
-          );
-
-          retry.onclick = () => showSong(song, trigger);
-
-          playerBox.append(retry);
-        }
-      }
-    });
-
-  } catch (error) {
-    console.error(error);
-    showPlayerError();
+  if(!song.audioUrl){
+    playerBox.append(element("p","","この楽曲の音源は準備中です。"));
+    return;
   }
+  const media=element("audio","music-player");
+  media.controls=true;
+  media.preload="metadata";
+  media.style.width="100%";
+  media.setAttribute("aria-label",song.title);
+  media.src=song.audioUrl;
+  player=media;
+  playerReady=true;
+  const invalidate=()=>{
+    if(token!==playerToken)return;
+    listeningEpoch++;
+    serverPlayback=null;
+    serverFinal=null;
+  };
+  for(const event of ["seeking","ratechange","waiting","emptied"])media.addEventListener(event,invalidate);
+  for(const event of ["playing","pause","ended","loadedmetadata"])media.addEventListener(event,()=>{
+    if(token===playerToken)samplePlayback();
+  });
+  media.addEventListener("error",()=>{
+    if(token!==playerToken)return;
+    invalidate();
+    const retry=element("button","","音源を読み込み直す");
+    retry.onclick=()=>showSong(song,trigger);
+    playerBox.append(retry);
+  },{once:true});
+  playerBox.append(media);
+  playerTimer=setInterval(samplePlayback,500);
 }
 
 window.addEventListener("pagehide", save);
 
 document.addEventListener("visibilitychange", () => {
-  lastSample = null;
+  listeningEpoch++;
   save();
 });
 
@@ -2211,7 +2009,7 @@ function setControlsDisabled(disabled) {
 }
 
 function updatePoolCount() {
-  const count = getPool().length;
+  const count = getPool().filter(song=>song.drawable).length;
 
   $("status").textContent = count
     ? count + " 曲から抽選できます！"
@@ -2345,7 +2143,7 @@ async function draw(count = 1) {
 
   const pool = getPool();
 
-  if (!pool.length) {
+  if (!pool.some(song=>song.drawable) && !gachaPending) {
     updatePoolCount();
     return;
   }
@@ -2561,10 +2359,7 @@ for (const [key, controls] of Object.entries(PAGE_CONTROLS)) {
 // ===== YouTube楽曲データ =====
 
 async function fetchSongs() {
-  const sources = kingdomMode ? ["gacha-videos.json"] : [
-    "https://raw.githubusercontent.com/enoutowa/official-site/main/gacha-videos.json",
-    "gacha-videos.json"
-  ];
+  const sources = ["/api/music/catalog"];
 
   for (const url of sources) {
     try {
@@ -2578,7 +2373,7 @@ async function fetchSongs() {
 
       const data = await response.json();
 
-      if (!Array.isArray(data) || !data.length) {
+      if (!Array.isArray(data)) {
         throw new Error("Invalid data");
       }
 
@@ -2646,9 +2441,7 @@ async function init() {
       a.id.localeCompare(b.id)
     );
 
-    if (!songs.length) {
-      throw new Error("No songs");
-    }
+
 
     // 以前の獲得カードを未視聴として引き継ぐ
     collection = [...new Set([
@@ -2690,7 +2483,7 @@ async function init() {
     updatePoolCount();
 
     if (kingdomMode && careSongId) {
-      const song = getPool().find(entry => entry.id === careSongId && collection.includes(entry.id));
+      const song = getPool().find(entry => entry.id === careSongId && (collection.includes(entry.id)||isPending(entry)));
       if (song) {
         const tutorial = $("gacha-tutorial");
         if (tutorial.open) tutorial.addEventListener("close", () => showSong(song), {once:true});
@@ -3939,3 +3732,9 @@ renderTitles=function(){const items=badgeItems();$("title-count").textContent=it
 const clearBadge=element("button","badge-choice","バッジを外す");clearBadge.onclick=()=>chooseBadge("none");$("title-count").after(clearBadge);
 for(const [id,name] of [["towa","猫トワ"],["suguru","犬スグル"],["melverl","蜂メルヴェル"],["lucidus","ルーキドゥス"],["aura","兎アウラ"]]){const box=element("div","title-card");box.append(image("character-"+id+".png",name),element("p","",name),element("small","","詳細プロフィール準備中"));$("character-library").append(box);}
 init();
+document.addEventListener("error",event=>{
+  const image=event.target;
+  if(!(image instanceof HTMLImageElement))return;
+  const isMusicImage=image.src.includes("/music-media/")||image.src.startsWith("https://i.ytimg.com/");
+  if(isMusicImage) image.src=ASSET+"card-purple-front.png";
+},true);
