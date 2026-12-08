@@ -354,7 +354,7 @@ const albumEntries=[...Object.entries(events).map(([id,e])=>({id,title:e[0],pose
 function albumOwned(e){return !!s.memories[e.id]||(e.chapter!==undefined&&s.storyDone.includes(e.chapter))}
 function albumImage(e){
  const img=document.createElement('img');
- const filename=stills[e.id];
+ const filename=e.stillId||stills[e.id];
  const portrait=e.pose+(['arrival','couple'].includes(e.pose)?'.webp':'.png');
  const candidates=filename?['stills/'+filename+'.webp',filename+'.webp',portrait]:[portrait];
  let index=0;
@@ -368,7 +368,7 @@ function albumImage(e){
  return img;
 }
 function albumList(){ $('albumDetail').hidden=true;$('albumGrid').hidden=false;$('albumGrid').replaceChildren();const cg=albumEntries.filter(e=>stills[e.id]);$('albumCount').textContent=albumTest?'管理者確認・全'+cg.length+'件':'スチル解放記録 '+cg.filter(albumOwned).length+' / '+cg.length;for(const group of [['日々の思い出',albumEntries.filter(e=>e.chapter===undefined&&e.id!=='secret')],['猫トワの記憶',albumEntries.filter(e=>e.chapter!==undefined)],['特別な思い出',albumEntries.filter(e=>e.id==='secret')]]){const h=document.createElement('h3');h.style.gridColumn='1 / -1';h.textContent=group[0];$('albumGrid').append(h);for(const e of group[1]){const b=document.createElement('button'),owned=albumOwned(e);b.disabled=!owned&&!albumTest;if(owned||albumTest)b.append(albumImage(e));const t=document.createElement('div');t.textContent=owned?e.title:albumTest?'試遊：'+e.title:'🔒 ？？？';b.append(t);b.onclick=()=>{if(albumTest&&!owned&&e.chapter===undefined){$('album').hidden=true;stillPanel(e.id,()=>{$('album').hidden=false;albumList()},true)}else albumDetail(e)};$('albumGrid').append(b)}}}
-function albumDetail(e){$('albumGrid').hidden=true;const d=$('albumDetail');d.hidden=false;d.replaceChildren();const b=document.createElement('button');b.textContent='一覧にもどる';b.onclick=()=>{switchTrack('bgm.mp3');albumList()};d.append(b);const h=document.createElement('h2');h.textContent=e.title;d.append(h,albumImage(e));let step=0;const lines=e.id==='world'?rareLines.map(([who,line])=>who+'：'+line):e.lines;const text=document.createElement('p');d.append(text);const next=document.createElement('button');d.append(next);function render(){text.textContent=lines[step]||'';next.textContent=step<lines.length-1?'つづける':'一覧にもどる'}next.onclick=()=>{if(++step<lines.length)render();else{switchTrack('bgm.mp3');albumList()}};if(e.chapter!==undefined){switchTrack('bgm2.mp3');const replay=document.createElement('button');replay.textContent='選択肢つきで再生';replay.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(e.chapter,true)};d.append(replay)}render()}
+function albumDetail(e){$('albumGrid').hidden=true;const d=$('albumDetail');d.hidden=false;d.replaceChildren();const b=document.createElement('button');b.textContent='一覧にもどる';b.onclick=()=>{switchTrack('bgm.mp3');albumList()};d.append(b);const h=document.createElement('h2');h.textContent=e.title;d.append(h,albumImage(e));let step=0;const lines=e.id==='world'?rareLines.map(([who,line])=>who+'：'+line):e.lines;const text=document.createElement('p');d.append(text);const next=document.createElement('button');d.append(next);function render(){text.textContent=lines[step]||'';next.textContent=step<lines.length-1?'つづける':'一覧にもどる'}next.onclick=()=>{if(++step<lines.length)render();else{switchTrack('bgm.mp3');albumList()}};if(e.chapter!==undefined){switchTrack('bgm2.mp3');const replay=document.createElement('button');replay.textContent=dog?'ストーリーを再生':'選択肢つきで再生';replay.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(e.chapter,true)};d.append(replay)}render()}
 let albumReplay=false;const originalFinish=finishStory;finishStory=function(i){if(!albumReplay)return originalFinish(i);albumReplay=false;storyActive=false;storyPreview=false;document.querySelector('main').classList.remove('story');switchTrack('bgm.mp3');$('album').hidden=false;albumList()};
 $('albumOpen').onclick=()=>{if(storyActive)return;clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('album').hidden=false;albumList()};$('albumClose').onclick=()=>{if(albumTest){location.href=normalCareUrl;return;}$('album').hidden=true;switchTrack('bgm.mp3');home()};
 function applyAwayTest(){
@@ -494,7 +494,28 @@ if(dog){
  const dogChapters=typeof suguruStory==='undefined'?[]:suguruStory;offerStory=function(){let i=dogChapters.findIndex((c,i)=>!s.storyDone.includes(i));if(i<0)return false;let c=dogChapters[i];if(Date.now()-s.started<c.day*DAY||effectiveLove()<c.love)return false;beginStory(i);return true};
  beginStory=function(i,preview=false,step=0){let c=dogChapters[i];if(!c){s.storyProgress=null;return home()}storyActive=true;storyPreview=preview;document.querySelector('main').classList.add('story');switchTrack('bgm2.mp3');const next=j=>{if(!preview)s.storyProgress={chapter:i,step:j};scene(c.lines[j],[[j+1<c.lines.length?'つづける':'お部屋にもどる',()=>{if(j+1<c.lines.length)next(j+1);else{if(!preview){s.storyDone.push(i);s.storyProgress=null;save()}storyActive=false;document.querySelector('main').classList.remove('story');switchTrack('bgm.mp3');if(albumReplay){albumReplay=false;$('album').hidden=false;albumList()}else home()}}]],'normal')};next(step)};
  $('storyTest').onclick=()=>scene('確認する物語を選んでね。',dogChapters.map((c,i)=>[c.title,()=>beginStory(i,true)]).concat([back]),'normal','試遊モード');
- albumList=function(){$('albumDetail').hidden=true;$('albumGrid').hidden=false;$('albumGrid').replaceChildren();$('albumCount').textContent=albumTest?'管理者確認・全'+dogChapters.length+'章':'犬スグルの記憶 '+s.storyDone.length+' / '+dogChapters.length;dogChapters.forEach((c,i)=>{let b=document.createElement('button');b.textContent=s.storyDone.includes(i)||albumTest?c.title:'🔒 ？？？';b.disabled=!s.storyDone.includes(i)&&!albumTest;b.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(i,true)};$('albumGrid').append(b)})};
+ albumList=function(){
+  $('albumDetail').hidden=true;
+  const grid=$('albumGrid');
+  grid.hidden=false;grid.replaceChildren();
+  $('albumCount').textContent=albumTest?'管理者確認・全'+dogChapters.length+'章':'犬スグルの記憶 '+s.storyDone.length+' / '+dogChapters.length;
+  const heading=document.createElement('h3');
+  heading.textContent='犬スグルの記憶';heading.style.gridColumn='1 / -1';
+  grid.append(heading);
+  dogChapters.forEach((chapter,i)=>{
+   const entry={id:chapter.id,title:chapter.title,chapter:i,lines:chapter.lines,pose:'suguru_idle',stillId:chapter.id};
+   const visible=s.storyDone.includes(i)||albumTest;
+   const button=document.createElement('button');
+   button.disabled=!visible;
+   const label=document.createElement('div');
+   label.textContent=visible?entry.title:'🔒 ？？？';
+   if(visible){
+    button.append(albumImage(entry));
+    button.onclick=()=>albumDetail(entry);
+   }
+   button.append(label);grid.append(button);
+  });
+ };
  if(suguruTest){
   const panel=$('suguruTestPanel');
   const showPanel=visible=>{panel.hidden=!visible;};
