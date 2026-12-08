@@ -426,18 +426,13 @@ if(mode==='shop'){
  shopCategories(panel,category);
  if(category==='character')suguruProduct(panel);
  if(category==='payment'){
-  for(const [label,title] of [
-   ['創造主の専用セリフ','鴛鴦王国の創造主'],
-   ['伴侶の専用セリフ','王国唯一の伴侶']
-  ]){
+  for(const label of ['創造主の称号を持つ人の専用セリフ解放！','伴侶の称号を持つ人の専用セリフ解放！']){
    const card=document.createElement('article');
    const name=document.createElement('strong');
    name.textContent=label;
-   const description=document.createElement('p');
-   description.textContent='「'+title+'」の称号を持つ方が対象です。';
    const price=document.createElement('p');
    price.textContent='500円（販売予定）';
-   card.append(name,description,price);
+   card.append(name,price);
    panel.append(card);
   }
  }
