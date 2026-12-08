@@ -1613,10 +1613,7 @@ function makeVisualCard(song, locked = false) {
   if (!locked) {
     const art = element("img");
 
-    art.src = song.thumbnail ||
-      "https://i.ytimg.com/vi/" +
-      encodeURIComponent(song.id) +
-      "/hqdefault.jpg";
+    art.src = song.thumbnail || ASSET + "card-purple-front.png";
 
     art.alt = song.title;
     art.loading = "lazy";
@@ -3042,29 +3039,9 @@ makeVisualCard = function(song, locked = false) {
 
     art.style.cssText = "";
 
-    art.src =
-      "https://i.ytimg.com/vi/" +
-      encodeURIComponent(song.id) +
-      "/maxresdefault.jpg";
-
     art.onerror = () => {
       art.onerror = null;
-
-      art.src = song.thumbnail ||
-        "https://i.ytimg.com/vi/" +
-        encodeURIComponent(song.id) +
-        "/hqdefault.jpg";
-    };
-
-    art.onload = () => {
-      if (art.naturalWidth <= 120) {
-        art.onload = null;
-
-        art.src = song.thumbnail ||
-          "https://i.ytimg.com/vi/" +
-          encodeURIComponent(song.id) +
-          "/hqdefault.jpg";
-      }
+      art.src = ASSET + "card-purple-front.png";
     };
   }
 
