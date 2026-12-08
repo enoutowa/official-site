@@ -125,8 +125,20 @@ if(!careResident){
   };
   card.append(button);
  }else{
-  const link=document.createElement('a');link.href=kingdomBase+'/care/play'+location.search;link.textContent='王国に入って遊ぶ';
+  const entryUrl=kingdomBase+'/care/play'+location.search;
+  const entryKey='kingdom-care:entered';
+  const link=document.createElement('a');
+  link.href=entryUrl;
+  link.textContent='王国に入って遊ぶ';
   link.style.color='#ffe39c';card.append(link);
+  if(location.origin===officialOrigin){
+   let hasEntered=false;
+   try{hasEntered=localStorage.getItem(entryKey)==='1';}catch{}
+   if(hasEntered)location.replace(entryUrl);
+   else link.addEventListener('click',()=>{
+    try{localStorage.setItem(entryKey,'1');}catch{}
+   });
+  }
  }
  main.append(card);
 }else{
