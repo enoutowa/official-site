@@ -163,6 +163,31 @@ const albumTest=creatorAccess&&!suguruTest&&careParams.has('storytest');
 const normalCareUrl=kingdomBase+'/care/play'+(dog?'?character=suguru':'');
 const DAY=86400000;const titleTest=!dog&&careParams.has('titletest');let testTitle='';
 const eventTest=!dog&&careParams.has('eventtest');const awayTest=!dog&&careParams.has('awaytest');
+// Copy only legacy saves that started under the current registration.
+function migrateCareRegistration(){
+ const legacy=document.querySelector('meta[name="care-legacy-resident"]')?.content;
+ const registeredAt=Number(document.querySelector('meta[name="care-registered-at"]')?.content);
+ if(!legacy||legacy===careResident||!Number.isSafeInteger(registeredAt)||registeredAt<=0)return;
+ if(suguruTest||albumTest||titleTest||eventTest||awayTest)return;
+ const oldPrefix='kingdom-care:'+legacy;
+ const newPrefix='kingdom-care:'+careResident;
+ try{
+  for(const character of ['towa','suguru']){
+   const oldKey=oldPrefix+':'+character;
+   const newKey=newPrefix+':'+character;
+   if(localStorage.getItem(newKey)!==null)continue;
+   const raw=localStorage.getItem(oldKey);
+   const previous=JSON.parse(raw);
+   if(!Number.isFinite(previous?.started)||previous.started<registeredAt)continue;
+   localStorage.setItem(newKey,raw);
+   for(const suffix of [':room-background',':imported',':pending-crown-action']){
+    const value=localStorage.getItem(oldKey+suffix);
+    if(value!==null&&localStorage.getItem(newKey+suffix)===null)localStorage.setItem(newKey+suffix,value);
+   }
+  }
+ }catch{}
+}
+migrateCareRegistration();
 const careKey='kingdom-care:'+careResident+':'+(dog?'suguru':'towa');
 const tutorialCompletionKey='kingdom-care:'+careResident+':tutorial-complete';
 let tutorialDeferredForShop=false;
@@ -183,12 +208,14 @@ const initial=()=>({food:2,luxuryFood:0,luxuryFeeds:0,feastUntil:0,comfortUntil:
 function save(){s.last=Date.now();try{if(!suguruTest&&!awayTest&&!eventTest&&!titleTest&&!albumTest)localStorage.setItem(careKey,JSON.stringify(s))}catch{}$('money').textContent=wallet.balance===null?'—':wallet.balance.toLocaleString('ja-JP')};function mood(n){s.mood=Math.max(0,Math.min(100,s.mood+n))};function gain(n){s.love+=n;checkEvents()};
 const relockIds=['poor','pets','feeds','invites','late'];
 if(!dog&&!s.stillRulesV1){for(const id of relockIds)delete s.memories[id];s.pending=s.pending.filter(id=>!relockIds.includes(id));s.stillRulesV1=true;s.petTimes=[];s.fullFeeds=[];s.inviteTimes=[];}
+// Old tutorial practice could queue this still without a regular pet command.
+if(!dog&&!s.memories.pet&&!s.petTimes?.length)s.pending=s.pending.filter(id=>id!=='pet');
 function unlock(id,queue=true){if(dog||s.memories[id]||!events[id])return;if(!s.pending.includes(id))s.pending.push(id)}
 function recordStill(id){if(dog||!events[id])return;s.memories[id]??={at:Date.now(),title:events[id][0],line:events[id][1]};s.pending=s.pending.filter(x=>x!==id);save()}
 function recentAction(key,minutes,count){const now=Date.now();s[key]=(s[key]||[]).filter(t=>t<=now&&now-t<=minutes*60000);s[key].push(now);return s[key].length>=count}
 function nightCare(){if(new Date().getHours()<5)unlock('late')}
 function stillPanel(id,next,preview=false){clearTimeout(idleTimer);idleMode='';const p=$('foodPanel');p.hidden=false;p.replaceChildren();const e=albumEntries.find(x=>x.id===id);if(!e){p.hidden=true;next();return}const h=document.createElement('h2');h.textContent=e.title;const img=albumImage(e);img.className='feastStill';img.style.height='auto';const line=document.createElement('p');line.textContent=e.lines[0]||'';const b=document.createElement('button');b.textContent='つづける';b.onclick=()=>{if(!preview)recordStill(id);p.hidden=true;next()};p.append(h,img,line,b)}
-function checkEvents(){if(dog)return;unlock('first');if(s.pets>=1)unlock('pet');if(effectiveLove()>=100)unlock('family');for(const d of [30,100,365])if(Date.now()-s.started>=d*DAY)unlock('day'+d);}
+function checkEvents(){if(dog)return;unlock('first');if(effectiveLove()>=100)unlock('family');for(const d of [30,100,365])if(Date.now()-s.started>=d*DAY)unlock('day'+d);}
 const hunger=()=>{const h=(Date.now()-Math.max(s.lastFed,(s.feastUntil||0)-6*3600000))/3600000;return h>=72?5:h>=48?4:h>=24?3:h>=12?2:h>=6?1:0};const hungerLines=["","おなかすいてきたぁ","ごはんまだぁ？","トワのごはん、わすれてない？","なでなでより、ごはんがいい！！","……スグルぅ、おなかすいたぁ……"];const stage=()=>Math.max(moods.findIndex(v=>s.mood>=v),[0,1,2,3,4,6][hunger()]);const reaction=()=>reactions[stage()];const recent={};function varied(key,items){const history=recent[key]||[];const unique=[...new Set(items)];const a=unique.filter(x=>!history.includes(x));const x=pick(a.length?a:unique.filter(x=>x!==history.at(-1)).length?unique.filter(x=>x!==history.at(-1)):unique);recent[key]=[...history,x].slice(-Math.min(8,Math.max(1,unique.length-1)));return x}function say(i,key){const pool=reaction()[i].split('|');if(stage()<=1&&i===2)pool.push(...tiers[tier()]);return varied(key,pool)}
 function scene(line,opts=[],pose='normal',speaker='猫トワ',paged=false){if(visitActive&&!paged&&Array.from(line).length>38){const chars=Array.from(line),pages=[];while(chars.length>38){let n=38;for(let j=37;j>=18;j--){if('。！？!?、\n'.includes(chars[j])){n=j+1;break}}pages.push(chars.splice(0,n).join(''))}if(chars.length)pages.push(chars.join(''));const show=i=>scene(pages[i],i<pages.length-1?[['つづける',()=>show(i+1)]]:opts,pose,speaker,true);show(0);return;}document.querySelector('main').classList.toggle('visit',visitActive);clearTimeout(idleTimer);idleMode='';save();$('line').textContent=line;$('name').textContent=speaker;if(!dog)setPortrait('char',['arrival','couple'].includes(pose)?pose+'.webp':pose+'.png');$('choices').replaceChildren();for(const [label,fn,disabled] of opts){let b=document.createElement('button');b.textContent=label;b.disabled=!!disabled;b.onclick=fn;$('choices').append(b)}}
 let idleTimer=null,idleMode='',lastIdle=-1;const back=['もどる',()=>home()];
@@ -353,7 +380,7 @@ function play(){if(hunger()>=4){scene('おなかすいて、あそべないぃ',
 
 
 function petLine(k){if(k>=3)return varied("petBad"+k,(catPartnerDialogue()? ["スグルぅ……まださみしい","スグル、そばにいて？"]:[]).concat(petBad[Math.min(5,k-3)],reaction()[3].split("|")));let pool=catPartnerDialogue()?partnerPet:catCreator()?creatorPet:extraPet;return varied("pet"+testTitle,(catPartnerDialogue()||catCreator()?pool:pool.concat(reaction()[3].split("|"))))}
-async function pet(){if(walletBusy)return;if(hunger()>=4){scene('なでなでじゃおなかいっぱいにならないもん！',[['ごはん',feed],back],'hungry');return}const k=stage(),text=(k<3?catTitleReaction('pet'):null)||petLine(k);if(k>=4){scene(text,[['おはなし',talk],['おんがくをきく',music],back],reaction()[0]);return}const result=await careAction('pet');if(!testEconomy&&!result?.applied){scene(walletStatus.textContent,[['もう一回なでる',pet],back],reaction()[0]);return;}mood(10);s.pets++;nightCare();if(recentAction('petTimes',5,10))unlock('pets');gain(2);const reward=result?.delta||0;scene(reward&&k<3&&typeof getTowaTitleDialogue==='function'&&getTowaTitleDialogue(careTitleId(),'pet',effectiveLove()).length?text+'（+'+reward+'クラウン）':reward?varied('petReward',["いっぱいなでてくれたから、おこづかい！", "トワからのプレゼントぉ♡", "なでなでのおれいだよ！", "えへへ、クラウンあげる！", "いつもありがとぉ♡", "これでごはんかってね？", "トワのきもち、うけとって！", "またなでてね？♡"])+ '（+'+reward+'クラウン）':text,[['もう一回なでる',pet],back],k>=3?'sulky':'sweet')}
+async function pet(){if(walletBusy)return;if(hunger()>=4){scene('なでなでじゃおなかいっぱいにならないもん！',[['ごはん',feed],back],'hungry');return}const k=stage(),text=(k<3?catTitleReaction('pet'):null)||petLine(k);if(k>=4){scene(text,[['おはなし',talk],['おんがくをきく',music],back],reaction()[0]);return}const result=await careAction('pet');if(!testEconomy&&!result?.applied){scene(walletStatus.textContent,[['もう一回なでる',pet],back],reaction()[0]);return;}mood(10);s.pets++;unlock('pet');nightCare();if(recentAction('petTimes',5,10))unlock('pets');gain(2);const reward=result?.delta||0;scene(reward&&k<3&&typeof getTowaTitleDialogue==='function'&&getTowaTitleDialogue(careTitleId(),'pet',effectiveLove()).length?text+'（+'+reward+'クラウン）':reward?varied('petReward',["いっぱいなでてくれたから、おこづかい！", "トワからのプレゼントぉ♡", "なでなでのおれいだよ！", "えへへ、クラウンあげる！", "いつもありがとぉ♡", "これでごはんかってね？", "トワのきもち、うけとって！", "またなでてね？♡"])+ '（+'+reward+'クラウン）':text,[['もう一回なでる',pet],back],k>=3?'sulky':'sweet')}
 let lastTopic=null;function legacyTalk(){if(catPartnerDialogue()&&hunger()<3){scene(varied('partnerTalk',["スグルぅ、トワのおはなしきいて？♡", "きょうもかわいいっていって？", "スグルはきょうなにしてたの？", "トワね、ずっとあいたかったの", "おひざでおはなししていい？", "いっしょにおはなみにいきたいな", "スグルのおはなしもききたい！", "トワのことすき？", "きょうもおつかれさまぁ♡", "ねぇねぇ、こっちみて？"]),[['かわいいね',()=>pamperEnd(varied('compliment',["えへへ♡ もっといって？", "スグルにいわれるのがいちばんすき！", "せかいでいちばん？", "ほっぺあつくなっちゃった", "トワもスグルだいすき♡"]))],['おいで',()=>pamperEnd(varied('come',["スグルぅ♡", "おひざにとうちゃく！", "ぎゅーしていい？", "ここからうごかないもん", "えへへ、つかまえた！"]))],back],'sweet');return}if(hunger()>=3){scene('ごはんのおはなしならきく！',[['ごはん',feed],back],'hungry');return}const k=stage();if(k<=2&&maybeVisit('melverl',.10))return;const pool=talkTopics.filter(t=>t[0]===k||(k<=1&&((t[0]===9&&tier()>=2)||(t[0]===10&&tier()>=3))));const candidates=pool.filter(t=>t!==lastTopic);const t=pick(candidates.length?candidates:pool);lastTopic=t;scene(t[1],t[3].map(([label,reply,pose,m,v])=>[label,()=>{mood(m);gain(v);if(label==="私の方が可愛いよ？"&&maybeVisit("suguru",.65))return;scene(reply,[["もっとおはなし",talk],back],pose)}]).concat([back]),t[2])}
 
 function talk(){nightCare();if(!(typeof getTowaTitleDialogue==='function'&&getTowaTitleDialogue(careTitleId(),'talk',effectiveLove()).length)&&s.feastSecret&&hunger()===0&&stage()<=2&&Math.random()<.2){scene(varied("feastSecret",["ごちそうのあじ、まだおぼえてるよ♡","いつかスグルにもごちそうつくりたいなぁ","おいしいものは、だいすきなひととはんぶんこしたいの"]),[back],"sweet");return;}
