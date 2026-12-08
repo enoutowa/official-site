@@ -55,6 +55,9 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 #careTitleEquip{display:grid;gap:6px;max-width:100%;margin:12px 0}
 #careTitleEquip[hidden],#careTitleEquipStatus:empty,#profileStatus:empty{display:none}
 #careTitleChoice{max-width:100%;width:100%;padding:8px;font:inherit;color:#30213f;background:#f5e3ff;border-radius:8px;border:1px solid #d4ae66}
+.care-shop-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:12px 0}
+#foodPanel .care-shop-tabs button{margin:0;padding:8px 2px;overflow-wrap:anywhere;font-size:clamp(11px,3.5cqw,15px)}
+#foodPanel .care-shop-tabs button[aria-pressed="true"]{background:#e9c97d;color:#312038;font-weight:700}
 </style><main><button id="suguruTestOpen" hidden>テスト設定</button>
 <section id="suguruTestPanel" hidden aria-labelledby="suguruTestHeading">
 <div class="test-heading"><h2 id="suguruTestHeading">犬スグルの動作確認</h2><button type="button" id="suguruPanelClose">閉じる</button></div>
@@ -184,11 +187,15 @@ function titleChoice(pool,pose){
 }
 let updateTitleScene=()=>{};
 let walletBusy=false;
+let suguruUnlocked=false;
+let suguruPrice=500;
 let walletRevision=0;
 const walletStatus=$('kingdomWalletStatus');
 const testEconomy=suguruTest||titleTest||eventTest||awayTest||albumTest;
 function showWallet(state){
  wallet={balance:state.balance,food:state.food,luxuryFood:state.luxuryFood};
+ suguruUnlocked=state.suguruUnlocked===true;
+ if(Number.isSafeInteger(state.suguruPrice))suguruPrice=state.suguruPrice;
  const label=wallet.balance===null?'—':wallet.balance.toLocaleString('ja-JP');
  $('money').textContent=label;
  $('profileCoins').textContent='所持クラウン：'+label;
@@ -228,7 +235,7 @@ async function careAction(action){
   return null;
  }
  const entry=priorAction||{action,requestId:crypto.randomUUID()};
- const durable=['buy_food','buy_luxury','invite','feed_food','feed_luxury','pet'].includes(action);
+ const durable=['buy_food','buy_luxury','invite','feed_food','feed_luxury','pet','buy_suguru'].includes(action);
  if(durable){
   try{localStorage.setItem(actionKey,JSON.stringify(entry))}catch{walletStatus.textContent='ブラウザの保存を許可してください。';return null}
   priorAction=entry;
@@ -314,8 +321,48 @@ function scheduleIdle(){clearTimeout(idleTimer);if(!$('album').hidden||!idleMode
 document.addEventListener('visibilitychange',scheduleIdle);document.querySelector('main').addEventListener('pointerdown',()=>{if(idleMode)scheduleIdle()});
 function giveFood(){if(s.food<=0)return false;if(!dog){nightCare();if(hunger()===0){if(recentAction('fullFeeds',10,3))unlock('feeds')}else s.fullFeeds=[];}s.food--;s.feeds++;s.lastFed=Date.now();mood(10);gain(2);return true}
 function normalFeed(){scene('ごはんくれるの？（残り '+s.food+'個）',s.food>0?[['ごはんをあげる',()=>{if(giveFood())scene((varied('feed'+testTitle,catPartnerDialogue()?["スグルのごはん、おいしぃ♡", "あーんしてぇ", "スグルもたべる？", "いっしょにごはんうれしい", "おかわりあるぅ？", "スグルぅ、ごちそうさま♡", "おなかぽんぽん！", "おいしいからにこにこ", "おくちふいてぇ", "つぎもいっしょにたべよ？"]:["おいしぃ♡", "もぐもぐ……♡", "ごちそうさまぁ！", "おなかいっぱい！", "おいしいごはんありがと", "ふふ、おみみまでげんき！", "おかわりはまたこんどね", "しあわせのあじだぁ", "おくちについてない？", "ごはんだいすき！", "スグルにもたべさせたいな", "おなかぽかぽか", "ゆっくりたべるね", "きょうのごはんおいしい！", "ありがと、げんきでたよ"])),[back],'eating')}],back]:[['お店へ',()=>$('shop').click()],back],'hungry')}
-function foodPanel(mode){clearTimeout(idleTimer);idleMode='';const panel=$('foodPanel');panel.hidden=false;panel.replaceChildren();const h=document.createElement('h2');h.textContent=mode==='shop'?'育成のお店':'ごはんをあげる';panel.append(h);
-const balance=document.createElement('p');balance.textContent='👑 '+(wallet.balance??'—')+' クラウン';panel.append(balance);for(const [key,name,img,price,desc] of [['food','いつものごはん','food_normal.png',20,'空腹を6時間解消・機嫌+10'],['luxuryFood','ごちそう','food_luxury.png',100,'空腹を24時間解消・機嫌全回復・好感度3倍']]){const card=document.createElement('article');const pic=document.createElement('img');pic.src=careAsset(img);pic.alt=name;const label=document.createElement('strong');label.textContent=name;const info=document.createElement('p');info.textContent=desc+' ／ 所持 '+(s[key]+wallet[key])+'個';const btn=document.createElement('button');btn.textContent=mode==='shop'?'購入（'+price+'クラウン）':'あげる';btn.disabled=mode==='shop'?((wallet.balance===null||(dog&&wallet.balance<price))&&!priorAction):(s[key]+wallet[key]<=0&&!priorAction);btn.onclick=async()=>{
+function shopCategories(panel,selected){
+ const tabs=document.createElement('div');
+ tabs.className='care-shop-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','商品の種類');
+ for(const [id,label] of [['food','ごはん'],['character','キャラクター'],['costume','衣装']]){
+  const button=document.createElement('button');
+  button.textContent=label;button.setAttribute('aria-pressed',String(id===selected));
+  button.onclick=()=>foodPanel('shop',id);tabs.append(button);
+ }
+ panel.append(tabs);
+}
+function suguruProduct(panel){
+ const card=document.createElement('article');
+ const img=document.createElement('img');
+ img.src=careAsset('suguru_idle.png');img.alt='犬スグル';
+ const title=document.createElement('strong');title.textContent='犬スグル';
+ const note=document.createElement('p');note.setAttribute('role','status');
+ const buy=document.createElement('button');
+ const pending=priorAction?.action==='buy_suguru';
+ buy.textContent=suguruUnlocked?'解放済み':pending?'購入結果を確認':'購入（'+suguruPrice+'クラウン）';
+ buy.disabled=(!pending&&(suguruUnlocked||wallet.balance===null||wallet.balance<suguruPrice))||testEconomy;
+ if(!pending&&!suguruUnlocked&&wallet.balance!==null&&wallet.balance<suguruPrice)note.textContent='クラウンが足りません。';
+ buy.onclick=async()=>{
+  if(walletBusy)return;
+  buy.disabled=true;
+  const result=await careAction('buy_suguru');
+  if(panel.hidden)return;
+  if(!card.isConnected){if(!panel.hidden&&panel.dataset.category==='character')foodPanel('shop','character');return;}
+  foodPanel('shop','character');
+  const message=document.createElement('p');message.setAttribute('role','status');
+  message.textContent=result?.applied?'犬スグルを解放しました。プロフィールの「キャラクター選択」から遊べます。':result?.suguruUnlocked?'犬スグルは解放済みです。':walletStatus.textContent;
+  panel.append(message);
+ };
+ card.append(img,title,buy,note);panel.append(card);
+}
+function foodPanel(mode,category='food'){clearTimeout(idleTimer);idleMode='';const panel=$('foodPanel');panel.hidden=false;panel.dataset.category=mode==='shop'?category:'';panel.replaceChildren();const h=document.createElement('h2');h.textContent=mode==='shop'?'育成のお店':'ごはんをあげる';panel.append(h);
+const balance=document.createElement('p');balance.textContent='👑 '+(wallet.balance??'—')+' クラウン';panel.append(balance);
+if(mode==='shop'){
+ shopCategories(panel,category);
+ if(category==='character')suguruProduct(panel);
+ if(category==='costume'){const empty=document.createElement('p');empty.textContent='販売中の衣装はありません。';panel.append(empty);}
+}
+if(mode!=='shop'||category==='food')for(const [key,name,img,price,desc] of [['food','いつものごはん','food_normal.png',20,'空腹を6時間解消・機嫌+10'],['luxuryFood','ごちそう','food_luxury.png',100,'空腹を24時間解消・機嫌全回復・好感度3倍']]){const card=document.createElement('article');const pic=document.createElement('img');pic.src=careAsset(img);pic.alt=name;const label=document.createElement('strong');label.textContent=name;const info=document.createElement('p');info.textContent=desc+' ／ 所持 '+(s[key]+wallet[key])+'個';const btn=document.createElement('button');btn.textContent=mode==='shop'?'購入（'+price+'クラウン）':'あげる';btn.disabled=mode==='shop'?((wallet.balance===null||(dog&&wallet.balance<price))&&!priorAction):(s[key]+wallet[key]<=0&&!priorAction);btn.onclick=async()=>{
  if(walletBusy)return;
  const kind=key==='food'?'food':'luxury';
  if(mode==='shop'){
@@ -511,7 +558,7 @@ $('tutorialReplay').onclick=()=>{
  replayTutorial=true;replayStep=0;tutorialPage=0;tutorial();
 };
 
-$('characterOpen').onclick=()=>{const panel=$('characterList');panel.hidden=!panel.hidden;panel.replaceChildren();for(const [id,name,img] of [['towa','猫トワ','normal.png'],['suguru','犬スグル','suguru_idle.png']]){const b=document.createElement('button'),pic=document.createElement('img');pic.src=careAsset(img);pic.alt=name;b.append(pic,document.createTextNode(name+((dog?'suguru':'towa')===id?'（育成中）':'')));b.disabled=(dog?'suguru':'towa')===id;b.onclick=()=>{save();const u=new URL(kingdomBase+'/care/play');u.search=location.search;if(id==='suguru')u.searchParams.set('character',id);else u.searchParams.delete('character');location.href=u.href};panel.append(b)}};
+$('characterOpen').onclick=()=>{const panel=$('characterList');panel.hidden=!panel.hidden;panel.replaceChildren();for(const [id,name,img] of [['towa','猫トワ','normal.png'],['suguru','犬スグル','suguru_idle.png']]){const b=document.createElement('button'),pic=document.createElement('img');pic.src=careAsset(img);pic.alt=name;b.append(pic,document.createTextNode(name+((dog?'suguru':'towa')===id?'（育成中）':id==='suguru'&&!suguruUnlocked?'（未解放）':'')));b.disabled=(dog?'suguru':'towa')===id;b.onclick=()=>{if(id==='suguru'&&!suguruUnlocked){$('profilePanel').hidden=true;foodPanel('shop','character');return;}save();const u=new URL(kingdomBase+'/care/play');u.search=location.search;if(id==='suguru')u.searchParams.set('character',id);else u.searchParams.delete('character');location.href=u.href};panel.append(b)}};
 if(!dog)updateTitleScene=()=>{
  if(idleMode==='home'&&!storyActive&&$('profilePanel').hidden&&$('album').hidden&&$('foodPanel').hidden&&$('bgmPanel').hidden ){
   home();
@@ -690,7 +737,7 @@ async function startCare(){
   return;
  }
  if(suguruTest){$('suguruRole').value='normal';$('suguruHours').value='0';$('suguruHunger').value='-1';$('suguruLove').value='0';$('suguruApply').click();$('suguruTestOpen').click();$('suguruLine').click();return;}
-if(!testEconomy)await refreshWallet();if(titleTest){s.tutorialStep=7;home()}else if(eventTest){visitMenu()}else if(awayTest){$('awayControls').hidden=false;$('storyTest').hidden=true;$('awayApply').onclick=applyAwayTest;$('awayExit').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('awaytest');u.searchParams.delete('storytest');location.href=u.href};applyAwayTest()}else if(!testEconomy&&s.tutorialStep<tutorialPages.length)tutorial();else home();}
+if(!testEconomy)await refreshWallet();if(!dog&&!testEconomy&&careParams.get('shop')==='character'){foodPanel('shop','character');return;}if(titleTest){s.tutorialStep=7;home()}else if(eventTest){visitMenu()}else if(awayTest){$('awayControls').hidden=false;$('storyTest').hidden=true;$('awayApply').onclick=applyAwayTest;$('awayExit').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('awaytest');u.searchParams.delete('storytest');location.href=u.href};applyAwayTest()}else if(!testEconomy&&s.tutorialStep<tutorialPages.length)tutorial();else home();}
 void startCare().catch(error=>{
  console.error('育成ゲームの初期化に失敗しました',error);
  $('careStartupStatus').hidden=false;
