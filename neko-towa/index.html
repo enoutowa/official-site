@@ -62,7 +62,7 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 #careTitleEquip{display:grid;gap:6px;max-width:100%;margin:12px 0}
 #careTitleEquip[hidden],#careTitleEquipStatus:empty,#profileStatus:empty{display:none}
 #careTitleChoice{max-width:100%;width:100%;padding:8px;font:inherit;color:#30213f;background:#f5e3ff;border-radius:8px;border:1px solid #d4ae66}
-.care-shop-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:12px 0}
+.care-shop-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0}
 #foodPanel .care-shop-tabs button{margin:0;padding:8px 2px;overflow-wrap:anywhere;font-size:clamp(11px,3.5cqw,15px)}
 #foodPanel .care-shop-tabs button[aria-pressed="true"]{background:#e9c97d;color:#312038;font-weight:700}
 #profilePanel .profile-outfit{display:grid;gap:6px;margin:12px 0;max-width:100%}
@@ -388,10 +388,12 @@ function normalFeed(){scene('ごはんくれるの？（残り '+s.food+'個）'
 function shopCategories(panel,selected){
  const tabs=document.createElement('div');
  tabs.className='care-shop-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','商品の種類');
- for(const [id,label] of [['food','ごはん'],['character','キャラクター'],['costume','衣装']]){
+ for(const [id,label] of [['food','ごはん'],['character','キャラクター'],['costume','衣装'],['payment','課金']]){
   const button=document.createElement('button');
   button.textContent=label;button.setAttribute('aria-pressed',String(id===selected));
-  button.onclick=()=>foodPanel('shop',id);tabs.append(button);
+  button.disabled=id==='payment';
+  if(!button.disabled)button.onclick=()=>foodPanel('shop',id);
+  tabs.append(button);
  }
  panel.append(tabs);
 }
