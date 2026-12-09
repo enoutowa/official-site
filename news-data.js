@@ -1,6 +1,12 @@
 const newsItems = [
 
 {
+  date: "2026.12.09",
+  text: "新曲『他殺』をYouTubeにアップロードしました。",
+  url: "https://youtu.be/RP4yZ-9wuLE?si=4GmIxyjS_P1xqJIi"
+},
+
+{
   date: "2026.12.05",
   text: "新規『MV▶あかいお花とあおいお花』をYouTubeにアップロードしました。",
   url: "https://youtu.be/NunKnfqbOy0?si=nA8BDgFqqzgGsgZe"
