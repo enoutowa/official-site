@@ -2409,7 +2409,7 @@ async function init() {
       const state = await response.json();
       collection=state.collection; owned=state.owned; drawHistory=state.history;
       favorites=Array.isArray(state.favorites)?state.favorites:[]; unlockedTitles=[]; listeningDays=[]; listening={};
-      kingdomReady=true; profileAdmin=state.profileAdmin===true; profileName=state.name; profileTitles=state.profileTitles||[]; profileKey=state.profileKey||null; profileIcon=state.profileIcon||null; profileFrame=state.profileFrame||null; showCrown(state.crown);
+      kingdomReady=true; profileAdmin=state.profileAdmin===true; profileName=state.name; profileTitles=state.profileTitles||[]; purchasedBadges=Array.isArray(state.shopBadges)?state.shopBadges:[]; profileKey=state.profileKey||null; profileIcon=state.profileIcon||null; profileFrame=state.profileFrame||null; showCrown(state.crown);
       gachaPendingKey = "towa-gacha-v64-pending:" + profileKey;
       try {
         const pending = JSON.parse(sessionStorage.getItem(gachaPendingKey));
@@ -3691,7 +3691,8 @@ makeVisualCard = function(song, locked = false) {
 let profileAdmin=false;
 let profileName="ゲスト", profileTitles=[], profileKey=null, profileIcon=null, profileFrame=null;
 let selectedBadge=null;
-function badgeItems(){return [...RANKS.map((r,i)=>({...r,id:"rank:"+i,available:profileAdmin||owned.length>=r.count})),...TITLES.map(t=>({...t,id:"badge:"+t.id,available:profileAdmin||unlockedTitles.includes(t.id)}))];}
+let purchasedBadges=[];
+function badgeItems(){return [...RANKS.map((r,i)=>({...r,id:"rank:"+i,available:profileAdmin||owned.length>=r.count})),...TITLES.map(t=>({...t,id:"badge:"+t.id,available:profileAdmin||unlockedTitles.includes(t.id)})),...purchasedBadges];}
 function badgeStorageKey(){return kingdomMode?(profileKey?"towa-badge:"+profileKey:null):"towa-guest-badge";}
 function readBadge(){try{const key=badgeStorageKey();return key?localStorage.getItem(key):selectedBadge;}catch{return selectedBadge;}}
 function chooseBadge(id){selectedBadge=id;try{const key=badgeStorageKey();if(key)localStorage.setItem(key,id);}catch{}renderResidentDisplay();renderTitles();}
