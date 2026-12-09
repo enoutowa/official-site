@@ -1545,7 +1545,7 @@ async function showSong(song, trigger = null) {
     playerBox.append(element("p","","MV楽曲"));
     if(song.outfitId)playerBox.append(element("p","","衣装解放対象"));
     if(/^[A-Za-z0-9_-]{11}$/.test(song.youtubeId||"")){
-      const link=element("a","","MVを観る");
+      const link=element("a","","YouTubeでMVを観る ↗");
       link.href="https://www.youtube.com/watch?v="+encodeURIComponent(song.youtubeId);
       link.target="_blank";
       link.rel="noopener noreferrer";
@@ -1556,6 +1556,7 @@ async function showSong(song, trigger = null) {
     playerBox.append(element("p","","この楽曲の音源は準備中です。"));
     return;
   }
+  playerBox.append(element("p","listening-help","※ポイント・クラウンは、このページのプレイヤーで楽曲を80％以上聴くと加算されます。"));
   const media=element("audio","music-player");
   media.controls=true;
   media.setAttribute("controlsList", "nodownload");
