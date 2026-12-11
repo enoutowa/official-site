@@ -1,1 +1,3 @@
-Ver.3: 既存jankenの3ファイルを上書き。assetsは維持。garden.webpと各キャラ6枚を使用。手の立ち絵を1.1秒表示後、勝敗差分へ。あいこは手を維持。スチル画像未連携、解放記録は維持。保存キー ouou-janken-demo-v1 は変更なし。本体連携なし。
+Ver.6 / janken フォルダに4ファイルを上書き。assets は維持。
+追加素材: assets/button_rock.png, button_scissors.png, button_paper.png, bgm.mp3
+画像ボタン・専用BGM対応。画像欠落時は文字ボタンに切替。既存の試合・仮報酬・保存キーは維持。BGM設定は別オリジン間で未共有。
