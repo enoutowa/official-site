@@ -70,3 +70,11 @@ body::before{background:#201329 url('../common-assets/page_bg.webp') center top/
 .stage .outcomeRow:has(#resultBanner[hidden]) #result{visibility:hidden}
 .stage .outcomeRow:has(#resultBanner.failed) #result{visibility:visible}
 .outcomeArea{grid-template-rows:minmax(28px,auto);gap:0}
+
+/* Ver.13: stage-wide result, independent of portrait width */
+.stage .outcomeRow{left:0;right:0;top:72%;display:flex;flex-direction:column;align-items:center;gap:0}
+.stage .outcomeRow #resultBanner:not([hidden]):not(.failed){flex:none;width:85%;max-width:none;opacity:.7;animation:resultPop13 .25s ease-out both}
+.stage .outcomeRow #streakBanner:not([hidden]){position:absolute;top:100%;left:20%;width:60%;max-width:none;flex:none;opacity:.7;animation:resultPop13 .25s ease-out both}
+.stage .outcomeRow #resultBanner img,.stage .outcomeRow #streakBanner img{width:100%;height:auto;max-height:none;object-fit:contain}
+@keyframes resultPop13{from{opacity:0;transform:scale(.88)}to{opacity:.7;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.stage .outcomeRow #resultBanner:not([hidden]):not(.failed),.stage .outcomeRow #streakBanner:not([hidden]){animation:none}}
