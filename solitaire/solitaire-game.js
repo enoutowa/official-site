@@ -38,7 +38,22 @@ function progressPlan(){
  if(g.stock.length||g.waste.length){const next=copyState(g);if(next.stock.length){const c=next.stock.pop();next.waste.push({...c,up:true})}else{next.stock=next.waste.reverse().map(c=>({...c,up:false}));next.waste=[]}add(next,node.first||{p:null,q:{k:'stock',i:0}})}
  }if(truncated)result={status:'unknown'};}finally{g=original;planCache={key,result}}return result;
 }
-function checkDead(){const el=$('dead');if(autoRunning||finished){el.hidden=true;return false;}const status=progressPlan().status;const dead=status==='dead', stalled=status==='unknown';el.hidden=!(dead||stalled);if(dead||stalled){$('deadTitle').textContent=dead?'手詰まり：これ以上進める手がありません。':'手詰まりの可能性：進展する手を確認できません。';MiniGame.say('dead',dead?'手詰まりだよ…':'一手戻してみよう？');}return dead||stalled;}
+let deadNoticeRun=-1,deadNoticeStatus=null;
+function dismissDead(){const el=$('dead');if(el.open)el.close();}
+function checkDead(){
+ const el=$('dead');
+ if(deadNoticeRun!==run){dismissDead();deadNoticeRun=run;deadNoticeStatus=null;}
+ if(autoRunning||finished){dismissDead();el.hidden=true;deadNoticeStatus=null;return false;}
+ const status=progressPlan().status,dead=status==='dead',stalled=status==='unknown';
+ if(!dead&&!stalled){dismissDead();el.hidden=true;deadNoticeStatus=null;return false;}
+ el.hidden=false;
+ $('deadHeading').textContent=dead?'♠ 手詰まり ♠':'♠ 手詰まりの可能性 ♠';
+ $('deadTitle').textContent=dead?'これ以上進める手がありません。':'進展する手を確認できませんでした。';
+ $('deadUndo').disabled=!history.length;
+ MiniGame.say('dead',dead?'手詰まりだよ…':'一手戻してみよう？');
+ if(deadNoticeStatus!==status){deadNoticeStatus=status;if(!el.open)el.showModal();}
+ return true;
+}
 function render(msg){$('msg').textContent=msg;$('undo').disabled=!!finished||autoRunning||!history.length;let top=$('top');top.replaceChildren();let st=slot('↻',draw);if(g.stock.length)st.append(card(last(g.stock),null,draw));mark(st,'stock',0);top.append(st);let w=slot('捨札',()=>{});if(g.waste.length){let p={k:'w',i:0,n:g.waste.length-1};w.append(card(last(g.waste),p,()=>pick(p)))}top.append(w,document.createElement('div'));g.f.forEach((a,i)=>{let p={k:'f',i,n:Math.max(0,a.length-1)},e=slot(suits[i],()=>pick(p));if(a.length)e.append(card(last(a),p,()=>pick(p)));mark(e,'f',i);top.append(e)});let cols=$('cols');cols.replaceChildren();g.t.forEach((a,i)=>{let e=document.createElement('div');e.className='pile';let base=slot('K',()=>pick({k:'t',i,n:0}));mark(base,'t',i);e.append(base);let offset=0;a.forEach((c,n)=>{let p={k:'t',i,n},el=card(c,p,()=>pick(p));el.style.top=offset+'px';e.append(el);if(n<a.length-1)offset+=c.up?Math.max(20,Math.min(30,innerWidth/18)):12;if(n===a.length-1)mark(el,'t',i)});e.style.paddingBottom=offset+'px';cols.append(e)});stats();persist();scheduleAuto();if(!checkDead()&&msg&&msg!=='ゲーム開始！'&&!finished)MiniGame.say(msg==='そこは置けないよ'?'worried':'move',msg)}
 function elapsed(){return Math.max(0,Math.floor(((finished||autoAt||pauseStart||awayAt||Date.now())-started-paused)/1000))}function stats(){if(!g)return;let t=elapsed();$("hintButton").textContent=unlocked?`ヒント ${5-hints}/5`:"楽曲でヒント解放";$("hintButton").disabled=!!finished||autoRunning||(unlocked&&hints>=5&&progressPlan().status==='progress');$('stats').textContent=`手数 ${g.moves}　時間 ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}　組札 ${g.f.reduce((s,a)=>s+a.length,0)}/52　山札 ${g.stock.length}`};let autoRunning=false;
 function autoPlan(state){
