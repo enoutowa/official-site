@@ -21,3 +21,16 @@ body{--card-front:url('assets/card_front.webp');--card-back:url('assets/card_bac
 
 /* Keep speech inside the decorative frame. */
 #mg-speech{box-sizing:border-box;padding:10px 16px;min-height:48px;line-height:1.2;overflow-wrap:normal;word-break:normal;}
+
+/* v21: reserve the full legal tableau height, independent of card count. */
+#playboard{container-type:inline-size;}
+#cols.columns{
+  /* At most six face-down cards and thirteen descending face-up cards. */
+  height:calc((100cqw - 30px) / 7 / .69 + 72px + 12 * clamp(20px, 5.555556vw, 30px) + 4px);
+  min-height:0;
+  align-items:start;
+  grid-template-rows:minmax(0,1fr);
+}
+/* Reserve the same status space during normal play and auto completion. */
+#autoStatus{height:20px;line-height:20px;margin:6px 0;}
+#autoStatus[hidden]{display:block;visibility:hidden;}
