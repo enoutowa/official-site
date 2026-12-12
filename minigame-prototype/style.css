@@ -25,3 +25,18 @@ main{gap:6px}.topbar button{width:38px;height:38px}header{padding:3px 0 5px;gap:
 
 /* Ver.6 */
 body{background:#201329}body::before{content:"";position:fixed;inset:0;z-index:-1;background:#201329 url('assets/page_bg.webp?v=6') center/100% 100% no-repeat;pointer-events:none}body{isolation:isolate}main{background:transparent}.topbar button{display:grid;place-items:center;padding:0}.menuLines{display:flex;flex-direction:column;gap:4px;width:17px}.menuLines i{display:block;width:100%;height:2px;background:currentColor;border-radius:2px}#roundLabel{left:0;right:0;text-align:center;z-index:1;top:7px}.chooser{z-index:2} .dialogue{margin-top:-10px;z-index:2;flex-shrink:0}.dialogue b{top:-7px}#resultBanner:not([hidden]):not(.failed){display:block;position:relative;inset:auto;transform:none;width:min(100%,340px);margin:0 auto}#resultBanner img{display:block;width:100%;height:auto;max-height:100px;object-fit:contain}#resultBanner.failed,#resultBanner[hidden]{display:none}main:has(#resultBanner:not([hidden]):not(.failed)) #result{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}main:has(#resultBanner.failed) #result{position:static;width:auto;height:auto;overflow:visible;clip-path:none} @media(max-width:600px){.dialogue{margin-top:-9px}#roundLabel{font-size:15px}.chooser{font-size:10px;padding:2px 4px}.chooser select{padding:4px;max-width:85px}} 
+
+/* Ver.7: stable result area and fixed controls */
+:root{--dock-h:calc( clamp(64px,11dvh,96px) + 48px + env(safe-area-inset-bottom,0px) + 14px)}
+main{padding-bottom:calc(var(--dock-h) + 12px);min-height:100dvh}
+.dialogue{margin-top:-25px!important}
+.outcomeArea{flex:none;display:grid;grid-template-rows:clamp(44px,8dvh,68px) minmax(28px,auto);gap:2px;min-width:0}
+.outcomeRow{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.outcomeRow #resultBanner:not([hidden]):not(.failed),.outcomeRow #streakBanner:not([hidden]){flex:0 1 46%;width:46%;max-width:210px;margin:0;min-width:0}
+.outcomeRow #resultBanner img,.outcomeRow #streakBanner img{width:100%;height:clamp(44px,8dvh,68px);max-height:none;object-fit:contain}
+.outcomeRow #result{margin:0;align-self:center}
+#reward{min-height:28px;height:28px;font-size:12px;line-height:14px;overflow:auto;margin:0}
+.playDock{position:fixed;z-index:8;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1000px);padding:4px 12px calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#201329 18%,#201329);display:grid;gap:4px;grid-template-rows:clamp(64px,11dvh,96px) 44px}
+.playDock .buttons{height:100%;align-items:center;gap:12px}.playDock .buttons button{height:100%;padding:0;flex:0 1 110px}.playDock .buttons button img{height:100%;max-height:100%;width:100%;object-fit:contain}
+.playDock #nextRound{height:44px;min-height:44px;width:100%;padding:4px}.playDock #nextRound[hidden]{display:block;visibility:hidden;pointer-events:none}
+@media(max-width:600px){main{padding-bottom:calc(var(--dock-h) + 12px)}.dialogue{margin-top:-25px!important}}
