@@ -40,3 +40,10 @@ main{padding-bottom:calc(var(--dock-h) + 12px);min-height:100dvh}
 .playDock .buttons{height:100%;align-items:center;gap:12px}.playDock .buttons button{height:100%;padding:0;flex:0 1 110px}.playDock .buttons button img{height:100%;max-height:100%;width:100%;object-fit:contain}
 .playDock #nextRound{height:44px;min-height:44px;width:100%;padding:4px}.playDock #nextRound[hidden]{display:block;visibility:hidden;pointer-events:none}
 @media(max-width:600px){main{padding-bottom:calc(var(--dock-h) + 12px)}.dialogue{margin-top:-25px!important}}
+
+/* Ver.8: shared kingdom decoration; preserve game controls and geometry */
+body::before{background:#201329 url('../common-assets/page_bg.webp') center top/cover no-repeat}
+.ornament{position:relative;width:min(82%,320px);height:24px;margin:0 auto;background:url('../common-assets/ornament_divider.png') center/contain no-repeat;font-size:0}.ornament i{visibility:hidden}
+.kingdomNav a,.kingdomNav button,#bgmPanel button,#commonDialog button,#closeAlbum,#nextRound{background:#49365e url('../common-assets/button_base.png') center/100% 100% no-repeat;color:#fff0d5;border:1px solid #a78b62;text-shadow:0 1px 3px #140b20}.kingdomNav{max-height:calc(100dvh - 80px);overflow:auto}.kingdomNav button:active,#nextRound:active{filter:brightness(1.2)}#commonDialog button:disabled{opacity:.5}
+#album .memory-art{position:relative;aspect-ratio:16/9;padding:0;border:0;overflow:hidden;background:#241b35}#album .memory-art img{display:block;width:100%;height:100%;object-fit:contain;margin:0} .memory-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:url('../common-assets/memory_frame.png') center/100% 100% no-repeat}
+#reward.memory-notice{background:url('../common-assets/memory_unlock.png') center/contain no-repeat;text-shadow:0 1px 3px #140b20;color:#fff0d5}
