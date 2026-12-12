@@ -54,3 +54,19 @@ body::before{background:#201329 url('../common-assets/page_bg.webp') center top/
 .kingdomNav a,.kingdomNav button,#bgmPanel button,#commonDialog button,#closeAlbum,#nextRound{background:transparent url('../common-assets/button_base.png') center/100% 100% no-repeat;border:0;box-shadow:none;color:#fff0d5;text-align:center;text-decoration:none;text-shadow:0 1px 3px #140b20;min-height:44px;padding:9px 16px;border-radius:0}
 .kingdomNav a,.kingdomNav button{display:flex;align-items:center;justify-content:center;width:100%;font-size:13px;line-height:1.2;margin:0;white-space:normal}.kingdomNav a{color:#e4ca8d}
 #commonDialog,#albumDialog,#bgmPanel{background:#10091e;color:#f6edf9;border:1px solid #8e7546;border-radius:16px;box-shadow:none}#commonDialog,#albumDialog{width:min(92vw,540px);max-height:85dvh;overflow:auto;padding:22px 18px}#commonDialog::backdrop,#albumDialog::backdrop{background:#080411b5}#commonDialog h2,#albumDialog h2{text-align:center;color:#f6edf9;font-size:22px;margin:8px 0 22px}#commonDialog select{background:#30243f;color:#f6edf9;border:1px solid #8e7546}#panelClose,#closeAlbum{display:block;margin:22px auto 0!important;min-width:110px}#commonDialog button:disabled{opacity:.5}#panelBody .ruleList{display:grid;gap:14px}.ruleList h3{font-size:15px;color:#d6b16d;margin:0 0 6px}.ruleList p{margin:0!important;padding-left:18px;line-height:1.65}.stillGrid{gap:10px}.stillTile{background:#10091e;border:1px solid #806a42;padding:7px;min-height:85px;display:flex;flex-direction:column;justify-content:center;gap:8px}.stillTile .memory-art{order:-1;width:100%;background:transparent!important}.memory-art-portrait::after{background-size:100% 100%}.stillTile .memory-art-portrait img{object-fit:contain!important}#bgmPanel{padding:14px}#bgmPanel button{margin:4px 0}#nextRound{padding:4px;max-width:300px;justify-self:center}.kingdomNav button:focus-visible,.kingdomNav a:focus-visible,#commonDialog button:focus-visible,#closeAlbum:focus-visible{outline:2px solid #e8cc91;outline-offset:2px}
+
+/* v10: common frame on every album slot, including locked slots */
+#album .stillTile .memory-art{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:100%;padding:0;border:0;background:#140b20!important;overflow:hidden}
+#album .memory-art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:url('../common-assets/memory_frame.png') center/100% 100% no-repeat}
+#album .memory-art img{width:100%;height:100%;object-fit:contain;margin:0;min-height:0}
+.memory-placeholder{color:#a99ab8;font-size:clamp(18px,5vw,28px);letter-spacing:2px}.memory-label{display:block;text-align:center;font-size:13px}
+
+/* v11: result overlay inside stage, no separate banner row */
+.stage .outcomeRow{position:absolute;z-index:5;left:8%;right:8%;top:72%;transform:translateY(-50%);pointer-events:none;gap:4px;min-height:0}
+.stage .outcomeRow #resultBanner:not([hidden]):not(.failed),.stage .outcomeRow #streakBanner:not([hidden]){position:relative;inset:auto;transform:none;flex:0 1 48%;width:48%;max-width:220px;opacity:.7;animation:none}
+.stage .outcomeRow #resultBanner img,.stage .outcomeRow #streakBanner img{height:clamp(40px,7dvh,70px);max-height:none}
+.stage .outcomeRow #result{font-size:14px;text-shadow:0 1px 4px #000,0 0 5px #000}
+.stage .outcomeRow #result:not(:empty){background:#180e25aa;border-radius:8px;padding:3px 8px}
+.stage .outcomeRow:has(#resultBanner[hidden]) #result{visibility:hidden}
+.stage .outcomeRow:has(#resultBanner.failed) #result{visibility:visible}
+.outcomeArea{grid-template-rows:minmax(28px,auto);gap:0}
