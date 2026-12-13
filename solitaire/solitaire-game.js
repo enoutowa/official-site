@@ -3,7 +3,7 @@ const suits=['♠','♥','♣','♦'], ranks=['','A','2','3','4','5','6','7','8'
 function arr(p){return p.k==='t'?g.t[p.i]:p.k==='f'?g.f[p.i]:g.waste}function cards(p){return arr(p).slice(p.n)}function valid(p,q){if(!p||!q||p.k===q.k&&p.i===q.i)return false;let a=cards(p),c=a[0];if(!c||!c.up)return false;if(q.k==='f')return a.length===1&&c.s===q.i&&c.r===g.f[q.i].length+1;if(q.k==='t'){let b=last(g.t[q.i]);return b?b.up&&red(b)!==red(c)&&b.r===c.r+1:c.r===13}return false}function save(){lastTap=null;history.push(clone(g));g.moves++;marked=[]}function move(p,q){resetCycle();if(!autoRunning)save();let a=arr(p);arr(q).push(...a.splice(p.n));if(p.k==='t'&&a.length)last(a).up=true;sel=null;if(g.f.every(x=>x.length===13)){finished=autoAt||Date.now();render('クリア！ おめでとう！');window.MiniGame?.clear(g.moves,elapsed(),hints);showClear()}else {render('');if(!autoRunning&&$('dead').hidden)window.MiniGame?.say(q.k==='f'?'happy':'move')}}
 function tapCard(p,c){if(!sessionActive||awayAt||finished||autoRunning)return;const now=performance.now();const key=`${p.k}:${p.i}:${p.n}:${c.s}:${c.r}`;if(lastTap&&lastTap.key===key&&now-lastTap.time<=550){lastTap=null;const q={k:"f",i:c.s,n:0};if(valid(p,q)){move(p,q);return}pick(p);return}lastTap={key,time:now};if(!sel){sel=p;marked=[];document.querySelectorAll('.selected,.hint').forEach(e=>e.classList.remove('selected','hint'));const el=document.querySelector('[data-card-key="'+key+'"]');if(el)el.classList.add('selected');MiniGame.say('move','移動先を選んでね');return}pick(p)}function pick(p){if(!sessionActive||awayAt||finished||autoRunning)return;marked=[];if(sel&&valid(sel,p)){move(sel,p);return}if(sel&&sel.k===p.k&&sel.i===p.i&&sel.n===p.n){sel=null;render('選択解除');return}let a=arr(p),c=a[p.n];if(c&&c.up){sel=p;render('移動先を選んでね')}else{render('そこは置けないよ');MiniGame.say('worried')}}function draw(){if(!sessionActive||awayAt||finished||autoRunning)return; if(!g.stock.length&&!g.waste.length)return;drawSeen.add(drawKey());save();sel=null;if(g.stock.length){let c=g.stock.pop();c.up=true;g.waste.push(c)}else{g.stock=g.waste.reverse();g.stock.forEach(c=>c.up=false);g.waste=[]}trackDraw();render('')}
 function undo(){lastTap=null;if(!sessionActive||awayAt||finished||autoRunning||!history.length)return;g=history.pop();resetCycle();sel=null;marked=[];finished=0;render('一手戻しました')}
-function hint(){lastTap=null;if(!sessionActive||awayAt||finished||autoRunning)return;if(!unlocked){const current=run;pauseStart=Date.now();MiniGame.unlockHint(()=>{if(run===current){unlocked=true;render("ヒント5回解放！")}});document.querySelector(".mg-dialog").addEventListener("close",()=>{if(run===current&&pauseStart){paused+=Date.now()-pauseStart;pauseStart=0;if(awayAt)awayAt=Date.now();stats();persist()}},{once:true});return}const plan=progressPlan();if(plan.status==='dead'){render('');return}if(!plan.first){render('一手戻してみよう？');return}if(hints>=5)return;const hintKey=drawKey();if(lastHintKey!==hintKey){hints++;lastHintKey=hintKey;}const {p,q}=plan.first;sel=p||null;marked=[q];render(p?'金色の場所へ！':'山札を見てね');if($('dead').hidden)MiniGame.say('surprised');}
+function hint(){lastTap=null;if(!sessionActive||awayAt||finished||autoRunning)return;const plan=progressPlan();if(plan.status!=='progress'){render('');return}if(!unlocked){const current=run;pauseStart=Date.now();MiniGame.unlockHint(()=>{if(run===current){unlocked=true;render("ヒント5回解放！")}});document.querySelector(".mg-dialog").addEventListener("close",()=>{if(run===current&&pauseStart){paused+=Date.now()-pauseStart;pauseStart=0;if(awayAt)awayAt=Date.now();stats();persist()}},{once:true});return}if(!plan.first){render('一手戻してみよう？');return}if(hints>=5)return;const hintKey=drawKey();if(lastHintKey!==hintKey){hints++;lastHintKey=hintKey;}const {p,q}=plan.first;sel=p||null;marked=[q];render(p?'金色の場所へ！':'山札を見てね');if($('dead').hidden)MiniGame.say('surprised',p?.k==='f'?'先へ進むために戻そう':p?'金色の場所へ！':'山札を見てね');}
 
 function slot(label,fn){let e=document.createElement('div');e.className='slot';e.textContent=label;e.onclick=fn;return e}function card(c,p,fn){let e=document.createElement('div');if(p)e.dataset.cardKey=`${p.k}:${p.i}:${p.n}:${c.s}:${c.r}`;e.className='card '+(!c.up?'back':red(c)?'red':'');if(sel&&p&&sel.k===p.k&&sel.i===p.i&&sel.n===p.n)e.classList.add('selected');e.innerHTML=c.up?`<span class="rank">${ranks[c.r]}${suits[c.s]}</span><span class="suit">${suits[c.s]}</span>`:'<span class="suit">♛</span>';if(c.up&&[1,11,12,13].includes(c.r)){e.querySelector('.suit')?.remove();const art=document.createElement('img');art.className='portrait';art.alt='';art.src='assets/card_'+ranks[c.r].toLowerCase()+'.webp';e.append(art)}e.onclick=ev=>{ev.stopPropagation();if(p&&c.up&&(p.k==="t"||p.k==="w"))tapCard(p,c);else{lastTap=null;fn()}};return e}function mark(e,k,i){if(marked.some(p=>p.k===k&&p.i===i))e.classList.add('hint')}
 // Search reversible rearrangements and stock cycles without exposing hidden cards.
@@ -16,27 +16,35 @@ function progressPlan(){
  const hidden=x=>x.t.flat().filter(c=>!c.up).length;
  const outside=x=>x.stock.length+x.waste.length;
  const count=x=>x.f.reduce((n,a)=>n+a.length,0);
- let high=count(g);for(let i=history.length-1;i>=0;i--){const x=history[i];if(hidden(x)!==hidden(g)||outside(x)!==outside(g))break;high=Math.max(high,count(x));}
+ let high=count(g);for(let i=history.length-1;i>=0;i--){const x=history[i];if(hidden(x)!==hidden(g))break;high=Math.max(high,count(x));}
  const key=JSON.stringify([g.t,g.f,g.stock,g.waste,high]);if(planCache?.key===key)return planCache.result;
- const original=g, queue=[{state:g,first:null}], seen=new Set();let head=0;
+ const original=g;
+ function search(allowReturn, budget){
+ const queue=[{state:original,first:null}], seen=new Set();let head=0;g=original;
  const code=c=>String.fromCharCode(65+c.s*13+c.r-1+(c.up?52:0));
  const pile=a=>a.map(code).join('');
  const signature=x=>x.t.map(pile).sort().join('|')+';'+x.f.map(a=>a.length).join(',')+';'+pile(x.stock)+';'+pile(x.waste);
  const baseCount=high;
  const copyState=x=>({t:x.t.map(a=>a.slice()),f:x.f.map(a=>a.slice()),stock:x.stock.slice(),waste:x.waste.slice()});
- const deadline=performance.now()+180;
+ const deadline=performance.now()+budget;
  seen.add(signature(g));let result={status:'dead'}, truncated=false;
  try{while(head<queue.length){if(head>=16000||performance.now()>deadline){result={status:'unknown'};break}const node=queue[head++];g=node.state;
- const ps=[];if(g.waste.length)ps.push({k:'w',i:0,n:g.waste.length-1});g.t.forEach((a,i)=>a.forEach((c,n)=>{if(c.up)ps.push({k:'t',i,n})}));g.f.forEach((a,i)=>{if(a.length)ps.push({k:'f',i,n:a.length-1})});
+ const ps=[];if(g.waste.length)ps.push({k:'w',i:0,n:g.waste.length-1});g.t.forEach((a,i)=>a.forEach((c,n)=>{if(c.up)ps.push({k:'t',i,n})}));g.f.forEach((a,i)=>{if(allowReturn&&a.length)ps.push({k:'f',i,n:a.length-1})});
  const qs=[...g.f.map((_,i)=>({k:'f',i,n:0})),...g.t.map((_,i)=>({k:'t',i,n:0}))];
  const add=(state,first)=>{const k=signature(state);if(!seen.has(k)){if(queue.length>=16000){truncated=true;return;}seen.add(k);queue.push({state,first})}};
  for(const q of qs)for(const p of ps){if(!valid(p,q)||p.k==='t'&&p.n===0&&q.k==='t'&&!g.t[q.i].length)continue;
  const first=node.first||{p,q};const flip=p.k==='t'&&p.n>0&&!g.t[p.i][p.n-1].up;
  const next=copyState(g);const get=z=>z.k==='t'?next.t[z.i]:z.k==='f'?next.f[z.i]:next.waste;get(q).push(...get(p).splice(p.n));
- if(flip||p.k==='w'||count(next)>baseCount){result={status:'progress',first};return result}add(next,first);
+ if(flip||count(next)>baseCount||count(next)===52){result={status:'progress',first};return result}add(next,first);
  }
  if(g.stock.length||g.waste.length){const next=copyState(g);if(next.stock.length){const c=next.stock.pop();next.waste.push({...c,up:true})}else{next.stock=next.waste.reverse().map(c=>({...c,up:false}));next.waste=[]}add(next,node.first||{p:null,q:{k:'stock',i:0}})}
- }if(truncated)result={status:'unknown'};}finally{g=original;planCache={key,result}}return result;
+ }if(truncated)result={status:'unknown'};}finally{g=original;}return result;
+ }
+ // Prefer routes that never pull cards out of the foundation. A return is
+ // suggested only if the full search finds a flip or a new foundation high.
+ let result=search(false,65);
+ if(result.status!=='progress')result=search(true,180);
+ planCache={key,result};return result;
 }
 let deadNoticeRun=-1,deadNoticeStatus=null;
 function dismissDead(){const el=$('dead');if(el.open)el.close();}
