@@ -1,1 +1,145 @@
-window.MiniGame=(()=>{let cfg,state,dialog,audio,content,playing=false,hintPaused=false;const defaults=()=>({bgm:true,volume:50,se:true,seVolume:50,character:'towa',clears:0,best:null,solo:0,points:0,records:[]});const save=()=>{try{localStorage.setItem('mg-preview:'+cfg.id,JSON.stringify(state))}catch{}};function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}function button(text,fn){let b=el('button',text);b.type='button';b.onclick=fn;return b}function note(t){content.append(el('p',t,'mg-note'))}function open(title,fn){content.replaceChildren(el('h2',title));fn();if(!dialog.open)dialog.showModal()}function syncMusic(){if(!playing||hintPaused||document.hidden||!state.bgm){audio?.pause();return;}if(!audio){audio=new Audio(cfg.bgm);audio.loop=true;}audio.volume=state.volume/100;audio.play().catch(()=>{});}function beginMusic(){playing=true;hintPaused=false;syncMusic();}function endMusic(){playing=false;hintPaused=false;audio?.pause();}function music(){open('BGM・効果音設定',()=>{toggle('BGM','bgm',syncMusic);range('BGM音量','volume',()=>{if(audio)audio.volume=state.volume/100});content.append(el('p','選択中：施設専用BGM'));note('獲得楽曲の選択は王国連携後に利用できます。');toggle('SE','se');range('SE音量','seVolume');note('既存ガチャのSE処理は未接続です。');content.append(button('あそびかた',help))})}function toggle(label,key,cb){let l=el('label',label+' '),i=el('input');i.type='checkbox';i.checked=state[key];i.onchange=()=>{state[key]=i.checked;save();cb?.()};l.append(i);content.append(l)}function range(label,key,cb){let l=el('label',label+' '),v=el('span',state[key]+'%'),i=el('input');i.type='range';i.min=0;i.max=100;i.value=state[key];i.oninput=()=>{state[key]=Number(i.value);v.textContent=i.value+'%';save();cb?.()};l.append(v,i);content.append(l)}function help(){open('あそびかた',()=>{let list=el('ul','','mg-help');for(const [title,desc] of [['山札をめくろう','山札は1枚ずつめくります。最後までめくったら、再び山札に戻せます。'],['場札を重ねよう','赤と黒を交互に、数字の大きい順に重ねます。空いた列にはKを置けます。'],['組札にカードを集めよう','同じマークのAからKまでを順番に置きます。移動できるカードはダブルタップでも組札へ送れます。'],['ヒント機能','楽曲視聴でヒントを5回解放できます。現在は試作版の仮テストです。'],['クリア条件','52枚すべてを組札に集めるとクリアです。'],['中断・保存','途中のゲームを保存し、次回続きから遊べます。']]){let li=el('li');li.append(el('strong',title),el('p',desc));list.append(li)}content.append(list)})}function shop(tab='キャラクター'){open('専用商店',()=>{let tabs=el('div','','mg-tabs');for(let t of ['キャラクター','衣装','背景','カード'])tabs.append(button(t,()=>shop(t)));content.append(tabs);if(tab==='キャラクター'){for(let [id,name] of cfg.characters){let item=el('div',name,'mg-item');item.append(el('p',id==='towa'?'初期解放（仮）':'🔒 解放価格未定'));content.append(item)}}else note(tab+'の商品は準備中です。');note('試作版：購入・クラウン消費は行いません。')})}function album(){open('思い出アルバム',()=>{let summary=el('p','解放 0 ／ 未設定','mg-album-summary');content.append(summary);note('正式なスチル解放条件・素材は未設定です。');let grid=el('div','','mg-album-grid');for(let [,name] of cfg.characters){let item=el('div','','mg-album-card'),art=el('div','🔒','memory-art mg-memory-placeholder');item.append(art,el('p',name),el('p','条件未設定','mg-note'));grid.append(item)}content.append(grid)})}function profile(){open('プロフィール',()=>{note('ゲスト・独立試作版／王国アカウント未接続');let l=el('label','一緒に遊ぶキャラクター '),s=el('select');for(let [id,name] of cfg.characters){let o=el('option',name+(id==='towa'?'':id==='suguru'?'（試着）':'（準備中）'));o.value=id;o.disabled=!['towa','suguru'].includes(id);s.append(o)}s.value=state.character;s.onchange=()=>{state.character=s.value;save();say('start')};l.append(s);content.append(l);content.append(el('p','試作クリア回数：'+state.clears),el('p','自力クリア：'+state.solo+' 回'),el('p','仮王国ポイント：'+state.points+' PT'),el('p','最短時間：'+(state.best===null?'—':state.best+'秒')));for(let t of ['称号切り替え','衣装・背景・カード切り替え','残高更新','ログイン・戸籍登録','アカウント切り替え','ログアウト']){let b=button(t,()=>{});b.disabled=true;content.append(b,el('p','王国連携・素材設定後に利用可能','mg-note'))}})}let expressionTimer;function say(event,message){clearTimeout(expressionTimer);const e=document.getElementById('mg-speech'),img=document.querySelector('#companion img');const face=({start:'idle',move:'idle',happy:'happy',worried:'worried',surprised:'surprised',clear:'clear',dead:'worried'})[event]||'idle';if(e)e.textContent=message||({start:'がんばってね！',move:'いい感じ！',happy:'やったね！',worried:'別の場所かな？',surprised:'ここはどうかな？',clear:'おめでとう！',dead:'手詰まりみたい…'})[event]||'ゆっくり楽しんでね。';if(img){const path='assets/'+state.character+'_'+face+'.webp';img.hidden=false;img.onerror=()=>{img.onerror=null;img.src='assets/'+state.character+'_idle.webp?v=9';if(face==='idle'){img.onerror=()=>{img.hidden=true;e.textContent+='（画像未取得）';};}};img.src=path+'?v=9'}if(event!=='dead'&&!['idle','clear'].includes(face))expressionTimer=setTimeout(()=>{if(img)img.src='assets/'+state.character+'_idle.webp?v=9'},1800)}function init(c){cfg=c;state=defaults();try{Object.assign(state,JSON.parse(localStorage.getItem('mg-preview:'+c.id)||'{}'))}catch{};if(!['towa','suguru'].includes(state.character))state.character='towa';let h=document.getElementById('mg-header');h.replaceChildren();let bar=el('div','','mg-topbar'),home=el('a','公式サイトへ戻る');home.href='../';let menu=button('☰',()=>setMenu(nav.hidden));menu.className='mg-menu-toggle';menu.setAttribute('aria-label','メニュー');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','mg-nav');bar.append(menu);let brand=el('div','','mg-brand'),heading=el('h1',c.title);brand.append(el('div','♛ 鴛鴦王国 ♛','mg-caption'),heading);if(c.logo){let img=el('img');img.className='mg-logo';img.alt=c.title;img.hidden=true;img.onload=()=>{img.hidden=false;heading.hidden=true};img.src=c.logo;brand.append(img)}brand.append(el('div','試作版 v22 ｜ ゲスト ｜ クラウン：未接続','mg-caption'));if(c.subtitle)brand.insertBefore(el('div',c.subtitle,'mg-subtitle'),brand.lastChild);brand.append(el('div','','kingdom-divider'));let nav=el('nav','','mg-nav');nav.id='mg-nav';nav.hidden=true;nav.append(home);function setMenu(on){nav.hidden=!on;menu.textContent=on?'×':'☰';menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'メニューを閉じる':'メニューを開く')}for(let [t,url] of [['ガチャへ戻る','../gacha.html'],['育成へ戻る','../care/play']]){let a=el('a',t);a.href=url;a.onclick=()=>setMenu(false);nav.append(a)}for(let [t,f] of [['BGM・SE設定',music],['ランキング',ranking],['商店',shop],['思い出アルバム',album],['プロフィール',profile],['あそびかた',help]])nav.append(button(t,()=>{setMenu(false);f()}));h.append(bar,brand,nav);document.addEventListener('click',e=>{if(!nav.hidden&&!nav.contains(e.target)&&!menu.contains(e.target))setMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){setMenu(false);menu.focus()}});if(c.background){let bg=new Image();bg.onload=()=>{document.body.style.backgroundImage=`url("${c.background}")`};bg.src=c.background}dialog=el('dialog','','mg-dialog');content=el('div');let foot=el('footer');foot.append(button('閉じる',()=>dialog.close()));dialog.append(content,foot);document.body.append(dialog);say('start');document.addEventListener('visibilitychange',syncMusic);window.addEventListener('pagehide',()=>audio?.pause());window.addEventListener('pageshow',syncMusic);}function ranking(){open('ランキング（端末内試作）',()=>{note('全住民ランキングは王国連携後に公開します。');for(const [i,r] of state.records.slice().sort((a,b)=>a.seconds-b.seconds).slice(0,10).entries())content.append(el('p',`${i+1}位　${r.seconds}秒　${r.hints===0?'自力':'ヒント使用'}`));note('自己ベスト：'+(state.best??'—')+' 秒')})}function clear(moves,seconds,hints=0){state.clears++;state.solo+=Number(hints===0);state.points+=10+(hints===0?5:0);state.records.push({moves,seconds,hints});state.records=state.records.slice(-100);state.best=state.best===null?seconds:Math.min(state.best,seconds);save();say('clear')}function unlockHint(done){hintPaused=true;syncMusic();dialog.addEventListener('close',()=>{hintPaused=false;syncMusic();},{once:true});open('楽曲視聴でヒント解放',()=>{note('試作版：実際の楽曲視聴判定は未接続です。下のボタンは動作確認専用です。');content.append(button('視聴達成を仮テスト（5回解放）',()=>{done();dialog.close()}))})}return{init,say,clear,unlockHint,beginMusic,endMusic}})();
+window.MiniGame=(()=>{const liveResident=document.querySelector('meta[name="kingdom-solitaire"]')?.content;
+let ownedSuguru=false;
+function settingsKey(id){
+ return liveResident?'mg-settings:'+id+':'+liveResident:'mg-preview:'+id;
+}
+async function readSolitaireSection(section,options){
+ const response=await fetch('/api/kingdom/solitaire/'+section,options);
+ if(!response.ok)throw new Error('王国の情報を取得できませんでした。');
+ return response.json();
+}
+function showSolitaireShop(){
+ open('専用商店',()=>{
+  const status=el('p','読み込み中…');
+  content.append(status);
+  readSolitaireSection('shop').then(shop=>{
+   if(!status.isConnected)return;
+   ownedSuguru=Boolean(shop.owned);
+   status.textContent='所持クラウン：'+shop.wallet+' C';
+   if(shop.price===null&&!ownedSuguru){note('販売中の商品はありません。');return;}
+   const buy=button(ownedSuguru?'犬スグル：購入済み':'犬スグル：'+shop.price.toLocaleString('ja-JP')+' C',async()=>{
+    if(!confirm(shop.price.toLocaleString('ja-JP')+'クラウンで購入しますか？'))return;
+    buy.disabled=true;
+    try{
+     const updated=await readSolitaireSection('shop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:'suguru'})});
+     if(!updated.owned)throw new Error('購入できませんでした。');
+     ownedSuguru=true;
+     if(status.isConnected)showSolitaireShop();
+    }catch(error){status.textContent=error.message;buy.disabled=false;}
+   });
+   buy.disabled=ownedSuguru||shop.wallet<shop.price;
+   content.append(buy);
+  }).catch(error=>{status.textContent=error.message;});
+ });
+}
+function showSolitaireAlbum(){
+ open('思い出アルバム',()=>{
+  const status=el('p','読み込み中…','mg-album-summary');
+  content.append(status);
+  readSolitaireSection('album').then(items=>{
+   if(!status.isConnected)return;
+   status.textContent=items.length?'解放 '+items.filter(item=>item.qualified).length+' ／ '+items.length:'公開中の思い出はありません。';
+   const grid=el('div','','mg-album-grid');
+   content.append(grid);
+   for(const item of items){
+    const tile=el('div','','mg-album-card');
+    grid.append(tile);
+    if(!item.qualified){tile.append(el('p','🔒 ？？？'));continue;}
+    tile.append(el('p',item.title));
+    if(!/^assets\/memories\/[a-z0-9_-]+\.(?:webp|png)$/i.test(item.image||''))continue;
+    const img=el('img');img.src=item.image;img.alt=item.title;img.loading='lazy';
+    const reveal=button(item.title,()=>open(item.title,()=>{
+     const full=el('img');full.src=item.image;full.alt=item.title;full.style.maxWidth='100%';
+     content.append(full,button('一覧へ戻る',showSolitaireAlbum));
+    }));
+    reveal.replaceChildren(img);
+    tile.append(reveal);
+   }
+  }).catch(error=>{status.textContent=error.message;});
+ });
+}
+let cfg,state,dialog,audio,content,bgmPicker,bgmPreference='',playing=false,hintPaused=false;const defaults=()=>({bgm:true,volume:50,se:true,seVolume:50,character:'towa',clears:0,best:null,solo:0,points:0,records:[]});const save=()=>{try{localStorage.setItem(settingsKey(cfg.id),JSON.stringify(state))}catch{}};function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}function button(text,fn){let b=el('button',text);b.type='button';b.onclick=fn;return b}function note(t){content.append(el('p',t,'mg-note'))}function open(title,fn){content.replaceChildren(el('h2',title));fn();if(!dialog.open)dialog.showModal()}function syncMusic(){if(!playing||hintPaused||document.hidden||!state.bgm){audio?.pause();return;}if(!audio){audio=new Audio();audio.preload='none';audio.loop=true;audio.src=bgmPreference||cfg.bgm;}audio.volume=state.volume/100;audio.play().catch(()=>{});}function beginMusic(){playing=true;hintPaused=false;syncMusic();}function endMusic(){playing=false;hintPaused=false;audio?.pause();}function music(){open('BGM・効果音設定',()=>{toggle('BGM','bgm',syncMusic);range('BGM音量','volume',()=>{if(audio)audio.volume=state.volume/100});if(bgmPicker)content.append(bgmPicker);else{content.append(el('p','選択中：施設専用BGM'));note('獲得楽曲の選択は王国連携後に利用できます。');}toggle('SE','se');range('SE音量','seVolume');note('既存ガチャのSE処理は未接続です。');content.append(button('あそびかた',help))})}function toggle(label,key,cb){let l=el('label',label+' '),i=el('input');i.type='checkbox';i.checked=state[key];i.onchange=()=>{state[key]=i.checked;save();cb?.()};l.append(i);content.append(l)}function range(label,key,cb){let l=el('label',label+' '),v=el('span',state[key]+'%'),i=el('input');i.type='range';i.min=0;i.max=100;i.value=state[key];i.oninput=()=>{state[key]=Number(i.value);v.textContent=i.value+'%';save();cb?.()};l.append(v,i);content.append(l)}function help(){open('あそびかた',()=>{let list=el('ul','','mg-help');for(const [title,desc] of [['山札をめくろう','山札は1枚ずつめくります。最後までめくったら、再び山札に戻せます。'],['場札を重ねよう','赤と黒を交互に、数字の大きい順に重ねます。空いた列にはKを置けます。'],['組札にカードを集めよう','同じマークのAからKまでを順番に置きます。移動できるカードはダブルタップでも組札へ送れます。'],['ヒント機能','楽曲視聴でヒントを5回解放できます。現在は試作版の仮テストです。'],['クリア条件','52枚すべてを組札に集めるとクリアです。'],['中断・保存','途中のゲームを保存し、次回続きから遊べます。']]){let li=el('li');li.append(el('strong',title),el('p',desc));list.append(li)}content.append(list)})}function shop(tab='キャラクター'){if(liveResident){showSolitaireShop();return;}open('専用商店',()=>{let tabs=el('div','','mg-tabs');for(let t of ['キャラクター','衣装','背景','カード'])tabs.append(button(t,()=>shop(t)));content.append(tabs);if(tab==='キャラクター'){for(let [id,name] of cfg.characters){let item=el('div',name,'mg-item');item.append(el('p',id==='towa'?'初期解放（仮）':'🔒 解放価格未定'));content.append(item)}}else note(tab+'の商品は準備中です。');note('試作版：購入・クラウン消費は行いません。')})}function album(){if(liveResident){showSolitaireAlbum();return;}open('思い出アルバム',()=>{let summary=el('p','解放 0 ／ 未設定','mg-album-summary');content.append(summary);note('正式なスチル解放条件・素材は未設定です。');let grid=el('div','','mg-album-grid');for(let [,name] of cfg.characters){let item=el('div','','mg-album-card'),art=el('div','🔒','memory-art mg-memory-placeholder');item.append(art,el('p',name),el('p','条件未設定','mg-note'));grid.append(item)}content.append(grid)})}function profile(){open('プロフィール',()=>{
+ if(document.querySelector('meta[name="kingdom-solitaire"]')){
+  const details=el('p','読み込み中…');
+  const link=el('a','住民証を開く');
+  link.href='/';
+  content.append(details,link);
+  const companion=el('select');
+  companion.setAttribute('aria-label','一緒に遊ぶキャラクター');
+  companion.add(new Option('猫トワ','towa'));
+  companion.add(new Option('犬スグル','suguru'));
+  companion.options[1].disabled=true;
+  companion.onchange=()=>{
+   state.character=companion.value==='suguru'&&ownedSuguru?'suguru':'towa';
+   save();say('start');
+  };
+  content.append(companion);
+  readSolitaireSection('shop').then(shop=>{
+   ownedSuguru=Boolean(shop.owned);
+   companion.options[1].disabled=!ownedSuguru;
+   companion.value=ownedSuguru&&state.character==='suguru'?'suguru':'towa';
+  }).catch(()=>{});
+  fetch('/api/kingdom/solitaire/profile',{cache:'no-store'}).then(response=>{
+   if(!response.ok)throw new Error();
+   return response.json();
+  }).then(data=>{
+   details.textContent=data.name+' ／ '+data.wallet+' C ／ クリア '+data.clears+'回 ／ 自力 '+data.solo+'回';
+  }).catch(()=>{details.textContent='住民情報を取得できませんでした。';});
+  return;
+ }
+ note('ゲスト・独立試作版／王国アカウント未接続');let l=el('label','一緒に遊ぶキャラクター '),s=el('select');for(let [id,name] of cfg.characters){let o=el('option',name+(id==='towa'?'':id==='suguru'?'（試着）':'（準備中）'));o.value=id;o.disabled=!['towa','suguru'].includes(id);s.append(o)}s.value=state.character;s.onchange=()=>{state.character=s.value;save();say('start')};l.append(s);content.append(l);content.append(el('p','試作クリア回数：'+state.clears),el('p','自力クリア：'+state.solo+' 回'),el('p','仮王国ポイント：'+state.points+' PT'),el('p','最短時間：'+(state.best===null?'—':state.best+'秒')));for(let t of ['称号切り替え','衣装・背景・カード切り替え','残高更新','ログイン・戸籍登録','アカウント切り替え','ログアウト']){let b=button(t,()=>{});b.disabled=true;content.append(b,el('p','王国連携・素材設定後に利用可能','mg-note'))}})}let expressionTimer;function say(event,message){clearTimeout(expressionTimer);const e=document.getElementById('mg-speech'),img=document.querySelector('#companion img');const face=({start:'idle',move:'idle',happy:'happy',worried:'worried',surprised:'surprised',clear:'clear',dead:'worried'})[event]||'idle';if(e)e.textContent=message||({start:'がんばってね！',move:'いい感じ！',happy:'やったね！',worried:'別の場所かな？',surprised:'ここはどうかな？',clear:'おめでとう！',dead:'手詰まりみたい…'})[event]||'ゆっくり楽しんでね。';if(img){const path='assets/'+state.character+'_'+face+'.webp';img.hidden=false;img.onerror=()=>{img.onerror=null;img.src='assets/'+state.character+'_idle.webp?v=9';if(face==='idle'){img.onerror=()=>{img.hidden=true;e.textContent+='（画像未取得）';};}};img.src=path+'?v=9'}if(event!=='dead'&&!['idle','clear'].includes(face))expressionTimer=setTimeout(()=>{if(img)img.src='assets/'+state.character+'_idle.webp?v=9'},1800)}function init(c){cfg=c;state=defaults();
+ if(document.querySelector('meta[name="kingdom-solitaire"]')&&typeof mountKingdomBgmPicker==='function'){
+  bgmPicker=mountKingdomBgmPicker(null,null,'solitaire',id=>{
+   const source=id?'/music-media/'+encodeURIComponent(id)+'/audio':'';
+   if(source===bgmPreference)return;
+   bgmPreference=source;
+   if(audio){audio.src=bgmPreference||cfg.bgm;syncMusic();}
+  });
+ }try{Object.assign(state,JSON.parse(localStorage.getItem(settingsKey(c.id))||'{}'))}catch{};if(!['towa','suguru'].includes(state.character))state.character='towa';
+ if(liveResident){
+  const preferred=state.character;
+  state.character='towa';
+  readSolitaireSection('shop').then(shop=>{
+   ownedSuguru=Boolean(shop.owned);
+   if(ownedSuguru&&preferred==='suguru'){state.character='suguru';say('start');}
+  }).catch(()=>{});
+ }
+let h=document.getElementById('mg-header');h.replaceChildren();let bar=el('div','','mg-topbar'),home=el('a','公式サイトへ戻る');home.href='../';let menu=button('☰',()=>setMenu(nav.hidden));menu.className='mg-menu-toggle';menu.setAttribute('aria-label','メニュー');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','mg-nav');bar.append(menu);let brand=el('div','','mg-brand'),heading=el('h1',c.title);brand.append(el('div','♛ 鴛鴦王国 ♛','mg-caption'),heading);if(c.logo){let img=el('img');img.className='mg-logo';img.alt=c.title;img.hidden=true;img.onload=()=>{img.hidden=false;heading.hidden=true};img.src=c.logo;brand.append(img)}brand.append(el('div','試作版 v22 ｜ ゲスト ｜ クラウン：未接続','mg-caption'));if(c.subtitle)brand.insertBefore(el('div',c.subtitle,'mg-subtitle'),brand.lastChild);brand.append(el('div','','kingdom-divider'));let nav=el('nav','','mg-nav');nav.id='mg-nav';nav.hidden=true;nav.append(home);function setMenu(on){nav.hidden=!on;menu.textContent=on?'×':'☰';menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'メニューを閉じる':'メニューを開く')}for(let [t,url] of [['ガチャへ戻る','../gacha.html'],['育成へ戻る','../care/play']]){let a=el('a',t);a.href=url;a.onclick=()=>setMenu(false);nav.append(a)}for(let [t,f] of [['BGM・SE設定',music],['ランキング',ranking],['商店',shop],['思い出アルバム',album],['プロフィール',profile],['あそびかた',help]])nav.append(button(t,()=>{setMenu(false);f()}));h.append(bar,brand,nav);document.addEventListener('click',e=>{if(!nav.hidden&&!nav.contains(e.target)&&!menu.contains(e.target))setMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){setMenu(false);menu.focus()}});if(c.background){let bg=new Image();bg.onload=()=>{document.body.style.backgroundImage=`url("${c.background}")`};bg.src=c.background}dialog=el('dialog','','mg-dialog');content=el('div');let foot=el('footer');foot.append(button('閉じる',()=>dialog.close()));dialog.append(content,foot);document.body.append(dialog);say('start');document.addEventListener('visibilitychange',syncMusic);window.addEventListener('pagehide',()=>audio?.pause());window.addEventListener('pageshow',syncMusic);}function ranking(){
+ if(document.querySelector('meta[name="kingdom-solitaire"]')){
+  open('ランキング',()=>{
+   const result=el('div');
+   async function show(period){
+    const token=Symbol();
+    result.loadToken=token;
+    result.textContent='読み込み中…';
+    try{
+     const response=await fetch('/api/kingdom/solitaire/ranking?period='+period,{cache:'no-store'});
+     if(!response.ok)throw new Error();
+     const rows=await response.json();
+     if(result.loadToken!==token)return;
+     result.replaceChildren(...rows.map(row=>el('p',row.rank+'位　'+row.name+' ／ '+(row.active_ms/1000).toFixed(3)+'秒')));
+     if(!rows.length)result.textContent='記録はまだありません。';
+    }catch{if(result.loadToken===token)result.textContent='ランキングを取得できませんでした。';}
+   }
+   content.append(button('月間',()=>show('month')),button('歴代',()=>show('all')),result);
+   void show('month');
+  });
+  return;
+ }
+ open('ランキング（端末内試作）',()=>{note('全住民ランキングは王国連携後に公開します。');for(const [i,r] of state.records.slice().sort((a,b)=>a.seconds-b.seconds).slice(0,10).entries())content.append(el('p',`${i+1}位　${r.seconds}秒　${r.hints===0?'自力':'ヒント使用'}`));note('自己ベスト：'+(state.best??'—')+' 秒')})}function clear(moves,seconds,hints=0){state.clears++;state.solo+=Number(hints===0);state.points+=10+(hints===0?5:0);state.records.push({moves,seconds,hints});state.records=state.records.slice(-100);state.best=state.best===null?seconds:Math.min(state.best,seconds);save();say('clear')}function unlockHint(done){hintPaused=true;syncMusic();dialog.addEventListener('close',()=>{hintPaused=false;syncMusic();},{once:true});open('楽曲視聴でヒント解放',()=>{
+ if(document.querySelector('meta[name="kingdom-solitaire"]')){
+  note('本日、ガチャで楽曲を80％聴くと、このゲームのヒントを5回解放できます。');
+  const link=el('a','トワガチャで曲を聴く');
+  link.href='/gacha.html';link.target='_blank';link.rel='noopener';
+  const status=el('p','');
+  status.setAttribute('role','status');
+  const check=button('視聴を確認する',async()=>{
+   check.disabled=true;
+   try{await unlockKingdomSolitaireHint();done();dialog.close();}
+   catch{status.textContent='視聴達成をまだ確認できません。80％まで聴いてからもう一度お試しください。';}
+   finally{check.disabled=false;}
+  });
+  content.append(link,check,status);
+  return;
+ }
+ note('試作版：実際の楽曲視聴判定は未接続です。下のボタンは動作確認専用です。');content.append(button('視聴達成を仮テスト（5回解放）',()=>{done();dialog.close()}))})}return{init,say,clear,unlockHint,beginMusic,endMusic}})();

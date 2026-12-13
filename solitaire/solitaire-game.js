@@ -1,9 +1,94 @@
+const kingdomSolitaire=Boolean(document.querySelector('meta[name="kingdom-solitaire"]'));
+let kingdomRun=null, kingdomBusy=false, kingdomSubmitting=false;
 
-const suits=['♠','♥','♣','♦'], ranks=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];let hints=0,unlocked=false,paused=0,pauseStart=0,run=0;let g,history=[],sel=null,marked=[],started=0,finished=0,lastTap=null;const $=id=>document.getElementById(id);const red=c=>c.s%2===1;const last=a=>a[a.length-1];const clone=x=>JSON.parse(JSON.stringify(x));function start(){lastHintKey=null;resetCycle();resetEffects();MiniGame.beginMusic();sessionActive=true;autoRunning=false;run++;hints=0;unlocked=false;paused=0;pauseStart=0;lastTap=null;let d=suits.flatMap((_,s)=>Array.from({length:13},(_,i)=>({s,r:i+1,up:false})));for(let i=d.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}g={stock:d,waste:[],f:[[],[],[],[]],t:Array.from({length:7},()=>[]),moves:0};for(let i=0;i<7;i++){for(let j=0;j<=i;j++)g.t[i].push(d.pop());last(g.t[i]).up=true}history=[];sel=null;marked=[];started=Date.now();finished=0;render('ゲーム開始！');if($('dead').hidden)window.MiniGame?.say('start')}
-function arr(p){return p.k==='t'?g.t[p.i]:p.k==='f'?g.f[p.i]:g.waste}function cards(p){return arr(p).slice(p.n)}function valid(p,q){if(!p||!q||p.k===q.k&&p.i===q.i)return false;let a=cards(p),c=a[0];if(!c||!c.up)return false;if(q.k==='f')return a.length===1&&c.s===q.i&&c.r===g.f[q.i].length+1;if(q.k==='t'){let b=last(g.t[q.i]);return b?b.up&&red(b)!==red(c)&&b.r===c.r+1:c.r===13}return false}function save(){lastTap=null;history.push(clone(g));g.moves++;marked=[]}function move(p,q){resetCycle();if(!autoRunning)save();let a=arr(p);arr(q).push(...a.splice(p.n));if(p.k==='t'&&a.length)last(a).up=true;sel=null;if(g.f.every(x=>x.length===13)){finished=autoAt||Date.now();render('クリア！ おめでとう！');window.MiniGame?.clear(g.moves,elapsed(),hints);showClear()}else {render('');if(!autoRunning&&$('dead').hidden)window.MiniGame?.say(q.k==='f'?'happy':'move')}}
-function tapCard(p,c){if(!sessionActive||awayAt||finished||autoRunning)return;const now=performance.now();const key=`${p.k}:${p.i}:${p.n}:${c.s}:${c.r}`;if(lastTap&&lastTap.key===key&&now-lastTap.time<=550){lastTap=null;const q={k:"f",i:c.s,n:0};if(valid(p,q)){move(p,q);return}pick(p);return}lastTap={key,time:now};if(!sel){sel=p;marked=[];document.querySelectorAll('.selected,.hint').forEach(e=>e.classList.remove('selected','hint'));const el=document.querySelector('[data-card-key="'+key+'"]');if(el)el.classList.add('selected');MiniGame.say('move','移動先を選んでね');return}pick(p)}function pick(p){if(!sessionActive||awayAt||finished||autoRunning)return;marked=[];if(sel&&valid(sel,p)){move(sel,p);return}if(sel&&sel.k===p.k&&sel.i===p.i&&sel.n===p.n){sel=null;render('選択解除');return}let a=arr(p),c=a[p.n];if(c&&c.up){sel=p;render('移動先を選んでね')}else{render('そこは置けないよ');MiniGame.say('worried')}}function draw(){if(!sessionActive||awayAt||finished||autoRunning)return; if(!g.stock.length&&!g.waste.length)return;drawSeen.add(drawKey());save();sel=null;if(g.stock.length){let c=g.stock.pop();c.up=true;g.waste.push(c)}else{g.stock=g.waste.reverse();g.stock.forEach(c=>c.up=false);g.waste=[]}trackDraw();render('')}
-function undo(){lastTap=null;if(!sessionActive||awayAt||finished||autoRunning||!history.length)return;g=history.pop();resetCycle();sel=null;marked=[];finished=0;render('一手戻しました')}
-function hint(){lastTap=null;if(!sessionActive||awayAt||finished||autoRunning)return;const plan=progressPlan();if(plan.status!=='progress'){render('');return}if(!unlocked){const current=run;pauseStart=Date.now();MiniGame.unlockHint(()=>{if(run===current){unlocked=true;render("ヒント5回解放！")}});document.querySelector(".mg-dialog").addEventListener("close",()=>{if(run===current&&pauseStart){paused+=Date.now()-pauseStart;pauseStart=0;if(awayAt)awayAt=Date.now();stats();persist()}},{once:true});return}if(!plan.first){render('一手戻してみよう？');return}if(hints>=5)return;const hintKey=drawKey();if(lastHintKey!==hintKey){hints++;lastHintKey=hintKey;}const {p,q}=plan.first;sel=p||null;marked=[q];render(p?'金色の場所へ！':'山札を見てね');if($('dead').hidden)MiniGame.say('surprised',p?.k==='f'?'先へ進むために戻そう':p?'金色の場所へ！':'山札を見てね');}
+async function solitaireRequest(action, data, keepalive=false){
+ const response=await fetch('/api/kingdom/solitaire/'+action,{
+  method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive
+ });
+ if(!response.ok)throw new Error('王国との通信に失敗しました。');
+ return response.json();
+}
+
+async function unlockKingdomSolitaireHint(){
+ if(!kingdomRun||finished)throw new Error('対象のゲームが見つかりません。');
+ await solitaireRequest('hint-unlock',{id:kingdomRun.id});
+}
+
+let clockUpdates=Promise.resolve();
+function updateSolitaireClock(paused){
+ if(!kingdomRun||finished)return Promise.resolve();
+ const id=kingdomRun.id;
+ clockUpdates=clockUpdates.catch(()=>{}).then(()=>solitaireRequest('clock',{id,paused},true));
+ return clockUpdates;
+}
+
+function recordSolitaireAction(action){
+ if(kingdomRun)kingdomRun.actions.push(action);
+}
+
+async function submitSolitaireResult(){
+ if(!finished||!kingdomRun||kingdomSubmitting||kingdomRun.settled)return;
+ kingdomSubmitting=true;
+ const result=document.getElementById('clearStats');
+ const base=result.textContent.split(' ／ 報酬')[0];
+ try{
+  await clockUpdates;
+  const receipt=await solitaireRequest('finish',{id:kingdomRun.id,actions:kingdomRun.actions});
+  kingdomRun.settled=true;
+  result.textContent=base+' ／ 報酬 '+receipt.crowns+' C・'+receipt.points+' 王国PT';
+  persist();
+ }catch{
+  result.textContent=base+' ／ 報酬の受け取りに失敗しました。';
+  const panel=document.querySelector('.clear-panel');
+  let retry=document.getElementById('retrySolitaireReward');
+  if(!retry){
+   retry=document.createElement('button');
+   retry.id='retrySolitaireReward';
+   retry.textContent='報酬の受け取りを再試行';
+   panel.append(retry);
+  }
+  retry.onclick=async()=>{retry.remove();await submitSolitaireResult();};
+ }finally{kingdomSubmitting=false;}
+}
+
+const suits=['♠','♥','♣','♦'], ranks=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];let hints=0,unlocked=false,paused=0,pauseStart=0,run=0;let g,history=[],sel=null,marked=[],started=0,finished=0,lastTap=null;const $=id=>document.getElementById(id);const red=c=>c.s%2===1;const last=a=>a[a.length-1];const clone=x=>JSON.parse(JSON.stringify(x));async function start(){
+ if(kingdomBusy)return;
+ let serverDeck=null;
+ if(kingdomSolitaire){
+  if(finished&&kingdomRun&&!kingdomRun.settled){await submitSolitaireResult();if(!kingdomRun.settled)return;}
+  kingdomBusy=true;
+  const id=crypto.randomUUID();
+  try{
+   const reply=await solitaireRequest('start',{id});
+   serverDeck=reply.deck;
+   kingdomRun={id:reply.id,actions:[]};
+  }catch(error){
+   if(!resumeDialog.open)choose('entry');
+   $('resumeInfo').textContent=error.message;
+   return;
+  }finally{kingdomBusy=false;}
+ }
+ lastHintKey=null;resetCycle();resetEffects();MiniGame.beginMusic();sessionActive=true;autoRunning=false;run++;hints=0;unlocked=false;paused=0;pauseStart=0;lastTap=null;let d=serverDeck
+ ?serverDeck.map(card=>({s:Math.floor(card/13),r:card%13+1,up:false}))
+ :suits.flatMap((_,s)=>Array.from({length:13},(_,i)=>({s,r:i+1,up:false})));
+ if(!serverDeck)for(let i=d.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}g={stock:d,waste:[],f:[[],[],[],[]],t:Array.from({length:7},()=>[]),moves:0};for(let i=0;i<7;i++){for(let j=0;j<=i;j++)g.t[i].push(d.pop());last(g.t[i]).up=true}history=[];sel=null;marked=[];started=Date.now();finished=0;render('ゲーム開始！');if($('dead').hidden)window.MiniGame?.say('start')}
+function arr(p){return p.k==='t'?g.t[p.i]:p.k==='f'?g.f[p.i]:g.waste}function cards(p){return arr(p).slice(p.n)}function valid(p,q){if(!p||!q||p.k===q.k&&p.i===q.i)return false;let a=cards(p),c=a[0];if(!c||!c.up)return false;if(q.k==='f')return a.length===1&&c.s===q.i&&c.r===g.f[q.i].length+1;if(q.k==='t'){let b=last(g.t[q.i]);return b?b.up&&red(b)!==red(c)&&b.r===c.r+1:c.r===13}return false}function save(){lastTap=null;history.push(clone(g));g.moves++;marked=[]}function move(p,q){recordSolitaireAction({type:"move",from:{...p},to:{...q}});resetCycle();if(!autoRunning)save();let a=arr(p);arr(q).push(...a.splice(p.n));if(p.k==='t'&&a.length)last(a).up=true;sel=null;if(g.f.every(x=>x.length===13)){finished=autoAt||Date.now();render('クリア！ おめでとう！');if(!kingdomRun)window.MiniGame?.clear(g.moves,elapsed(),hints);
+ else window.MiniGame?.say('clear');
+ showClear();
+ if(kingdomRun){persist();void submitSolitaireResult()}}else {render('');if(!autoRunning&&$('dead').hidden)window.MiniGame?.say(q.k==='f'?'happy':'move')}}
+function tapCard(p,c){if(kingdomBusy)return;if(!sessionActive||awayAt||finished||autoRunning)return;const now=performance.now();const key=`${p.k}:${p.i}:${p.n}:${c.s}:${c.r}`;if(lastTap&&lastTap.key===key&&now-lastTap.time<=550){lastTap=null;const q={k:"f",i:c.s,n:0};if(valid(p,q)){move(p,q);return}pick(p);return}lastTap={key,time:now};if(!sel){sel=p;marked=[];document.querySelectorAll('.selected,.hint').forEach(e=>e.classList.remove('selected','hint'));const el=document.querySelector('[data-card-key="'+key+'"]');if(el)el.classList.add('selected');MiniGame.say('move','移動先を選んでね');return}pick(p)}function pick(p){if(kingdomBusy)return;if(!sessionActive||awayAt||finished||autoRunning)return;marked=[];if(sel&&valid(sel,p)){move(sel,p);return}if(sel&&sel.k===p.k&&sel.i===p.i&&sel.n===p.n){sel=null;render('選択解除');return}let a=arr(p),c=a[p.n];if(c&&c.up){sel=p;render('移動先を選んでね')}else{render('そこは置けないよ');MiniGame.say('worried')}}function draw(){if(kingdomBusy)return;if(!sessionActive||awayAt||finished||autoRunning)return; if(!g.stock.length&&!g.waste.length)return;drawSeen.add(drawKey());recordSolitaireAction({type:"draw"});save();sel=null;if(g.stock.length){let c=g.stock.pop();c.up=true;g.waste.push(c)}else{g.stock=g.waste.reverse();g.stock.forEach(c=>c.up=false);g.waste=[]}trackDraw();render('')}
+function undo(){if(kingdomBusy)return;lastTap=null;if(!sessionActive||awayAt||finished||autoRunning||!history.length)return;recordSolitaireAction({type:'undo'});g=history.pop();resetCycle();sel=null;marked=[];finished=0;render('一手戻しました')}
+async function hint(){if(kingdomBusy)return;lastTap=null;if(!sessionActive||awayAt||finished||autoRunning)return;const plan=progressPlan();if(plan.status!=='progress'){render('');return}if(!unlocked){const current=run;pauseStart=Date.now();void updateSolitaireClock(true).catch(()=>{});MiniGame.unlockHint(()=>{if(run===current){unlocked=true;render("ヒント5回解放！")}});document.querySelector(".mg-dialog").addEventListener("close",()=>{if(run===current&&pauseStart){paused+=Date.now()-pauseStart;pauseStart=0;if(awayAt)awayAt=Date.now();else void updateSolitaireClock(false).catch(()=>{});stats();persist()}},{once:true});return}if(!plan.first){render('一手戻してみよう？');return}if(hints>=5)return;const hintKey=drawKey();if(lastHintKey!==hintKey){
+ if(kingdomRun&&!kingdomRun.hintMarked){
+  kingdomBusy=true;
+  const current=run;
+  try{await solitaireRequest('hint',{id:kingdomRun.id});kingdomRun.hintMarked=true;}
+  catch(error){render(error.message);return;}
+  finally{kingdomBusy=false;}
+  if(current!==run||finished||awayAt)return;
+ }
+ hints++;lastHintKey=hintKey;
+}const {p,q}=plan.first;sel=p||null;marked=[q];render(p?'金色の場所へ！':'山札を見てね');if($('dead').hidden)MiniGame.say('surprised',p?.k==='f'?'先へ進むために戻そう':p?'金色の場所へ！':'山札を見てね');}
 
 function slot(label,fn){let e=document.createElement('div');e.className='slot';e.textContent=label;e.onclick=fn;return e}function card(c,p,fn){let e=document.createElement('div');if(p)e.dataset.cardKey=`${p.k}:${p.i}:${p.n}:${c.s}:${c.r}`;e.className='card '+(!c.up?'back':red(c)?'red':'');if(sel&&p&&sel.k===p.k&&sel.i===p.i&&sel.n===p.n)e.classList.add('selected');e.innerHTML=c.up?`<span class="rank">${ranks[c.r]}${suits[c.s]}</span><span class="suit">${suits[c.s]}</span>`:'<span class="suit">♛</span>';if(c.up&&[1,11,12,13].includes(c.r)){e.querySelector('.suit')?.remove();const art=document.createElement('img');art.className='portrait';art.alt='';art.src='assets/card_'+ranks[c.r].toLowerCase()+'.webp';e.append(art)}e.onclick=ev=>{ev.stopPropagation();if(p&&c.up&&(p.k==="t"||p.k==="w"))tapCard(p,c);else{lastTap=null;fn()}};return e}function mark(e,k,i){if(marked.some(p=>p.k===k&&p.i===i))e.classList.add('hint')}
 // Search reversible rearrangements and stock cycles without exposing hidden cards.
@@ -86,21 +171,27 @@ async function fly(p,q){const c=cards(p)[0];const source=document.querySelector(
 function scheduleAuto(){
  if(!sessionActive||awayAt||finished||autoRunning)return;
  const steps=autoPlan(g);if(!steps?.length)return;
- autoRunning=true;autoAt=Date.now();sel=null;marked=[];const token=run;
+ autoRunning=true;autoAt=Date.now();void updateSolitaireClock(true).catch(()=>{});sel=null;marked=[];const token=run;
  $('autoStatus').hidden=false;$('undo').disabled=true;stats();persist();MiniGame.say('happy','あとは任せて！');
- let i=0;async function tick(){if(token!==run||!autoRunning)return;if(document.hidden||!sessionActive||awayAt){setTimeout(tick,150);return;}const step=steps[i];if(!step){autoRunning=false;return}if(step.draw){if(g.stock.length){const c=g.stock.pop();c.up=true;g.waste.push(c)}else{g.stock=g.waste.reverse();g.stock.forEach(c=>c.up=false);g.waste=[]}render('');i++;setTimeout(tick,90);return;}if(!valid(step.p,step.q)){autoRunning=false;paused+=Date.now()-autoAt;autoAt=0;$('autoStatus').hidden=true;render('');return;}await fly(step.p,step.q);if(token!==run||!autoRunning)return;if(document.hidden||awayAt){setTimeout(tick,150);return;}move(step.p,step.q);i++;$('top').children[step.q.i+3]?.classList.add('auto-glow');if(finished){autoRunning=false;return;}setTimeout(tick,30);}setTimeout(tick,350);
+ let i=0;async function tick(){if(token!==run||!autoRunning)return;if(document.hidden||!sessionActive||awayAt){setTimeout(tick,150);return;}const step=steps[i];if(!step){autoRunning=false;return}if(step.draw){recordSolitaireAction({type:"draw"});if(g.stock.length){const c=g.stock.pop();c.up=true;g.waste.push(c)}else{g.stock=g.waste.reverse();g.stock.forEach(c=>c.up=false);g.waste=[]}render('');i++;setTimeout(tick,90);return;}if(!valid(step.p,step.q)){autoRunning=false;paused+=Date.now()-autoAt;autoAt=0;void updateSolitaireClock(false).catch(()=>{});$('autoStatus').hidden=true;render('');return;}await fly(step.p,step.q);if(token!==run||!autoRunning)return;if(document.hidden||awayAt){setTimeout(tick,150);return;}move(step.p,step.q);i++;$('top').children[step.q.i+3]?.classList.add('auto-glow');if(finished){autoRunning=false;return;}setTimeout(tick,30);}setTimeout(tick,350);
 }
-const SAVE_KEY='solitaire:resume:v1';
+const residentSaveKey=document.querySelector('meta[name="kingdom-solitaire"]')?.content;
+const SAVE_KEY=kingdomSolitaire?'solitaire:kingdom:resume:v1:'+residentSaveKey:'solitaire:resume:v1';
 let sessionActive=false,awayAt=0;
 const resumeDialog=$('resumeDialog');
-function persist(){if(!sessionActive||!g)return true;try{if(finished){localStorage.removeItem(SAVE_KEY);return true;}localStorage.setItem(SAVE_KEY,JSON.stringify({g,history,hints,unlocked,lastHintKey,ms:Math.max(0,(autoAt||pauseStart||awayAt||Date.now())-started-paused)}));return true;}catch(e){$('saveWarning').hidden=false;return false;}}
-function readSave(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(x&&x.g?.t?.length===7&&x.g?.f?.length===4&&Array.isArray(x.history)&&Number.isFinite(x.ms)&&[...x.g.t.flat(),...x.g.f.flat(),...x.g.stock,...x.g.waste].length===52)return x;}catch{}return null;}
-function freeze(){if(sessionActive&&!awayAt){awayAt=Date.now();persist();}}
-function thaw(){if(awayAt){if(!pauseStart&&!autoAt)paused+=Date.now()-awayAt;awayAt=0;}stats();}
-function choose(mode){const x=readSave();$('resumeTitle').textContent=mode==='stop'?'ゲームを中断しますか？':'ソリティア広場';$('resumeInfo').textContent=mode==='stop'?'ここまでの進行状況を保存しますか？':x?`前回の記録：${x.g.moves}手 ／ ${Math.floor(x.ms/60000)}分${Math.floor(x.ms/1000)%60}秒 ／ 組札 ${x.g.f.flat().length}/52 ／ ${x.unlocked?'ヒント残り '+(5-x.hints)+'回':'ヒント未解放'}`:'新しいゲームを始めよう！';const buttons=$('resumeButtons');buttons.replaceChildren();const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;buttons.append(b);};if(mode==='stop'){add('保存して終了',()=>{if(!persist()){alert('保存できませんでした。端末の空き容量や設定を確認してください。');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;resumeDialog.close();location.href='../';});add('保存せず終了',()=>{if(!confirm('途中の記録を削除しますか？'))return;try{localStorage.removeItem(SAVE_KEY)}catch{alert('記録を削除できませんでした');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;location.href='../';});add('キャンセル',()=>{resumeDialog.close();thaw();});}else{if(x)add('前回の続きから',()=>{resumeDialog.close();restore(x);});add('新しいゲーム',()=>{if(x&&!confirm('前回の途中記録を削除して新しく始めますか？'))return;resumeDialog.close();awayAt=0;start();});}if(!resumeDialog.open)resumeDialog.showModal();}
-function restore(x){lastHintKey=x.lastHintKey||null;resetCycle();resetEffects();MiniGame.beginMusic();run++;sessionActive=true;autoRunning=false;g=x.g;history=x.history;hints=x.hints;unlocked=x.unlocked;started=Date.now()-x.ms;paused=0;pauseStart=0;awayAt=0;finished=0;sel=null;marked=[];lastTap=null;render('おかえり！');}
-function requestNew(){if(sessionActive&&!finished&&!confirm('今のゲームを終了して新しく始めますか？'))return;awayAt=0;start();}
-function interrupt(){if(!sessionActive||finished){MiniGame.endMusic();location.href='../';return;}freeze();choose('stop');}
+function persist(){if(!sessionActive||!g)return true;try{if(finished&&(!kingdomRun||kingdomRun.settled)){localStorage.removeItem(SAVE_KEY);return true;}localStorage.setItem(SAVE_KEY,JSON.stringify({g,history,hints,unlocked,lastHintKey,kingdomRun,finished:Boolean(finished),ms:Math.max(0,(autoAt||pauseStart||awayAt||Date.now())-started-paused)}));return true;}catch(e){$('saveWarning').hidden=false;return false;}}
+function readSave(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(x&&x.g?.t?.length===7&&x.g?.f?.length===4&&Array.isArray(x.history)&&Number.isFinite(x.ms)&&[...x.g.t.flat(),...x.g.f.flat(),...x.g.stock,...x.g.waste].length===52)return kingdomSolitaire&&(!x.kingdomRun?.id||!Array.isArray(x.kingdomRun.actions))?null:x;}catch{}return null;}
+function freeze(){if(sessionActive&&!awayAt){awayAt=Date.now();void updateSolitaireClock(true).catch(()=>{});persist();}}
+function thaw(){if(awayAt){if(!pauseStart&&!autoAt){paused+=Date.now()-awayAt;void updateSolitaireClock(false).catch(()=>{});}awayAt=0;}stats();}
+function choose(mode){const x=readSave();$('resumeTitle').textContent=mode==='stop'?'ゲームを中断しますか？':'ソリティア広場';$('resumeInfo').textContent=mode==='stop'?'ここまでの進行状況を保存しますか？':x?`前回の記録：${x.g.moves}手 ／ ${Math.floor(x.ms/60000)}分${Math.floor(x.ms/1000)%60}秒 ／ 組札 ${x.g.f.flat().length}/52 ／ ${x.unlocked?'ヒント残り '+(5-x.hints)+'回':'ヒント未解放'}`:'新しいゲームを始めよう！';const buttons=$('resumeButtons');buttons.replaceChildren();const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;buttons.append(b);};if(mode==='stop'){add('保存して終了',()=>{if(!persist()){alert('保存できませんでした。端末の空き容量や設定を確認してください。');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;resumeDialog.close();location.href='../';});add('保存せず終了',()=>{if(!confirm('途中の記録を削除しますか？'))return;try{localStorage.removeItem(SAVE_KEY)}catch{alert('記録を削除できませんでした');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;location.href='../';});add('キャンセル',()=>{resumeDialog.close();thaw();});}else{if(x)add(x.finished?'クリア報酬を受け取る':'前回の続きから',()=>{resumeDialog.close();restore(x);});if(!x?.finished)add('新しいゲーム',()=>{if(x&&!confirm('前回の途中記録を削除して新しく始めますか？'))return;resumeDialog.close();awayAt=0;start();});}if(!resumeDialog.open)resumeDialog.showModal();}
+function restore(x){kingdomRun=kingdomSolitaire?x.kingdomRun:null;lastHintKey=x.lastHintKey||null;resetCycle();resetEffects();MiniGame.beginMusic();run++;sessionActive=true;autoRunning=false;g=x.g;history=x.history;hints=x.hints;unlocked=x.unlocked;started=Date.now()-x.ms;paused=0;pauseStart=0;awayAt=0;finished=0;sel=null;marked=[];lastTap=null;
+ if(x.finished&&kingdomRun){
+  finished=Date.now();
+  render('クリア！ おめでとう！');showClear();void submitSolitaireResult();
+ }else{void updateSolitaireClock(false).catch(()=>{});render('おかえり！');}
+}
+function requestNew(){if(kingdomBusy)return;if(sessionActive&&!finished&&!confirm('今のゲームを終了して新しく始めますか？'))return;awayAt=0;start();}
+function interrupt(){if(kingdomBusy)return;if(!sessionActive||finished){MiniGame.endMusic();location.href='../';return;}freeze();choose('stop');}
 resumeDialog.addEventListener('cancel',e=>{e.preventDefault();if(sessionActive){resumeDialog.close();thaw();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)freeze();else if(!resumeDialog.open)thaw();});window.addEventListener('pagehide',freeze);window.addEventListener('pageshow',()=>{if(!resumeDialog.open&&!document.hidden)thaw();});
 setInterval(()=>{stats();persist();},1000);choose('entry');
