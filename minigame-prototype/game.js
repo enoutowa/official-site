@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const config={cap:500,win:10,bonuses:{3:20,5:50},drawTarget:5};
+const config={cap:500,pointCap:500,win:10,bonuses:{3:20,5:50},drawTarget:5};
 const characters=[{id:'towa',name:'猫トワ',unlocked:true},{id:'suguru',name:'犬スグル',unlocked:false},{id:'melverl',name:'蜂メルヴェル',unlocked:false},{id:'lucidus',name:'ルーキドゥス',unlocked:false},{id:'aura',name:'アウラ',unlocked:false}];
 const key='ouou-common-prototype-janken-v1', $=id=>document.getElementById(id), day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const kingdomLive=Boolean(document.querySelector('meta[name="kingdom-janken"]'));
@@ -15,6 +15,8 @@ function applyKingdomSnapshot(snapshot){
  kingdomProfile=snapshot;
  state.wallet=snapshot.wallet;
  state.earned=snapshot.earned;
+ state.day=snapshot.day??day();
+ state.pointsToday=state.day===day()?(snapshot.points??0):0;
  state.bonuses={3:Boolean(snapshot.bonus3),5:Boolean(snapshot.bonus5)};
  state.records={plays:snapshot.plays,wins:snapshot.wins,draws:snapshot.draws,losses:snapshot.losses};
  state.items=snapshot.suguru?['character_suguru']:[];
@@ -22,7 +24,7 @@ function applyKingdomSnapshot(snapshot){
  state.stillUnlocks=snapshot.unlocks||{};
 }
 let state;try{if(!kingdomLive)state=JSON.parse(localStorage.getItem(key))}catch{}state=state||{day:'',earned:0,bonuses:{},album:{},winStreak:0,drawStreak:0,character:'towa'};
-function resetDay(){if(state.day!==day()){Object.assign(state,{day:day(),earned:0,bonuses:{},winStreak:0,drawStreak:0})}}
+function resetDay(){if(state.day!==day()){Object.assign(state,{day:day(),earned:0,pointsToday:0,bonuses:{},winStreak:0,drawStreak:0})}}
 function save(){if(kingdomLive)return;try{localStorage.setItem(key,JSON.stringify(state))}catch{$('reward').textContent+='（保存できませんでした）'}}
 state.wallet??=1500;state.records??={plays:0,wins:0,draws:0,losses:0};state.items??=[];state.title??="旅人";state.design??="standard";state.se??={enabled:true,volume:30};
 const stills=[['draw5','息ぴったり','drawStreak',5,'draw_still'],['draw10','気が合う二人','drawStreak',10],['win10','特別な勝利','winStreak',10],['lose10','優しい慰め','loseStreak',10],['wins100','ご褒美','wins',100],['losses100','一緒に遊ぼう','losses',100],['plays1000','二人の絆','plays',1000],['night','夜更かし','night',1]];
@@ -31,7 +33,47 @@ function recordFor(id){return state.characterRecords[id]??={plays:0,wins:0,losse
 function unlocks(id){return state.stillUnlocks[id]??={}}
 for(const id of ['towa','suguru'])if(state.album[id])unlocks(id).draw5=true;
 function track(id,d){const r=recordFor(id);r.plays++;if(d===2){r.wins++;r.winStreak++;r.loseStreak=0;r.drawStreak=0}else if(d===0){r.draws++;r.drawStreak++}else{r.losses++;r.loseStreak++;r.winStreak=0;r.drawStreak=0}if(d===0){}else r.drawStreak=0;const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',hourCycle:'h23'}).format(new Date()));if(hour<5)r.night=1;const u=unlocks(id);let fresh=false;for(const [k,t,field,n] of stills)if(r[field]>=n&&!u[k]){u[k]=true;fresh=true}return fresh}
-function albumView(target){target.replaceChildren();for(const c of characters.filter(c=>c.id==='towa'||c.id==='suguru')){const h=document.createElement('h3');h.textContent=c.name;target.append(h);const grid=document.createElement('div');grid.className='stillGrid';for(const [k,t,f,n,asset] of stills){const box=document.createElement('div');box.className='stillTile';const ready=!!(unlocks(c.id)[k]&&asset);const art=document.createElement('div');art.className='memory-art';const label=document.createElement('span');label.className='memory-label';label.textContent=ready?t:'？？？';const placeholder=()=>{art.replaceChildren();const mark=document.createElement('span');mark.className='memory-placeholder';mark.textContent='？？？';art.append(mark);label.textContent='？？？'};if(ready){const img=document.createElement('img');img.loading='lazy';img.alt=t;img.onerror=placeholder;art.append(img);img.src=`../janken/assets/${c.id}_${asset}.webp`}else{placeholder()}box.append(art,label);grid.append(box)}target.append(grid)}}
+const stillArt={
+ towa:{draw5:'towa_draw_still',draw10:'towa_draw10_still',win10:'towa_win10_still',lose10:'towa_lose10_still',wins100:'towa_wins100_still'},
+ suguru:{draw5:'suguru_draw_still'}
+};
+function albumView(target){
+ target.replaceChildren();
+ for(const c of characters.filter(c=>c.id==='towa'||c.id==='suguru')){
+  const heading=document.createElement('h3');
+  heading.textContent=c.name;
+  const grid=document.createElement('div');
+  grid.className='stillGrid';
+  target.append(heading,grid);
+  for(const [id,title] of stills){
+   const owned=Boolean(unlocks(c.id)[id]);
+   const asset=stillArt[c.id][id];
+   const box=document.createElement('div');
+   box.className='stillTile';
+   const art=document.createElement('div');
+   art.className='memory-art';
+   const label=document.createElement('span');
+   label.className='memory-label';
+   label.textContent=owned?title:'？？？';
+   const placeholder=()=>{
+    const mark=document.createElement('span');
+    mark.className='memory-placeholder';
+    mark.textContent=owned?'画像準備中':'？？？';
+    art.replaceChildren(mark);
+   };
+   if(owned&&asset){
+    const img=document.createElement('img');
+    img.loading='lazy';
+    img.alt=title;
+    img.onerror=placeholder;
+    art.append(img);
+    img.src='../janken/assets/'+asset+'.webp';
+   }else placeholder();
+   box.append(art,label);
+   grid.append(box);
+  }
+ }
+}
 const available=[];
 function refreshCharacters(){available.splice(0,available.length,...characters.filter(c=>c.unlocked||(c.id==='suguru'&&state.items.includes('character_suguru'))));if(!available.some(c=>c.id===state.character))state.character='towa';$('character').replaceChildren();for(const c of available){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;$('character').append(o)}$('character').value=state.character;}
 refreshCharacters();
@@ -47,7 +89,16 @@ let streakTimer; let timer; let round=0; let match=1, phase="ready", lastDraw=fa
 function showMatch(){ $("roundLabel").textContent=`第${match}試合`; }
 $("nextRound").onclick=()=>{if(phase!=="result")return;if(!lastDraw)match++;clearHands();showMatch();portrait();speak("start");$("reward").textContent="";};
 function clearHands(){clearTimeout(streakTimer);$("streakBanner").hidden=true;$("resultBanner").hidden=true;clearTimeout(timer);round++;phase="ready";$("nextRound").hidden=true;$("character").disabled=false;$('result').textContent='勝負！';document.querySelectorAll('[data-hand]').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false');b.disabled=false})}
-function render(){ $('wallet').textContent=`${state.wallet} C`; $('earned').textContent=`本日の獲得：${state.earned} / ${config.cap} C`;$('progress').value=state.earned;$('bonus').textContent=Object.keys(config.bonuses).map(n=>`${n}連勝：${state.bonuses[n]?'獲得済み':'未獲得'}`).join(' ／ ');$('stats').textContent=`連勝：${state.winStreak}回`;}
+function todayPoints(){
+ return state.day===day()?(state.pointsToday??0):0;
+}
+function render(){
+ const points=$('earnedPoints');
+ if(kingdomLive&&points){
+  points.hidden=kingdomProfile?.points==null;
+  points.textContent='本日の獲得王国ポイント：'+todayPoints()+' / '+config.pointCap+' PT';
+ }
+ $('wallet').textContent=`${state.wallet} C`; $('earned').textContent=`本日の獲得：${state.earned} / ${config.cap} C`;$('progress').value=state.earned;$('bonus').textContent=Object.keys(config.bonuses).map(n=>`${n}連勝：${state.bonuses[n]?'獲得済み':'未獲得'}`).join(' ／ ');$('stats').textContent=`連勝：${state.winStreak}回`;}
 function portrait(pose='idle',fallback=''){const c=available.find(c=>c.id===state.character);$('speaker').textContent=c.name;const img=document.createElement('img');img.alt=c.name;img.src=`../janken/assets/${c.id}_${pose}.png`;img.onerror=()=>{if(img.isConnected)$('portrait').textContent=c.name+' '+fallback};$('portrait').replaceChildren(img)}
 $('character').onchange=()=>{resetDay();state.character=$('character').value;state.winStreak=0;state.drawStreak=0;match=1;showMatch();clearHands();speak('start');$('reward').classList.remove('memory-notice');$('reward').textContent='';portrait();render();save()};
 async function play(p,forced){
@@ -71,7 +122,7 @@ async function play(p,forced){
   state.winStreak=server.round.streak;
   amount=server.round.crowns+server.round.bonus;
   if(server.round.bonus){streakAward=state.winStreak;notes.push(streakAward+'連勝ボーナス！');}
-  if(server.round.points)notes.push('+'+server.round.points+' 王国PT');
+  if(d===2)notes.push('王国ポイント '+server.round.points+' PT');
   reaction=d===2?'lose':d===0?'draw':'win';
   freshMemory=Object.entries(unlocks(c.id)).some(([key,unlocked])=>unlocked&&!previousUnlocks[key]);
   if(freshMemory)notes.push('新しい思い出の条件を達成！');
@@ -86,7 +137,7 @@ async function play(p,forced){
  if(token!==round)return;
  if(d!==0)portrait(pose,hand[cpu]);
  $('result').textContent=label;showResultArt(outcome,label);
- timer=setTimeout(()=>{if(token!==round)return;speak(reaction);$('reward').classList.toggle('memory-notice',freshMemory);$('reward').textContent=[amount?`+${amount} クラウン`:state.earned>=config.cap?'本日の報酬上限に到達':'',...notes].filter(Boolean).join(' ／ ');render();phase='result';$('nextRound').textContent=lastDraw?'あいこでしょ！':'次の試合へ';$('nextRound').hidden=false;$('character').disabled=false;},200);
+ timer=setTimeout(()=>{if(token!==round)return;speak(reaction);$('reward').classList.toggle('memory-notice',freshMemory);$('reward').textContent=[amount?`+${amount} クラウン`:state.earned>=config.cap?'本日のクラウン上限に到達':'',...notes].filter(Boolean).join(' ／ ');render();phase='result';$('nextRound').textContent=lastDraw?'あいこでしょ！':'次の試合へ';$('nextRound').hidden=false;$('character').disabled=false;},200);
  if(streakAward)streakTimer=setTimeout(()=>{if(token===round)showStreakArt(streakAward)},850);
  },800);
 }
@@ -108,7 +159,7 @@ if(kingdomLive&&typeof mountKingdomBgmPicker==='function'){
 const dlg=$('commonDialog'), body=$('panelBody');
 const titles={shop:'じゃんけんのお店',profile:'プロフィール',rules:'報酬・ルール',records:'プレイ記録',test:'管理者テスト（仮）',ranking:'ランキング',contact:'お問い合わせ'};
 function panelView(kind){$('panelTitle').textContent=titles[kind];body.replaceChildren();const p=t=>{const e=document.createElement('p');e.textContent=t;body.append(e)};const btn=(t,fn)=>{const e=document.createElement('button');e.textContent=t;e.onclick=fn;body.append(e);return e};const select=(label,options,value,fn)=>{const l=document.createElement('label');l.textContent=label+' ';const e=document.createElement('select');for(const [v,t] of options){const o=document.createElement('option');o.value=v;o.textContent=t;e.append(o)}e.value=value;e.onchange=()=>fn(e.value);l.append(e);body.append(l)};
-if(kind==='rules'){const list=document.createElement('div');list.className='ruleList';for(const [title,desc] of [['勝利報酬','1勝：10クラウン'],['連勝ボーナス','3連勝：追加20クラウン／5連勝：追加50クラウン（各1日1回）'],['連勝の扱い','あいこでは連勝維持、敗北でリセット'],['1日の獲得上限','1日最大500クラウン・日本時間0時リセット。上限到達後もプレイ可能']]){const section=document.createElement('section'),h=document.createElement('h3'),d=document.createElement('p');h.textContent='◆ '+title;d.textContent=desc;section.append(h,d);list.append(section)}body.append(list)}
+if(kind==='rules'){const list=document.createElement('div');list.className='ruleList';for(const [title,desc] of [['勝利報酬',kingdomLive?'1勝：10クラウン・10王国PT。敗北・あいこ：0クラウン・0王国PT':'1勝：10クラウン'],['連勝ボーナス',kingdomLive?'3連勝：追加20クラウン・20王国PT／5連勝：追加50クラウン・50王国PT（各1日1回）':'3連勝：追加20クラウン／5連勝：追加50クラウン（各1日1回）'],['連勝の扱い','あいこでは連勝維持、敗北でリセット'],['1日の獲得上限',kingdomLive?'1日最大500クラウン・500王国PT。上限は個別に適用し、日本時間0時にリセット。上限到達後もプレイ可能':'1日最大500クラウン・日本時間0時リセット。上限到達後もプレイ可能']]){const section=document.createElement('section'),h=document.createElement('h3'),d=document.createElement('p');h.textContent='◆ '+title;d.textContent=desc;section.append(h,d);list.append(section)}body.append(list)}
 if(kind==='shop'&&kingdomLive){
  p('所持クラウン：'+(kingdomProfile?.wallet??'確認中')+' C');
  const owned=state.items.includes('character_suguru');
@@ -126,7 +177,10 @@ if(kind==='profile'&&kingdomLive){
  const link=document.createElement('a');link.href='/';link.textContent='住民証を開く';body.append(link);
 }
 if(kind==='profile'&&!kingdomLive){p('仮住民 999 ／ テスト住民');p('所持クラウン：'+state.wallet+' C');select('称号',[['旅人','旅人'],...(state.items.includes('royal')?[['王国の住民','王国の住民']]:[])],state.title,v=>{state.title=v;save()});p('衣装・背景・アカウント切替・ログアウトは本番連携後に対応')}
-if(kind==='records'){for(const [k,t] of Object.entries({plays:'累計プレイ',wins:'勝利',draws:'あいこ',losses:'敗北'}))p(t+'：'+state.records[k]);p('本日獲得：'+state.earned+' C');for(const c of available){const r=recordFor(c.id);p(`${c.name}：${r.wins}勝 ${r.losses}敗 ${r.draws}あいこ`)}btn('思い出アルバム',()=>{dlg.close();albumView($('album'));$('albumDialog').showModal()})}
+if(kind==='records'){for(const [k,t] of Object.entries({plays:'累計プレイ',wins:'勝利',draws:'あいこ',losses:'敗北'}))p(t+'：'+state.records[k]);p('本日獲得：'+state.earned+' C');if(kingdomLive&&kingdomProfile?.points!=null){
+ p('本日の獲得王国ポイント：'+todayPoints()+' / '+config.pointCap+' PT');
+ p('累計獲得王国ポイント：'+(kingdomProfile.totalPoints??0)+' PT');
+}for(const c of available){const r=recordFor(c.id);p(`${c.name}：${r.wins}勝 ${r.losses}敗 ${r.draws}あいこ`)}btn('思い出アルバム',()=>{dlg.close();albumView($('album'));$('albumDialog').showModal()})}
 if(kind==='contact')p('準備中です。王国共通システム統合後にご案内します。');if(kind==='ranking'&&kingdomLive){
  const results=document.createElement('div');body.append(results);
  async function loadRanking(period){
