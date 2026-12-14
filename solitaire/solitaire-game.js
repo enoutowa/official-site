@@ -37,6 +37,7 @@ async function submitSolitaireResult(){
   kingdomRun.settled=true;
   result.textContent=base+' ／ 報酬 '+receipt.crowns+' C・'+receipt.points+' 王国PT';
   persist();
+  window.MiniGame?.refreshRanking();
  }catch{
   result.textContent=base+' ／ 報酬の受け取りに失敗しました。';
   const panel=document.querySelector('.clear-panel');
