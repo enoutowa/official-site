@@ -83,7 +83,6 @@ main.story #careMenuToggle,main.story #careSideMenu,main.visit #careMenuToggle,m
 /* Shared kingdom decoration; room and care icons remain unchanged. */
 body{background:#21162e url(https://enoutowa.github.io/official-site/common-assets/page_bg.webp) center top / cover no-repeat fixed}
 @media(min-aspect-ratio: 9/16){body{background-size:auto 100dvh;background-repeat:repeat-x}}
-#careSideMenu::before{content:'';display:block;height:24px;background:url(https://enoutowa.github.io/official-site/common-assets/ornament_divider.png) center / contain no-repeat}
 #careSideMenu button,#bgmPanel button,#albumClose,#albumDetail button,#profilePanel button,#foodPanel button{background:#48365e url(https://enoutowa.github.io/official-site/common-assets/button_base.png) center / 100% 100% no-repeat;color:#fff0d5;border:0;box-shadow:none;min-height:44px;text-shadow:0 1px 3px #140b20;padding:9px 16px}
 #careSideMenu button::before,#careSideMenu button::after{content:none}
 #careSideMenu button:active,#bgmPanel button:active,#albumDetail button:active,#profilePanel button:active,#foodPanel button:active{filter:brightness(1.25)}
@@ -106,7 +105,6 @@ body{background:#21162e url(https://enoutowa.github.io/official-site/common-asse
 #foodPanel .care-shop-tabs button[aria-pressed="true"]{background:transparent url(https://enoutowa.github.io/official-site/common-assets/button_base.png) center / 100% 100% no-repeat;color:#fff0d5;filter:brightness(1.35)}
 #albumGrid h3{margin:10px 0 2px;text-align:center}
 #albumGrid h3::after{width:85%;height:auto;aspect-ratio:4/1;margin:-4px auto -6px;background-size:100% 100%}
-#careSideMenu::before{width:90%;height:auto;aspect-ratio:4/1;margin:-5px auto;background-size:100% 100%}
 .care-album-actions{display:flex;justify-content:center;gap:8px;flex-wrap:nowrap}
 .care-album-actions button{flex:1;min-width:0;max-width:190px}
 #album:has(#albumDetail:not([hidden])) #albumClose{display:none}
