@@ -92,7 +92,7 @@ body{background:#21162e url(https://enoutowa.github.io/official-site/common-asse
 #albumGrid .care-memory-art img,#albumDetail .care-memory-art img,#foodPanel .care-memory-art img{display:block;position:absolute;left:3%;top:7.5%;width:94%!important;height:84.5%!important;max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover;margin:0;padding:0;border:0;border-radius:0;clip-path:polygon(7.5% 0,92.5% 0,100% 13%,100% 87%,92.5% 100%,7.5% 100%,0 87%,0 13%)}
 .care-memory-art.wedding-art img{object-fit:cover;object-position:center}
 .care-memory-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:url(https://enoutowa.github.io/official-site/common-assets/memory_frame.png) center / 100% 100% no-repeat}
-#foodPanel .care-memory-notice{background:#30233f url(https://enoutowa.github.io/official-site/common-assets/memory_unlock.png) center / 100% 100% no-repeat;min-height:74px;padding:18px 32px;color:#fff0d5;text-shadow:0 1px 4px #140b20;display:grid;place-items:center;text-align:center}
+#foodPanel .care-memory-notice{background:transparent url(https://enoutowa.github.io/official-site/common-assets/memory_unlock.png) center / 100% 100% no-repeat;min-height:74px;padding:18px 32px;color:#fff0d5;text-shadow:0 1px 4px #140b20;display:grid;place-items:center;text-align:center}
 
 /* Shared panel alignment; room controls and image cards are excluded. */
 #profilePanel,#album,#foodPanel,#bgmPanel,#musicRoom,#suguruTestPanel{text-align:center}
@@ -1018,7 +1018,8 @@ weddingEntry.title='永遠の誓い';
 let weddingActive=false;
 function weddingInvited(){try{return JSON.parse(localStorage.getItem(weddingKey))?.invited===true}catch{return false}}
 function weddingOwned(){if(testEconomy)return false;try{return JSON.parse(localStorage.getItem(weddingKey))?.completed===true}catch{return false}}
-function weddingReady(){if(testEconomy||!suguruUnlocked||weddingOwned())return false;if(weddingInvited())return true;if(effectiveLove()<100)return false;try{const other=JSON.parse(localStorage.getItem('kingdom-care:'+careResident+':'+(dog?'towa':'suguru')));return Number(other?.love)>=100}catch{return false}}
+function weddingStoryComplete(data){return Array.isArray(data?.storyDone)&&[0,1,2,3,4].every(i=>data.storyDone.includes(i))}
+function weddingReady(){if(testEconomy||!suguruUnlocked||weddingOwned())return false;try{const other=JSON.parse(localStorage.getItem('kingdom-care:'+careResident+':'+(dog?'towa':'suguru')));if(!weddingStoryComplete(s)||!weddingStoryComplete(other))return false;if(weddingInvited()&&JSON.parse(localStorage.getItem(weddingKey))?.storyQualified===true)return true;return effectiveLove()>=100&&Number(other?.love)>=100}catch{return false}}
 const weddingOldOwned=albumOwned;albumOwned=function(e){return e.id==='secret'?weddingOwned():weddingOldOwned(e)};
 const weddingOldBgm=startBgm;startBgm=function(){if(!weddingActive)return weddingOldBgm()};
 const weddingOldHome=home;
@@ -1034,7 +1035,7 @@ function weddingScene(line,opts,pose,speaker){
 function weddingInvitation(preview=false){
  if(preview?!albumTest:!weddingReady())return;
  $('album').hidden=true;clearTimeout(idleTimer);idleMode='';
- if(!preview){try{localStorage.setItem(weddingKey,JSON.stringify({invited:true}))}catch{}}
+ if(!preview){try{localStorage.setItem(weddingKey,JSON.stringify({invited:true,storyQualified:true}))}catch{}}
  weddingScene('ねぇねぇ！ あなたに渡したいものがあるの♡',[['なあに？',()=>weddingScene('私たち、結婚することになったの！',[['つづける',()=>weddingScene('君にも、僕たちの結婚式を見届けてほしい。',[['つづける',()=>weddingScene('絶対来てね！ はいっ、受け取って♡',[['招待状を受け取る♡',()=>weddingMovie(false,preview)]],'happy','猫トワ')]],'normal','犬スグル')]],'happy','猫トワ')]],'normal','猫トワ');
 }
 home=function(line){if(!isCareSleeping()&&!needsCareTutorial()&&!s.storyProgress&&!storyActive&&weddingReady()){weddingInvitation();return}return weddingOldHome(line)};
