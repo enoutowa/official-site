@@ -29,3 +29,12 @@
 .mg-dialog .memory-art::after{content:'';position:absolute;inset:0;background: url('../common-assets/memory_frame.png') center/100% 100% no-repeat;pointer-events:none}
 .mg-dialog .mg-memory-placeholder{display:grid;place-items:center;background:#21192e}
 .mg-dialog [hidden]{display:none!important}
+
+/* v6: same frame geometry in enlarged view. */
+.mg-dialog .mg-still-full{margin:0 auto;}
+.mg-dialog .mg-still-actions{display:flex;justify-content:center;margin-top:16px;}
+
+/* v7: compact enlarged-still action row; leave other dialogs unchanged. */
+.mg-dialog .mg-still-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;}
+.mg-dialog .mg-still-actions button{width:100%;min-width:0;margin:0;padding:8px 12px;}
+.mg-dialog:has(.mg-still-full) > footer{display:none;}
