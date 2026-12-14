@@ -1003,6 +1003,33 @@ sleepButton.onclick=toggleCareSleep;
 document.addEventListener('visibilitychange',scheduleCareDream);
 const sleepStyle=document.createElement('style');sleepStyle.textContent='#nav button.care-sleeping{position:relative}#nav button.care-sleeping:after{content:"おこす";position:absolute;bottom:0;left:0;right:0;background:#38234e;color:#fff2c9;font-size:clamp(10px,2.5vw,14px);border-radius:8px}#nav button:disabled{opacity:.45;cursor:default}';document.head.append(sleepStyle);
 
+
+// Wedding: resident-scoped local progress; no wallet or ranking writes.
+const weddingKey='kingdom-care:'+careResident+':wedding-v1';
+const weddingEntry=albumEntries.find(e=>e.id==='secret');
+weddingEntry.title='永遠の誓い';
+let weddingActive=false,weddingDeferred=false;
+function weddingOwned(){if(testEconomy)return false;try{return JSON.parse(localStorage.getItem(weddingKey))?.completed===true}catch{return false}}
+function weddingReady(){if(testEconomy||!suguruUnlocked||weddingOwned()||weddingDeferred||effectiveLove()<100)return false;try{const other=JSON.parse(localStorage.getItem('kingdom-care:'+careResident+':'+(dog?'towa':'suguru')));return Number(other?.love)>=100}catch{return false}}
+const weddingOldOwned=albumOwned;albumOwned=function(e){return e.id==='secret'?weddingOwned():weddingOldOwned(e)};
+const weddingOldBgm=startBgm;startBgm=function(){if(!weddingActive)return weddingOldBgm()};
+const weddingOldHome=home;home=function(line){if(!isCareSleeping()&&!needsCareTutorial()&&!s.storyProgress&&!storyActive&&weddingReady()){scene('あなたへ、私たちから特別な招待状が届きました。',[['結婚式に参加する',()=>weddingMovie(false)],['あとで参加する',()=>{weddingDeferred=true;home()}]],'normal',dog?'犬スグル':'猫トワ');return}return weddingOldHome(line)};
+function weddingMovie(replay){
+ if(weddingActive||(!replay&&!weddingReady())||(replay&&!weddingOwned()&&!albumTest))return;
+ weddingActive=true;clearTimeout(idleTimer);idleMode='';audio.pause();
+ const overlay=document.createElement('div');overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#100b19;color:#fff2d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;box-sizing:border-box';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+ const video=document.createElement('video');video.src=careAsset('wedding.mp4');video.controls=true;video.playsInline=true;video.preload='metadata';video.style.cssText='width:100%;max-width:1100px;max-height:78vh;object-fit:contain';
+ const status=document.createElement('p');status.textContent='結婚式へようこそ';const close=document.createElement('button');close.textContent='閉じる';overlay.append(video,status,close);document.body.append(overlay);
+ let finished=false;const ranges=[];let last=null;video.addEventListener('playing',()=>{last=video.currentTime});video.addEventListener('seeking',()=>{last=null});video.addEventListener('seeked',()=>{last=video.currentTime});video.addEventListener('timeupdate',()=>{const t=video.currentTime;if(last!==null&&t>=last&&t-last<2)ranges.push([last,t]);last=t});
+ function coverage(){let total=0,end=0;for(const [a,b] of ranges.sort((x,y)=>x[0]-y[0])){total+=Math.max(0,b-Math.max(a,end));end=Math.max(end,b)}return total}
+ function exit(){video.pause();overlay.remove();weddingActive=false;startBgm();if(!replay){weddingDeferred=true;home()}else albumDetail(weddingEntry)}
+ close.onclick=exit;video.addEventListener('error',()=>{status.textContent='動画を読み込めません。時間をおいて再度お試しください。'});
+ video.addEventListener('ended',()=>{if(finished)return;if(replay){exit();return}if(!Number.isFinite(video.duration)||coverage()<video.duration*.95){status.textContent='最初から最後まで見届けてね。';return}if(!weddingReady()){status.textContent='解放条件を確認できませんでした。';return}try{localStorage.setItem(weddingKey,JSON.stringify({completed:true,at:Date.now()}));if(!weddingOwned())throw Error('save')}catch{status.textContent='獲得記録を保存できませんでした。';return}finished=true;video.pause();overlay.remove();weddingActive=false;startBgm();storyUnlockNotice(weddingEntry,home)});
+ video.play().catch(()=>{status.textContent='再生ボタンを押して結婚式に参加してください。'});
+}
+const weddingOldDetail=albumDetail;albumDetail=function(e){weddingOldDetail(e);if(e.id==='secret'&&(weddingOwned()||albumTest)){const b=document.createElement('button');b.textContent='結婚式のムービーを再生';b.onclick=()=>weddingMovie(true);const d=$('albumDetail');d.insertBefore(b,d.querySelector('.care-album-actions'))}};
+if(dog){const weddingDogAlbum=albumList;albumList=function(){weddingDogAlbum();const grid=$('albumGrid');const h=document.createElement('h3');h.textContent='特別な思い出';h.style.gridColumn='1 / -1';const b=document.createElement('button');const owned=weddingOwned();b.disabled=!owned&&!albumTest;if(owned||albumTest)b.append(careFramedImage(albumImage(weddingEntry)));const t=document.createElement('div');t.textContent=owned||albumTest?weddingEntry.title:'🔒 ？？？';b.append(t);b.onclick=()=>albumDetail(weddingEntry);grid.append(h,b)}}
+
 void startCare().catch(error=>{
  console.error('育成ゲームの初期化に失敗しました',error);
  $('careStartupStatus').hidden=false;
