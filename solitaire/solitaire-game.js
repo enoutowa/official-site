@@ -6,7 +6,11 @@ async function solitaireRequest(action, data, keepalive=false){
  const response=await fetch('/api/kingdom/solitaire/'+action,{
   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive
  });
- if(!response.ok)throw new Error('王国との通信に失敗しました（HTTP '+response.status+'）。');
+ if(!response.ok){
+  const error=new Error('王国との通信に失敗しました（HTTP '+response.status+'）。');
+  error.status=response.status;
+  throw error;
+ }
  return response.json();
 }
 
@@ -25,7 +29,11 @@ async function changeSolitaireCharacter(character){
 
 async function unlockKingdomSolitaireHint(){
  if(!kingdomRun||finished)throw new Error('対象のゲームが見つかりません。');
- await solitaireRequest('hint-unlock',{id:kingdomRun.id});
+ try{await solitaireRequest('hint-unlock',{id:kingdomRun.id});}
+ catch(error){
+  if(error.status===409)throw new Error('本日の楽曲視聴80％をまだ確認できません。');
+  throw error;
+ }
 }
 
 let clockUpdates=Promise.resolve();
