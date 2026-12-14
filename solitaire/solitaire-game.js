@@ -59,15 +59,16 @@ const suits=['♠','♥','♣','♦'], ranks=['','A','2','3','4','5','6','7','8'
   kingdomBusy=true;
   const id=crypto.randomUUID();
   try{
-   const reply=await solitaireRequest('start',{id});
+   const reply=await solitaireRequest('start',{id,character:MiniGame.selectedCharacter()});
    serverDeck=reply.deck;
-   kingdomRun={id:reply.id,actions:[]};
+   kingdomRun={id:reply.id,character:reply.character,actions:[]};
   }catch(error){
    if(!resumeDialog.open)choose('entry');
    $('resumeInfo').textContent=error.message;
    return;
   }finally{kingdomBusy=false;}
  }
+ MiniGame.setRunCharacter(kingdomRun?.character||MiniGame.selectedCharacter());
  lastHintKey=null;resetCycle();resetEffects();MiniGame.beginMusic();sessionActive=true;autoRunning=false;run++;hints=0;unlocked=false;paused=0;pauseStart=0;lastTap=null;let d=serverDeck
  ?serverDeck.map(card=>({s:Math.floor(card/13),r:card%13+1,up:false}))
  :suits.flatMap((_,s)=>Array.from({length:13},(_,i)=>({s,r:i+1,up:false})));
@@ -184,7 +185,7 @@ function readSave(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(x&
 function freeze(){if(sessionActive&&!awayAt){awayAt=Date.now();void updateSolitaireClock(true).catch(()=>{});persist();}}
 function thaw(){if(awayAt){if(!pauseStart&&!autoAt){paused+=Date.now()-awayAt;void updateSolitaireClock(false).catch(()=>{});}awayAt=0;}stats();}
 function choose(mode){const x=readSave();$('resumeTitle').textContent=mode==='stop'?'ゲームを中断しますか？':'ソリティア広場';$('resumeInfo').textContent=mode==='stop'?'ここまでの進行状況を保存しますか？':x?`前回の記録：${x.g.moves}手 ／ ${Math.floor(x.ms/60000)}分${Math.floor(x.ms/1000)%60}秒 ／ 組札 ${x.g.f.flat().length}/52 ／ ${x.unlocked?'ヒント残り '+(5-x.hints)+'回':'ヒント未解放'}`:'新しいゲームを始めよう！';const buttons=$('resumeButtons');buttons.replaceChildren();const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;buttons.append(b);};if(mode==='stop'){add('保存して終了',()=>{if(!persist()){alert('保存できませんでした。端末の空き容量や設定を確認してください。');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;resumeDialog.close();location.href='../';});add('保存せず終了',()=>{if(!confirm('途中の記録を削除しますか？'))return;try{localStorage.removeItem(SAVE_KEY)}catch{alert('記録を削除できませんでした');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;location.href='../';});add('キャンセル',()=>{resumeDialog.close();thaw();});}else{if(x)add(x.finished?'クリア報酬を受け取る':'前回の続きから',()=>{resumeDialog.close();restore(x);});if(!x?.finished)add('新しいゲーム',()=>{if(x&&!confirm('前回の途中記録を削除して新しく始めますか？'))return;resumeDialog.close();awayAt=0;start();});}if(!resumeDialog.open)resumeDialog.showModal();}
-function restore(x){kingdomRun=kingdomSolitaire?x.kingdomRun:null;lastHintKey=x.lastHintKey||null;resetCycle();resetEffects();MiniGame.beginMusic();run++;sessionActive=true;autoRunning=false;g=x.g;history=x.history;hints=x.hints;unlocked=x.unlocked;started=Date.now()-x.ms;paused=0;pauseStart=0;awayAt=0;finished=0;sel=null;marked=[];lastTap=null;
+function restore(x){kingdomRun=kingdomSolitaire?x.kingdomRun:null;MiniGame.setRunCharacter(kingdomRun?.character||MiniGame.selectedCharacter());lastHintKey=x.lastHintKey||null;resetCycle();resetEffects();MiniGame.beginMusic();run++;sessionActive=true;autoRunning=false;g=x.g;history=x.history;hints=x.hints;unlocked=x.unlocked;started=Date.now()-x.ms;paused=0;pauseStart=0;awayAt=0;finished=0;sel=null;marked=[];lastTap=null;
  if(x.finished&&kingdomRun){
   finished=Date.now();
   render('クリア！ おめでとう！');showClear();void submitSolitaireResult();
