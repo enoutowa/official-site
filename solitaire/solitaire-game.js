@@ -1,11 +1,12 @@
 const kingdomSolitaire=Boolean(document.querySelector('meta[name="kingdom-solitaire"]'));
 let kingdomRun=null, kingdomBusy=false, kingdomSubmitting=false;
+const selectedSolitaireCharacter=()=>window.MiniGame?.selectedCharacter?.()||'towa';
 
 async function solitaireRequest(action, data, keepalive=false){
  const response=await fetch('/api/kingdom/solitaire/'+action,{
   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive
  });
- if(!response.ok)throw new Error('王国との通信に失敗しました。');
+ if(!response.ok)throw new Error('王国との通信に失敗しました（HTTP '+response.status+'）。');
  return response.json();
 }
 
@@ -37,7 +38,7 @@ async function submitSolitaireResult(){
   kingdomRun.settled=true;
   result.textContent=base+' ／ 報酬 '+receipt.crowns+' C・'+receipt.points+' 王国PT';
   persist();
-  window.MiniGame?.refreshRanking();
+  window.MiniGame?.refreshRanking?.();
  }catch{
   result.textContent=base+' ／ 報酬の受け取りに失敗しました。';
   const panel=document.querySelector('.clear-panel');
@@ -58,9 +59,13 @@ const suits=['♠','♥','♣','♦'], ranks=['','A','2','3','4','5','6','7','8'
  if(kingdomSolitaire){
   if(finished&&kingdomRun&&!kingdomRun.settled){await submitSolitaireResult();if(!kingdomRun.settled)return;}
   kingdomBusy=true;
-  const id=crypto.randomUUID();
   try{
-   const reply=await solitaireRequest('start',{id,character:MiniGame.selectedCharacter()});
+   const id=crypto.randomUUID();
+   const reply=await solitaireRequest('start',{id,character:selectedSolitaireCharacter()});
+   if(reply?.id!==id||reply.finished!==false||!Array.isArray(reply.deck)||reply.deck.length!==52||
+      new Set(reply.deck).size!==52||reply.deck.some(card=>!Number.isInteger(card)||card<0||card>51)){
+    throw new Error('王国から配札データを取得できませんでした。');
+   }
    serverDeck=reply.deck;
    kingdomRun={id:reply.id,character:reply.character,actions:[]};
   }catch(error){
@@ -69,7 +74,7 @@ const suits=['♠','♥','♣','♦'], ranks=['','A','2','3','4','5','6','7','8'
    return;
   }finally{kingdomBusy=false;}
  }
- MiniGame.setRunCharacter(kingdomRun?.character||MiniGame.selectedCharacter());
+ window.MiniGame?.setRunCharacter?.(kingdomRun?.character||selectedSolitaireCharacter());
  lastHintKey=null;resetCycle();resetEffects();MiniGame.beginMusic();sessionActive=true;autoRunning=false;run++;hints=0;unlocked=false;paused=0;pauseStart=0;lastTap=null;let d=serverDeck
  ?serverDeck.map(card=>({s:Math.floor(card/13),r:card%13+1,up:false}))
  :suits.flatMap((_,s)=>Array.from({length:13},(_,i)=>({s,r:i+1,up:false})));
@@ -186,7 +191,7 @@ function readSave(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(x&
 function freeze(){if(sessionActive&&!awayAt){awayAt=Date.now();void updateSolitaireClock(true).catch(()=>{});persist();}}
 function thaw(){if(awayAt){if(!pauseStart&&!autoAt){paused+=Date.now()-awayAt;void updateSolitaireClock(false).catch(()=>{});}awayAt=0;}stats();}
 function choose(mode){const x=readSave();$('resumeTitle').textContent=mode==='stop'?'ゲームを中断しますか？':'ソリティア広場';$('resumeInfo').textContent=mode==='stop'?'ここまでの進行状況を保存しますか？':x?`前回の記録：${x.g.moves}手 ／ ${Math.floor(x.ms/60000)}分${Math.floor(x.ms/1000)%60}秒 ／ 組札 ${x.g.f.flat().length}/52 ／ ${x.unlocked?'ヒント残り '+(5-x.hints)+'回':'ヒント未解放'}`:'新しいゲームを始めよう！';const buttons=$('resumeButtons');buttons.replaceChildren();const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;buttons.append(b);};if(mode==='stop'){add('保存して終了',()=>{if(!persist()){alert('保存できませんでした。端末の空き容量や設定を確認してください。');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;resumeDialog.close();location.href='../';});add('保存せず終了',()=>{if(!confirm('途中の記録を削除しますか？'))return;try{localStorage.removeItem(SAVE_KEY)}catch{alert('記録を削除できませんでした');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;location.href='../';});add('キャンセル',()=>{resumeDialog.close();thaw();});}else{if(x)add(x.finished?'クリア報酬を受け取る':'前回の続きから',()=>{resumeDialog.close();restore(x);});if(!x?.finished)add('新しいゲーム',()=>{if(x&&!confirm('前回の途中記録を削除して新しく始めますか？'))return;resumeDialog.close();awayAt=0;start();});}if(!resumeDialog.open)resumeDialog.showModal();}
-function restore(x){kingdomRun=kingdomSolitaire?x.kingdomRun:null;MiniGame.setRunCharacter(kingdomRun?.character||MiniGame.selectedCharacter());lastHintKey=x.lastHintKey||null;resetCycle();resetEffects();MiniGame.beginMusic();run++;sessionActive=true;autoRunning=false;g=x.g;history=x.history;hints=x.hints;unlocked=x.unlocked;started=Date.now()-x.ms;paused=0;pauseStart=0;awayAt=0;finished=0;sel=null;marked=[];lastTap=null;
+function restore(x){kingdomRun=kingdomSolitaire?x.kingdomRun:null;window.MiniGame?.setRunCharacter?.(kingdomRun?.character||selectedSolitaireCharacter());lastHintKey=x.lastHintKey||null;resetCycle();resetEffects();MiniGame.beginMusic();run++;sessionActive=true;autoRunning=false;g=x.g;history=x.history;hints=x.hints;unlocked=x.unlocked;started=Date.now()-x.ms;paused=0;pauseStart=0;awayAt=0;finished=0;sel=null;marked=[];lastTap=null;
  if(x.finished&&kingdomRun){
   finished=Date.now();
   render('クリア！ おめでとう！');showClear();void submitSolitaireResult();

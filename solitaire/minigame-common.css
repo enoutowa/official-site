@@ -38,3 +38,11 @@
 .mg-dialog .mg-still-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;}
 .mg-dialog .mg-still-actions button{width:100%;min-width:0;margin:0;padding:8px 12px;}
 .mg-dialog:has(.mg-still-full) > footer{display:none;}
+
+.mg-rank-row{grid-template-columns:3em minmax(0,1fr) auto}
+.mg-rank-identity{display:flex;align-items:center;gap:9px;min-width:0;overflow-wrap:anywhere}
+.mg-rank-identity small{display:block;margin-top:4px;color:#e1d4ed}
+.mg-rank-avatar{position:relative;display:block;width:34px;height:34px;flex:none}
+.mg-rank-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mg-rank-avatar .mg-rank-frame{inset:-8%;width:116%;height:116%;max-width:none}
+.mg-rank-tabs button[aria-pressed="true"]{outline:2px solid #f5d78d;outline-offset:2px}
