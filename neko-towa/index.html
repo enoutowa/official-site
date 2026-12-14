@@ -73,7 +73,7 @@ main:not(.story):not(.visit){--dialog-bottom:8.7%;}#money{padding-top:2.5cqw;}he
 
 /* Care side menu: existing action handlers retained. */
 #shop,#profileOpen,#albumOpen,#bgmToggle,#tutorialReplay{display:none!important}
-#careMenuToggle{position:absolute;top:2%;right:3%;z-index:19;width:44px;height:44px;border:1px solid #d4ae66;border-radius:12px;background:#48345d;color:#ffe9b6;font-size:24px;line-height:1}
+#careMenuToggle{position:absolute;top:2%;right:3%;z-index:19;width:44px;height:44px;border:1px solid #d4ae66;border-radius:12px;background:#48345d;color:#ffe9b6;font-size:24px;line-height:1;display:grid;place-items:center;padding:0;box-sizing:border-box;text-indent:0;letter-spacing:0}
 #careSideMenu{position:absolute;top:calc(2% + 50px);right:3%;width:min(76%,290px);max-height:calc(96% - 50px);overflow:auto;overscroll-behavior:contain;z-index:19;padding:9px;display:grid;gap:7px;background:#30213f;border:1px solid #d4ae66;border-radius:12px;box-shadow:0 5px 18px #170d24aa}
 #careSideMenu[hidden]{display:none}#careSideMenu button{display:block;width:100%;min-height:42px;padding:8px 14px;color:#ffe9b6;background:radial-gradient(ellipse,#67477d,#352043 70%);border:2px solid #c9a55c;border-radius:24px;box-shadow:0 0 0 3px #51416d inset;font-weight:600;font-size:clamp(12px,3.6cqw,16px)}
 #careSideMenu button::before{content:'✧ ';color:#d4ae66}#careSideMenu button::after{content:' ✧';color:#d4ae66}
@@ -89,7 +89,7 @@ body{background:#21162e url(https://enoutowa.github.io/official-site/common-asse
 #foodPanel button:disabled,#profilePanel button:disabled{opacity:.5}
 #albumGrid h3::after{content:'';display:block;height:24px;background:url(https://enoutowa.github.io/official-site/common-assets/ornament_divider.png) center / contain no-repeat}
 .care-memory-art{position:relative;display:block;box-sizing:border-box;width:100%;aspect-ratio:16/9;overflow:hidden;padding:0;margin:0;background:transparent}
-#albumGrid .care-memory-art img,#albumDetail .care-memory-art img,#foodPanel .care-memory-art img{display:block;position:absolute;left:3%;top:5%;width:94%!important;height:90%!important;max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover;margin:0;padding:0;border:0;border-radius:0;clip-path:polygon(7% 0,93% 0,100% 12%,100% 88%,93% 100%,7% 100%,0 88%,0 12%)}
+#albumGrid .care-memory-art img,#albumDetail .care-memory-art img,#foodPanel .care-memory-art img{display:block;position:absolute;left:3%;top:7.5%;width:94%!important;height:84.5%!important;max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover;margin:0;padding:0;border:0;border-radius:0;clip-path:polygon(7.5% 0,92.5% 0,100% 13%,100% 87%,92.5% 100%,7.5% 100%,0 87%,0 13%)}
 .care-memory-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:url(https://enoutowa.github.io/official-site/common-assets/memory_frame.png) center / 100% 100% no-repeat}
 #foodPanel .care-memory-notice{background:#30233f url(https://enoutowa.github.io/official-site/common-assets/memory_unlock.png) center / 100% 100% no-repeat;min-height:74px;padding:18px 32px;color:#fff0d5;text-shadow:0 1px 4px #140b20;display:grid;place-items:center;text-align:center}
 
@@ -116,7 +116,13 @@ body{background:#21162e url(https://enoutowa.github.io/official-site/common-asse
 #profilePanel .profile-navigation > a,#profilePanel .profile-navigation > button,#profilePanel .profile-navigation form > button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:min(85%,320px);min-height:48px;margin:0;padding:10px 18px;background:transparent url(https://enoutowa.github.io/official-site/common-assets/button_base.png) center / 100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff0d5;text-decoration:none;font-weight:600;text-align:center}
 #profilePanel .profile-navigation form > button{width:100%}
 #albumDetail button[hidden]{display:none!important}
-</style><main><button type="button" id="careMenuToggle" aria-label="メニュー" aria-controls="careSideMenu" aria-expanded="false">☰</button><section id="careSideMenu" aria-label="王国メニュー" hidden><button type="button" data-care-menu="official">公式サイトへ戻る</button><button type="button" data-care-menu="gacha">ガチャへ戻る</button><button type="button" data-care-menu="bgm">BGM・SE設定</button><button type="button" data-care-menu="shop">商店</button><button type="button" data-care-menu="album">思い出アルバム</button><button type="button" data-care-menu="profile">プロフィール</button><button type="button" data-care-menu="help">あそびかた</button></section><button id="suguruTestOpen" hidden>テスト設定</button>
+#careMenuToggle svg{display:block;pointer-events:none}#careMenuToggle .menu-close-icon,#careMenuToggle[aria-expanded="true"] .menu-open-icon{display:none}#careMenuToggle[aria-expanded="true"] .menu-close-icon{display:block}
+
+#foodPanel article.care-suguru-product { display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; }
+#foodPanel article.care-suguru-product > strong { display:block; margin:0; }
+#foodPanel article.care-suguru-product > button { display:block; margin:0; max-width:100%; }
+#foodPanel article.care-suguru-product > p:empty { display:none; }
+</style><main><button type="button" id="careMenuToggle" aria-label="メニュー" aria-controls="careSideMenu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="menu-open-icon" d="M5 6h14M5 12h14M5 18h14"/><path class="menu-close-icon" d="M6 6l12 12M18 6L6 18"/></svg></button><section id="careSideMenu" aria-label="王国メニュー" hidden><button type="button" data-care-menu="official">公式サイトへ戻る</button><button type="button" data-care-menu="gacha">ガチャへ戻る</button><button type="button" data-care-menu="bgm">BGM・SE設定</button><button type="button" data-care-menu="shop">商店</button><button type="button" data-care-menu="album">思い出アルバム</button><button type="button" data-care-menu="profile">プロフィール</button><button type="button" data-care-menu="help">あそびかた</button></section><button id="suguruTestOpen" hidden>テスト設定</button>
 <section id="suguruTestPanel" hidden aria-labelledby="suguruTestHeading">
 <div class="test-heading"><h2 id="suguruTestHeading">犬スグルの動作確認</h2><button type="button" id="suguruPanelClose">閉じる</button></div>
 <p>テスト中の操作は保存されません。</p>
@@ -349,7 +355,7 @@ async function refreshWallet(){
   if(response.status===401){walletStatus.textContent='王国にもう一度ログインしてください。';return}
   if(!response.ok)throw Error();
   const data=await response.json();
-  if(revision===walletRevision){showWallet(data);walletStatus.textContent='ガチャと共通の残高です。'}
+  if(revision===walletRevision){showWallet(data);walletStatus.textContent='王国共通残高です。'}
  }catch{if(revision===walletRevision)walletStatus.textContent='残高を確認できませんでした。'}
 }
 
@@ -378,7 +384,7 @@ async function careAction(action){
   const result=await response.json();
   if(durable){try{localStorage.removeItem(actionKey)}catch{}priorAction=null}
   showWallet(result);
-  walletStatus.textContent=result.applied?'ガチャと共通の残高です。':'残高または所持数を確認してください。';
+  walletStatus.textContent=result.applied?'王国共通残高です。':'残高または所持数を確認してください。';
   return result;
  }catch{walletStatus.textContent='通信結果を確認できません。同じボタンで再確認できます。';return null}
  finally{walletBusy=false}
@@ -445,6 +451,7 @@ function shopCategories(panel,selected){
 }
 function suguruProduct(panel){
  const card=document.createElement('article');
+ card.classList.add('care-suguru-product');
  const img=document.createElement('img');
  img.src=careAsset('suguru_idle.png');img.alt='犬スグル';
  const title=document.createElement('strong');title.textContent='犬スグル';
@@ -498,7 +505,7 @@ if(mode!=='shop'||category==='food')for(const [key,name,img,price,desc] of [['fo
   if(!result?.applied){const note=document.createElement('p');note.textContent='購入を確認できませんでした。残高を確認し、同じ商品を選び直してください。';panel.prepend(note)}
  }else{
   if(s[key]<=0){const result=await careAction('feed_'+kind);if(!result?.applied)return;s[key]++;}
-  panel.hidden=true;if(key==='food'){normalFeed();$('choices').querySelector('button')?.click()}else giveLuxury()}};card.append(pic,label,info,btn);panel.append(card)}const close=document.createElement('button');close.textContent='お部屋にもどる';close.onclick=()=>{panel.hidden=true;home()};panel.append(close);if(mode==='feed'){const shop=document.createElement('button');shop.textContent='お店へ';shop.onclick=()=>foodPanel('shop');panel.append(shop)}}
+  panel.hidden=true;if(key==='food'){normalFeed();$('choices').querySelector('button')?.click()}else giveLuxury()}};card.append(pic,label,info,btn);panel.append(card)}const close=document.createElement('button');close.textContent='お部屋にもどる';close.onclick=()=>{panel.hidden=true;home()};panel.append(close);if(mode==='feed'){const shop=document.createElement('button');shop.textContent='お店へ';shop.onclick=()=>foodPanel('shop');panel.insertBefore(shop,close)}}
 function feed(){foodPanel('feed')}
 function feastStill(id,next){unlock(id);save();stillPanel(id,next)}
 async function feastEvent(){if(Math.random()>=.4){home();return}const id=pick(['luxury_share','luxury_sleep','gift','secretTalk','comfort']);if(id==='luxury_share'||id==='luxury_sleep'){if(!s.memories[id])feastStill(id,home);else scene(events[id][1],[back],events[id][2]);return}if(id==='gift'){const reward=await careAction('feast_gift');scene(reward?.delta===10?'ごちそうのおれい！ 10クラウンあげるね♡':'ごちそう、ありがとうね♡',[back],'sweet')}else if(id==='secretTalk'){s.feastSecret=true;scene('ないしょのおはなし、こんどきいてね？',[back],'sweet')}else{s.comfortUntil=Date.now()+DAY;scene('きょうはずっとごきげんだよぉ♡',[back],'happy')}}
@@ -886,7 +893,7 @@ if(!testEconomy)await refreshWallet();if(!dog&&!testEconomy&&careParams.get('sho
 
 // Side menu uses existing care handlers, including Worker-injected BGM listener.
 const careMenu=$('careSideMenu'),careMenuToggle=$('careMenuToggle');
-function setCareMenu(open){careMenu.hidden=!open;careMenuToggle.textContent=open?'×':'☰';careMenuToggle.setAttribute('aria-expanded',String(open));careMenuToggle.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く')}
+function setCareMenu(open){careMenu.hidden=!open;careMenuToggle.setAttribute('aria-expanded',String(open));careMenuToggle.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く')}
 careMenuToggle.onclick=()=>setCareMenu(careMenu.hidden);
 careMenu.addEventListener('click',e=>{const b=e.target.closest('[data-care-menu]');if(!b)return;setCareMenu(false);switch(b.dataset.careMenu){case 'official':location.href='https://enoutowa.github.io/official-site/';break;case 'gacha':location.href=$('careGachaLink').href;break;case 'bgm':$('bgmToggle').click();break;case 'shop':$('shop').click();break;case 'album':$('albumOpen').click();break;case 'profile':$('profileOpen').click();break;case 'help':$('tutorialReplay').click();break;}});
 document.addEventListener('click',e=>{if(!careMenu.hidden&&!careMenu.contains(e.target)&&!careMenuToggle.contains(e.target))setCareMenu(false)});
