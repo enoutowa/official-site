@@ -224,14 +224,19 @@ function setPortrait(id,file){
  };
  image.src=careAsset(file);
 }
-const suguruTest=location.pathname==='/care/suguru-test'&&document.querySelector('meta[name="care-suguru-test"]')?.content==='1';
+const careAdminTestsEnabled=false;
+const suguruTest=careAdminTestsEnabled&&location.pathname==='/care/suguru-test'&&document.querySelector('meta[name="care-suguru-test"]')?.content==='1';
 const creatorAccess=document.querySelector('meta[name="care-creator"]')?.content==='1';
-const dog=suguruTest||careParams.get('character')==='suguru';
+const dog=location.pathname==='/care/suguru-test'||careParams.get('character')==='suguru';
+if(!careAdminTestsEnabled&&(location.pathname==='/care/suguru-test'||['storytest','titletest','eventtest','awaytest'].some(k=>careParams.has(k)))){
+ const u=new URL(kingdomBase+'/care/play');if(dog)u.searchParams.set('character','suguru');location.replace(u.href);
+ throw new Error('通常プレイへ移動中');
+}
 $('careAccountSwitch').href=kingdomBase+'/auth/google?care='+(dog?'play-suguru':'play');
-const albumTest=creatorAccess&&!suguruTest&&careParams.has('storytest');
+const albumTest=careAdminTestsEnabled&&creatorAccess&&!suguruTest&&careParams.has('storytest');
 const normalCareUrl=kingdomBase+'/care/play'+(dog?'?character=suguru':'');
-const DAY=86400000;const titleTest=!dog&&careParams.has('titletest');let testTitle='';
-const eventTest=!dog&&careParams.has('eventtest');const awayTest=!dog&&careParams.has('awaytest');
+const DAY=86400000;const titleTest=careAdminTestsEnabled&&!dog&&careParams.has('titletest');let testTitle='';
+const eventTest=careAdminTestsEnabled&&!dog&&careParams.has('eventtest');const awayTest=careAdminTestsEnabled&&!dog&&careParams.has('awaytest');
 // Copy only legacy saves that started under the current registration.
 function migrateCareRegistration(){
  const legacy=document.querySelector('meta[name="care-legacy-resident"]')?.content;
@@ -533,7 +538,7 @@ function feed(){foodPanel('feed')}
 function feastStill(id,next){unlock(id);save();stillPanel(id,next)}
 async function feastEvent(){if(Math.random()>=.4){home();return}const id=pick(['luxury_share','luxury_sleep','gift','secretTalk','comfort']);if(id==='luxury_share'||id==='luxury_sleep'){if(!s.memories[id])feastStill(id,home);else scene(events[id][1],[back],events[id][2]);return}if(id==='gift'){const reward=await careAction('feast_gift');scene(reward?.delta===10?'ごちそうのおれい！ 10クラウンあげるね♡':'ごちそう、ありがとうね♡',[back],'sweet')}else if(id==='secretTalk'){s.feastSecret=true;scene('ないしょのおはなし、こんどきいてね？',[back],'sweet')}else{s.comfortUntil=Date.now()+DAY;scene('きょうはずっとごきげんだよぉ♡',[back],'happy')}}
 function giveLuxury(){if(s.luxuryFood<=0)return;nightCare();if(hunger()===0){if(recentAction('fullFeeds',10,3))unlock('feeds')}else s.fullFeeds=[];s.luxuryFood--;s.luxuryFeeds++;s.feeds++;s.lastFed=Date.now();s.feastUntil=s.lastFed+DAY;s.mood=100;gain(6);const first=!s.memories.luxury_first;scene(varied('luxury'+testTitle,catPartnerDialogue()?['スグルぅ！ ごちそうだぁ♡','スグルもあーん♡','きょうはきねんびなの？','いっしょにたべよぉ！','スグルのぶんもある？','しあわせすぎるぅ♡']:['わぁ！ こんなにいっぱい！？','おひめさまのごはんだぁ♡','おいしすぎておみみがぴこぴこ！','スグルにもたべさせたいなぁ','デザートまであるの！？','ほっぺがおちちゃうよぉ','ごちそうさまぁ♡','きょうはとくべつなひだね！']),[['つづける',()=>first?feastStill('luxury_first',feastEvent):feastEvent()]],'eating_luxury');if(first){unlock('luxury_first');save()}}
-$('feed').onclick=feed;$('shop').onclick=()=>foodPanel('shop');$('reset').hidden=!(awayTest||eventTest||new URLSearchParams(location.search).has('storytest'));$('reset').onclick=()=>{if(confirm('試遊データと思い出を初期化する？')){s=initial();home()}};
+$('feed').onclick=feed;$('shop').onclick=()=>foodPanel('shop');$('reset').hidden=!(awayTest||eventTest||albumTest);$('reset').onclick=()=>{if(confirm('試遊データと思い出を初期化する？')){s=initial();home()}};
 for(const [n,f] of [['food',feed],['play',play],['talk',talk],['pet',pet],['sleep',sleep]]){let b=document.createElement('button');b.setAttribute('aria-label',n);b.innerHTML='<img alt="'+n+'" src="'+careAsset('button_'+n+'.png')+'">';b.onclick=f;$('nav').append(b)}if(away>=3*DAY)unlock('away');
 const audio=$('bgmAudio');let bgmSettings={enabled:true,volume:30};try{const saved=JSON.parse(localStorage.getItem('towa-care-bgm-v1'));if(saved){bgmSettings.enabled=saved.enabled!==false;const v=Number(saved.volume);if(Number.isFinite(v))bgmSettings.volume=Math.max(0,Math.min(100,v))}}catch{}
 function saveBgm(){try{if(!albumTest&&!suguruTest&&!awayTest&&!eventTest&&!titleTest)localStorage.setItem('towa-care-bgm-v1',JSON.stringify(bgmSettings))}catch{}}
@@ -577,7 +582,7 @@ function careFramedImage(img){
  img.addEventListener('load',update);if(img.complete)update();return wrap;
 }
 function albumList(){ $('albumDetail').hidden=true;$('albumGrid').hidden=false;$('albumGrid').replaceChildren();const cg=albumEntries.filter(e=>stills[e.id]);$('albumCount').textContent=albumTest?'管理者確認・全'+cg.length+'件':'スチル解放記録 '+cg.filter(albumOwned).length+' / '+cg.length;for(const group of [['日々の思い出',albumEntries.filter(e=>e.chapter===undefined&&e.id!=='secret')],['猫トワの記憶',albumEntries.filter(e=>e.chapter!==undefined)],['特別な思い出',albumEntries.filter(e=>e.id==='secret')]]){const h=document.createElement('h3');h.style.gridColumn='1 / -1';h.textContent=group[0];$('albumGrid').append(h);for(const e of group[1]){const b=document.createElement('button'),owned=albumOwned(e);b.disabled=!owned&&!albumTest;if(owned||albumTest)b.append(careFramedImage(albumImage(e)));const t=document.createElement('div');t.textContent=owned?e.title:albumTest?'試遊：'+e.title:'🔒 ？？？';b.append(t);b.onclick=()=>{albumDetail(e)};$('albumGrid').append(b)}}}
-function albumDetail(e){$('albumGrid').hidden=true;const d=$('albumDetail');d.hidden=false;d.replaceChildren();const b=document.createElement('button');b.textContent='一覧にもどる';b.onclick=()=>{switchTrack('bgm.mp3');albumList()};const actions=document.createElement('div');actions.className='care-album-actions';const close=document.createElement('button');close.textContent=preview||replay?'閉じる':'招待状に戻る';close.onclick=()=> $('albumClose').click();b.textContent='一覧へ戻る';actions.append(b,close);const h=document.createElement('h2');h.textContent=e.title;d.append(h,careFramedImage(albumImage(e)));let step=0;const lines=e.id==='world'?rareLines.map(([who,line])=>who+'：'+line):e.lines;const text=document.createElement('p');d.append(text);const next=document.createElement('button');d.append(next);function render(){text.textContent=lines[step]||'';next.hidden=e.chapter!==undefined||step>=lines.length-1;next.textContent='つづける'}next.onclick=()=>{if(++step<lines.length)render();else{switchTrack('bgm.mp3');albumList()}};if(e.chapter!==undefined){switchTrack('bgm2.mp3');const replay=document.createElement('button');replay.textContent='ストーリーを再生';replay.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(e.chapter,true)};d.append(replay)}d.append(actions);render()}
+function albumDetail(e){$('albumGrid').hidden=true;const d=$('albumDetail');d.hidden=false;d.replaceChildren();const b=document.createElement('button');b.textContent='一覧にもどる';b.onclick=()=>{switchTrack('bgm.mp3');albumList()};const actions=document.createElement('div');actions.className='care-album-actions';const close=document.createElement('button');close.textContent='閉じる';close.onclick=()=> $('albumClose').click();b.textContent='一覧へ戻る';actions.append(b,close);const h=document.createElement('h2');h.textContent=e.title;d.append(h,careFramedImage(albumImage(e)));let step=0;const lines=e.id==='world'?rareLines.map(([who,line])=>who+'：'+line):e.lines;const text=document.createElement('p');d.append(text);const next=document.createElement('button');d.append(next);function render(){text.textContent=lines[step]||'';next.hidden=e.chapter!==undefined||step>=lines.length-1;next.textContent='つづける'}next.onclick=()=>{if(++step<lines.length)render();else{switchTrack('bgm.mp3');albumList()}};if(e.chapter!==undefined){switchTrack('bgm2.mp3');const replay=document.createElement('button');replay.textContent='ストーリーを再生';replay.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(e.chapter,true)};d.append(replay)}d.append(actions);render()}
 let albumReplay=false;const originalFinish=finishStory;finishStory=function(i){if(!albumReplay)return originalFinish(i);albumReplay=false;storyActive=false;storyPreview=false;document.querySelector('main').classList.remove('story');switchTrack('bgm.mp3');$('album').hidden=false;albumList()};
 $('albumOpen').onclick=()=>{if(storyActive)return;clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('album').hidden=false;albumList()};$('albumClose').onclick=()=>{if(albumTest){location.href=normalCareUrl;return;}$('album').hidden=true;switchTrack('bgm.mp3');home()};
 function applyAwayTest(){
@@ -595,7 +600,7 @@ let visitLast=0;
 function maybeVisit(id,chance){if(visitActive||storyActive||Date.now()-visitLast<300000||Math.random()>=chance)return false;startVisit(id);return true}
 function startVisit(id){const e=visits[id];if(!e)return;visitActive=true;visitLast=Date.now();scene(e.intro,[['つづける',()=>scene(e.offer,[['挑戦・招待を受ける',()=>visitGame(id)],['また今度',()=>visitResult(id,2)]],e.hostPose,e.host)]],e.pose)}
 const careGamePaths={rps:'/integration/minigame-prototype/index.html',suguru:'/integration/solitaire/solitaire.html',melverl:'/integration/jewel-puzzle/jewel-puzzle.html'};
-function openCareGame(id){if(!careGamePaths[id])return;save();const u=new URL(kingdomBase+careGamePaths[id]);if(creatorAccess)u.searchParams.set('preview','1');location.href=u.href;}
+function openCareGame(id){if(!careGamePaths[id])return;save();const u=new URL(kingdomBase+careGamePaths[id]);if(careAdminTestsEnabled&&creatorAccess)u.searchParams.set('preview','1');location.href=u.href;}
 function visitGame(id){if(!testEconomy){openCareGame(id);return;}const e=visits[id];scene(e.game+'（開発用仮画面）ゲーム本体は準備中です。',[['勝利テスト',()=>visitResult(id,0)],['敗北テスト',()=>visitResult(id,1)],['辞退する',()=>visitResult(id,2)]],e.hostPose,'試遊モード')}
 function visitResult(id,result){const e=visits[id];scene([e.win,e.lose,e.decline][result],[['つづける',()=>scene(e.after[result],[['お部屋にもどる',endVisit]],result===0&&id==='suguru'?'sulky':'happy')]],e.hostPose,e.host)}
 function endVisit(){visitActive=false;document.querySelector('main').classList.remove('visit');if(eventTest)visitMenu();else home()}
@@ -891,7 +896,7 @@ if(dog){
 }
 
 // Temporary admin entry switch; false hides all entry links below.
-const showAdminEntries=true;
+const showAdminEntries=careAdminTestsEnabled;
 $('suguruTestLink').hidden=!showAdminEntries||!creatorAccess||testEconomy;
 const previewLink=$('careAlbumPreviewLink');
 if(showAdminEntries&&creatorAccess&&!testEconomy){
