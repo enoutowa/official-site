@@ -93,6 +93,23 @@ body{background:#21162e url(https://enoutowa.github.io/official-site/common-asse
 #albumGrid .care-memory-art img,#albumDetail .care-memory-art img,#foodPanel .care-memory-art img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;border:0;border-radius:0}
 .care-memory-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:url(https://enoutowa.github.io/official-site/common-assets/memory_frame.png) center / 100% 100% no-repeat}
 #foodPanel .care-memory-notice{background:#30233f url(https://enoutowa.github.io/official-site/common-assets/memory_unlock.png) center / 100% 100% no-repeat;min-height:74px;padding:18px 32px;color:#fff0d5;text-shadow:0 1px 4px #140b20;display:grid;place-items:center;text-align:center}
+
+/* Shared panel alignment; room controls and image cards are excluded. */
+#profilePanel,#album,#foodPanel,#bgmPanel,#musicRoom,#suguruTestPanel{text-align:center}
+#profilePanel select{text-align:center;text-align-last:center;max-width:100%}
+#profilePanel .profile-navigation{justify-content:center;gap:8px}
+#profilePanel .profile-navigation form{display:flex;justify-content:center}
+#profilePanel button:not(#characterList button),#profilePanel a,#foodPanel button,#bgmPanel button,#careSideMenu button,#albumClose,#albumDetail button,#musicRoom button,#suguruTestPanel button,#suguruTestPanel a{background:transparent url(https://enoutowa.github.io/official-site/common-assets/button_base.png) center / 100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;color:#fff0d5;min-height:48px;padding:10px 20px;text-shadow:0 1px 3px #140b20;text-decoration:none;font-size:clamp(12px,3.5cqw,16px);font-weight:600;text-align:center}
+#profilePanel a:not([hidden]),#suguruTestPanel a:not([hidden]){display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+#profilePanel .profile-navigation a,#profilePanel .profile-navigation button{min-height:48px;padding:10px 18px;flex-shrink:0}
+#profilePanel #characterList button{background:transparent;border:1px solid #c9a55c;color:#fff0d5;box-shadow:none}
+#foodPanel .care-shop-tabs button[aria-pressed="true"]{background:transparent url(https://enoutowa.github.io/official-site/common-assets/button_base.png) center / 100% 100% no-repeat;color:#fff0d5;filter:brightness(1.35)}
+#albumGrid h3{margin:10px 0 2px;text-align:center}
+#albumGrid h3::after{width:85%;height:auto;aspect-ratio:4/1;margin:-4px auto -6px;background-size:100% 100%}
+#careSideMenu::before{width:90%;height:auto;aspect-ratio:4/1;margin:-5px auto;background-size:100% 100%}
+.care-album-actions{display:flex;justify-content:center;gap:8px;flex-wrap:nowrap}
+.care-album-actions button{flex:1;min-width:0;max-width:190px}
+#album:has(#albumDetail:not([hidden])) #albumClose{display:none}
 </style><main><button type="button" id="careMenuToggle" aria-label="メニュー" aria-controls="careSideMenu" aria-expanded="false">☰</button><section id="careSideMenu" aria-label="王国メニュー" hidden><button type="button" data-care-menu="official">公式サイトへ戻る</button><button type="button" data-care-menu="gacha">ガチャへ戻る</button><button type="button" data-care-menu="bgm">BGM・SE設定</button><button type="button" data-care-menu="shop">商店</button><button type="button" data-care-menu="album">思い出アルバム</button><button type="button" data-care-menu="profile">プロフィール</button><button type="button" data-care-menu="help">あそびかた</button></section><button id="suguruTestOpen" hidden>テスト設定</button>
 <section id="suguruTestPanel" hidden aria-labelledby="suguruTestHeading">
 <div class="test-heading"><h2 id="suguruTestHeading">犬スグルの動作確認</h2><button type="button" id="suguruPanelClose">閉じる</button></div>
@@ -129,7 +146,7 @@ body{background:#21162e url(https://enoutowa.github.io/official-site/common-asse
 </div><div class="profile-outfit">
 <label for="careBackgroundChoice">背景切り替え</label>
 <select id="careBackgroundChoice"></select>
-</div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><button id="kingdomWalletRefresh" type="button">残高を更新</button><div class="profile-navigation">
+</div><p id="profileCoins"></p><p id="kingdomWalletStatus" aria-live="polite">ガチャと共通の残高を確認中……</p><div class="profile-navigation">
 <a id="careGachaLink" href="https://enou-towa-gacha.miyu-run-0220.workers.dev/gacha.html">ガチャへ戻る</a>
 <a id="careAccountSwitch" href="https://enou-towa-gacha.miyu-run-0220.workers.dev/auth/google?care=play">アカウント切り替え</a>
 <form method="post" action="https://enou-towa-gacha.miyu-run-0220.workers.dev/auth/logout"><button type="submit">ログアウト</button></form>
@@ -328,7 +345,7 @@ async function refreshWallet(){
   if(revision===walletRevision){showWallet(data);walletStatus.textContent='ガチャと共通の残高です。'}
  }catch{if(revision===walletRevision)walletStatus.textContent='残高を確認できませんでした。'}
 }
-$('kingdomWalletRefresh').onclick=refreshWallet;
+
 window.addEventListener('pageshow',refreshWallet);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshWallet()});
 const actionKey=careKey+':pending-crown-action';
@@ -522,7 +539,7 @@ function careFramedImage(img){
  img.addEventListener('load',update);if(img.complete)update();return wrap;
 }
 function albumList(){ $('albumDetail').hidden=true;$('albumGrid').hidden=false;$('albumGrid').replaceChildren();const cg=albumEntries.filter(e=>stills[e.id]);$('albumCount').textContent=albumTest?'管理者確認・全'+cg.length+'件':'スチル解放記録 '+cg.filter(albumOwned).length+' / '+cg.length;for(const group of [['日々の思い出',albumEntries.filter(e=>e.chapter===undefined&&e.id!=='secret')],['猫トワの記憶',albumEntries.filter(e=>e.chapter!==undefined)],['特別な思い出',albumEntries.filter(e=>e.id==='secret')]]){const h=document.createElement('h3');h.style.gridColumn='1 / -1';h.textContent=group[0];$('albumGrid').append(h);for(const e of group[1]){const b=document.createElement('button'),owned=albumOwned(e);b.disabled=!owned&&!albumTest;if(owned||albumTest)b.append(careFramedImage(albumImage(e)));const t=document.createElement('div');t.textContent=owned?e.title:albumTest?'試遊：'+e.title:'🔒 ？？？';b.append(t);b.onclick=()=>{if(albumTest&&!owned&&e.chapter===undefined){$('album').hidden=true;stillPanel(e.id,()=>{$('album').hidden=false;albumList()},true)}else albumDetail(e)};$('albumGrid').append(b)}}}
-function albumDetail(e){$('albumGrid').hidden=true;const d=$('albumDetail');d.hidden=false;d.replaceChildren();const b=document.createElement('button');b.textContent='一覧にもどる';b.onclick=()=>{switchTrack('bgm.mp3');albumList()};d.append(b);const h=document.createElement('h2');h.textContent=e.title;d.append(h,careFramedImage(albumImage(e)));let step=0;const lines=e.id==='world'?rareLines.map(([who,line])=>who+'：'+line):e.lines;const text=document.createElement('p');d.append(text);const next=document.createElement('button');d.append(next);function render(){text.textContent=lines[step]||'';next.textContent=step<lines.length-1?'つづける':'一覧にもどる'}next.onclick=()=>{if(++step<lines.length)render();else{switchTrack('bgm.mp3');albumList()}};if(e.chapter!==undefined){switchTrack('bgm2.mp3');const replay=document.createElement('button');replay.textContent=dog?'ストーリーを再生':'選択肢つきで再生';replay.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(e.chapter,true)};d.append(replay)}render()}
+function albumDetail(e){$('albumGrid').hidden=true;const d=$('albumDetail');d.hidden=false;d.replaceChildren();const b=document.createElement('button');b.textContent='一覧にもどる';b.onclick=()=>{switchTrack('bgm.mp3');albumList()};const actions=document.createElement('div');actions.className='care-album-actions';const close=document.createElement('button');close.textContent='閉じる';close.onclick=()=> $('albumClose').click();b.textContent='一覧へ戻る';actions.append(close,b);d.append(actions);const h=document.createElement('h2');h.textContent=e.title;d.append(h,careFramedImage(albumImage(e)));let step=0;const lines=e.id==='world'?rareLines.map(([who,line])=>who+'：'+line):e.lines;const text=document.createElement('p');d.append(text);const next=document.createElement('button');d.append(next);function render(){text.textContent=lines[step]||'';next.textContent=step<lines.length-1?'つづける':'一覧にもどる'}next.onclick=()=>{if(++step<lines.length)render();else{switchTrack('bgm.mp3');albumList()}};if(e.chapter!==undefined){switchTrack('bgm2.mp3');const replay=document.createElement('button');replay.textContent=dog?'ストーリーを再生':'選択肢つきで再生';replay.onclick=()=>{$('album').hidden=true;albumReplay=true;beginStory(e.chapter,true)};d.append(replay)}render()}
 let albumReplay=false;const originalFinish=finishStory;finishStory=function(i){if(!albumReplay)return originalFinish(i);albumReplay=false;storyActive=false;storyPreview=false;document.querySelector('main').classList.remove('story');switchTrack('bgm.mp3');$('album').hidden=false;albumList()};
 $('albumOpen').onclick=()=>{if(storyActive)return;clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('album').hidden=false;albumList()};$('albumClose').onclick=()=>{if(albumTest){location.href=normalCareUrl;return;}$('album').hidden=true;switchTrack('bgm.mp3');home()};
 function applyAwayTest(){
@@ -591,7 +608,7 @@ $('careTitleChoice').onchange=async()=>{
 function specialHome(){if(catCreator()&&stage()<=2&&!hunger())return varied('creatorHome',creatorSmallTalk);if(catPartnerDialogue()){if(hunger())return 'スグルぅ、ごはんちょうだい？';if(stage()>=8)return '……もうトワのこと、すきじゃなくなっちゃったの……？';if(stage()>=4)return 'スグルのばかぁ！ ずっとまってたのにぃ！';if(stage()>=2)return 'スグルぅ……さみしかったぁ';return varied('partnerHome',['スグルぅぅぅ！！♡','だっこ！ だっこしてぇ！','トワのこと、かわいいっていって？♡','きょうはいっしょにねんねする？','おかえりスグルぅ♡','トワのおひざじゃなくてスグルのおひざがいい！','きょうもだいすきだよ','おつかれさまぁ♡','ぎゅーしてからあそぼ？','ずっとまってたよぉ','スグルとおんがくききたいな'])}return null}
 function pamper(){if(!catPartnerDialogue())return;scene(catTitleReaction('talk')||(catPartnerDialogue()?'スグルぅ、いっぱいあまやかしてぇ♡':say(2,'pamper')),[['だっこ',()=>pamperEnd(varied("スグルのおひざ、トワのばしょぉ♡",["スグルのおひざ、トワのばしょぉ♡", "だっこだぁ！", "もっとちかくぅ", "おろしちゃやだ", "おひざあったかいね"]))],['なでなで',()=>pamperEnd(varied("んふふ……もっとぉ♡",["スグルのなでなで、だいすきぃ♡", "んぅ……もっとなでてぇ♡", "スグルのおてて、あったかぁい", "そこすきぃ……♡", "トワ、いいこでしょぉ？", "おひざにのってもいい？", "きょうのスグルあまあまだぁ♡", "そんなになでたらとけちゃうよぉ", "んにゃぁ……しあわせぇ", "もうトワ、うごけなぁい♡", "やめちゃやだぁ！", "おみみのうしろもぉ", "スグルのにおい、すき", "ずっとこうしてたいなぁ", "トワだけなでてね？", "おてて、にぎっていい？", "えへへ、スグルみーつけた♡", "ほっぺもなでてぇ", "もっとちかくにきて？", "スグルのおひざはトワのもの！", "しっぽまでうれしいの", "だいすきっていって？", "トワかわいい？", "もういっかいだけ……うそ、いっぱい！", "ねむくなっちゃったぁ", "スグルぅ、ぎゅーも！", "おでこもおねがい♡", "トワもなでなでするぅ", "きょうもあえてうれしい", "おかえりのなでなでだぁ", "ふふ、くすぐったい！", "スグルのそばがいちばん", "おててはなさないでね", "トワのことみてて？", "あまえんぼでもいい？", "スグルにだけだよ？", "もうちょっとだけおひざかして", "んふふ、しっぽふりふり", "トワのごほうびだぁ", "スグルもつかれてない？", "トワがいやしてあげる♡", "おみみぺたんってなっちゃう", "なでなでのあともいっしょね", "きょうはいっぱいあまえる！", "スグルのて、みつけた♡", "ふにゃぁ……", "トワのだいじなひとぉ", "ここがいちばんおちつくの", "もういっかい、ね？", "スグル、だいだいだいすき♡"]))],['ぎゅー',()=>pamperEnd(varied("もうちょっとこのままがいい……",["もうちょっとこのままがいい……", "ぎゅーってしてぇ", "スグルのにおいだぁ", "はなれたくないな", "トワもぎゅー♡"]))],['かわいいって言う',()=>pamperEnd(varied("トワかわいい？ ほんとぉ？♡",["トワかわいい？ ほんとぉ？♡", "えへへ、もっといって！", "スグルのいちばん？", "うれしくてしっぽふりふり！", "トワもスグルかっこいいっておもう！"]))],['添い寝',()=>pamperEnd(varied("スグルもいっしょにねんねしよ？",["スグルもいっしょにねんねしよ？", "おててつないでね", "おやすみのぎゅー♡", "あしたもいっしょね", "すぅ……スグルぅ……"]),'sleep')],back],'sweet')}
 function pamperEnd(line,pose='sweet'){if(!catPartnerDialogue())return;nightCare();s.mood=100;gain(2);scene(catTitleReaction('pet')||(catPartnerDialogue()?line:petLine(0)),[back],pose)}
-$('profileOpen').onclick=()=>{clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('profileStatus').textContent=titleTest?'テスト称号：'+titleNames[testTitle]:'';void refreshWallet();$('profilePanel').hidden=false};$('profileClose').onclick=()=>{$('profilePanel').hidden=true;home()};if(titleTest){$('titleTestPanel').hidden=false;for(const [id,name] of Object.entries(titleNames)){const o=document.createElement('option');o.value=id;o.textContent=name;$('titleTestSelect').append(o)}$('titleTestSelect').onchange=()=>{testTitle=$('titleTestSelect').value;pendingTitleGreeting=Boolean(testTitle);$('profileStatus').textContent='テスト称号：'+titleNames[testTitle]};}
+$('profileOpen').onclick=()=>{clearTimeout(idleTimer);$('bgmPanel').hidden=true;$('profileStatus').textContent=titleTest?'テスト称号：'+titleNames[testTitle]:'';void refreshWallet();$('profilePanel').hidden=false};$('profileClose').onclick=()=>{$('profilePanel').hidden=true;home();void refreshWallet()};if(titleTest){$('titleTestPanel').hidden=false;for(const [id,name] of Object.entries(titleNames)){const o=document.createElement('option');o.value=id;o.textContent=name;$('titleTestSelect').append(o)}$('titleTestSelect').onchange=()=>{testTitle=$('titleTestSelect').value;pendingTitleGreeting=Boolean(testTitle);$('profileStatus').textContent='テスト称号：'+titleNames[testTitle]};}
 
 const tutorialScene=scene;
 const tutorialPages=[
@@ -826,7 +843,7 @@ if(dog){
    showPanel(false);beginStory(chapter,true);
   };
   $('characterOpen').hidden=true;
-  $('kingdomWalletRefresh').hidden=true;
+  
   $('shop').hidden=true;
   $('note').textContent='創造主専用テスト（保存なし）';
   music=()=>scene(dPick('music'),[back],pose());
