@@ -896,13 +896,13 @@ function carePreviewSE(kind = "draw", settings, sound) {
   } catch {}
 }
 const careSeSound={};
-const careSeBox=document.createElement('section');careSeBox.id='careSeSettings';careSeBox.innerHTML='<button type="button" id="careSeSwitch">SE ON</button><label for="careSeVolume">SE音量 <span id="careSePercent"></span></label><input id="careSeVolume" type="range" min="0" max="100"><button type="button" id="careSePreview">効果音を試す</button>';
+const careSeBox=document.createElement('section');careSeBox.id='careSeSettings';careSeBox.innerHTML='<button type="button" id="careSeSwitch">SE ON</button><label for="careSeVolume">SE音量 <span id="careSePercent"></span></label><input id="careSeVolume" type="range" min="0" max="100">';
 $('bgmClose').before(careSeBox);
 function readCareSe(){try{return JSON.parse(localStorage.getItem('towa-settings')||'{}')||{}}catch{return {}}}
 let careSeSettings={se:true,seVolume:.5,...readCareSe()};
 function renderCareSe(){$('careSeSwitch').textContent=careSeSettings.se?'SE ON':'SE OFF';const v=Math.round(Math.max(0,Math.min(1,Number(careSeSettings.seVolume)||0))*100);$('careSeVolume').value=v;$('careSePercent').textContent=v+'%'}
 function saveCareSe(){if(testEconomy)return;try{localStorage.setItem('towa-settings',JSON.stringify({...readCareSe(),se:careSeSettings.se,seVolume:careSeSettings.seVolume}))}catch{}}
-$('careSeSwitch').onclick=()=>{careSeSettings.se=!careSeSettings.se;saveCareSe();renderCareSe()};$('careSeVolume').oninput=()=>{careSeSettings.seVolume=Number($('careSeVolume').value)/100;saveCareSe();renderCareSe()};$('careSePreview').onclick=()=>carePreviewSE('open',careSeSettings,careSeSound);renderCareSe();
+$('careSeSwitch').onclick=()=>{careSeSettings.se=!careSeSettings.se;saveCareSe();renderCareSe()};$('careSeVolume').oninput=()=>{careSeSettings.seVolume=Number($('careSeVolume').value)/100;saveCareSe();renderCareSe()};renderCareSe();
 
 
 // Persistent, character-specific sleep; no economy or affection changes.
