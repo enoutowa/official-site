@@ -157,7 +157,7 @@ if(kingdomLive&&typeof mountKingdomBgmPicker==='function'){
 }
 
 const dlg=$('commonDialog'), body=$('panelBody');
-const titles={shop:'じゃんけんのお店',profile:'プロフィール',rules:'報酬・ルール',records:'プレイ記録',test:'管理者テスト（仮）',ranking:'ランキング',contact:'お問い合わせ'};
+const titles={shop:'じゃんけんのお店',profile:'プロフィール',rules:'あそびかた',records:'プレイ記録',test:'管理者テスト（仮）',ranking:'ランキング',contact:'お問い合わせ'};
 function panelView(kind){$('panelTitle').textContent=titles[kind];body.replaceChildren();const p=t=>{const e=document.createElement('p');e.textContent=t;body.append(e)};const btn=(t,fn)=>{const e=document.createElement('button');e.textContent=t;e.onclick=fn;body.append(e);return e};const select=(label,options,value,fn)=>{const l=document.createElement('label');l.textContent=label+' ';const e=document.createElement('select');for(const [v,t] of options){const o=document.createElement('option');o.value=v;o.textContent=t;e.append(o)}e.value=value;e.onchange=()=>fn(e.value);l.append(e);body.append(l)};
 if(kind==='rules'){const list=document.createElement('div');list.className='ruleList';for(const [title,desc] of [['勝利報酬',kingdomLive?'1勝：10クラウン・10王国PT。敗北・あいこ：0クラウン・0王国PT':'1勝：10クラウン'],['連勝ボーナス',kingdomLive?'3連勝：追加20クラウン・20王国PT／5連勝：追加50クラウン・50王国PT（各1日1回）':'3連勝：追加20クラウン／5連勝：追加50クラウン（各1日1回）'],['連勝の扱い','あいこでは連勝維持、敗北でリセット'],['1日の獲得上限',kingdomLive?'1日最大500クラウン・500王国PT。上限は個別に適用し、日本時間0時にリセット。上限到達後もプレイ可能':'1日最大500クラウン・日本時間0時リセット。上限到達後もプレイ可能']]){const section=document.createElement('section'),h=document.createElement('h3'),d=document.createElement('p');h.textContent='◆ '+title;d.textContent=desc;section.append(h,d);list.append(section)}body.append(list)}
 if(kind==='shop'&&kingdomLive){
