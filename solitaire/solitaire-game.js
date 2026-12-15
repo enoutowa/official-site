@@ -237,4 +237,20 @@ function requestNew(){if(kingdomBusy)return;if(sessionActive&&!finished&&!confir
 function interrupt(){if(kingdomBusy)return;if(!sessionActive||finished){MiniGame.endMusic();location.href='../';return;}freeze();choose('stop');}
 resumeDialog.addEventListener('cancel',e=>{e.preventDefault();if(sessionActive){resumeDialog.close();thaw();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)freeze();else if(!resumeDialog.open)thaw();});window.addEventListener('pagehide',freeze);window.addEventListener('pageshow',()=>{if(!resumeDialog.open&&!document.hidden)thaw();});
-setInterval(()=>{stats();persist();},1000);choose('entry');
+async function recoverSolitaireSave(){
+ if(!kingdomSolitaire)return;
+ const legacy=document.querySelector('meta[name="kingdom-solitaire-legacy"]')?.content;
+ if(!legacy||legacy===residentSaveKey||localStorage.getItem(SAVE_KEY))return;
+ const raw=localStorage.getItem('solitaire:kingdom:resume:v1:'+legacy);
+ const save=JSON.parse(raw);
+ const id=save?.kingdomRun?.id;
+ if(!id)return;
+ const response=await fetch('/api/kingdom/solitaire/save-status?id='+encodeURIComponent(id),
+  {cache:'no-store',signal:AbortSignal.timeout(5000)});
+ if(response.ok){
+  const status=await response.json();
+  if(status.finished_ms===null||save.finished)localStorage.setItem(SAVE_KEY,raw);
+ }
+}
+setInterval(()=>{stats();persist();},1000);
+void recoverSolitaireSave().catch(()=>{}).finally(()=>choose('entry'));
