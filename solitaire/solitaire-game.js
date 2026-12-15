@@ -52,7 +52,7 @@ async function submitSolitaireResult(){
  if(!finished||!kingdomRun||kingdomSubmitting||kingdomRun.settled)return;
  kingdomSubmitting=true;
  const result=document.getElementById('clearStats');
- const base=result.textContent.split(' ／ 報酬')[0];
+ const base=result.textContent.split(' ／ 報酬')[0].split('\n')[0];
  try{
   await clockUpdates;
   const receipt=await solitaireRequest('finish',{id:kingdomRun.id,actions:kingdomRun.actions});
@@ -62,7 +62,11 @@ async function submitSolitaireResult(){
    window.MiniGame.say('clear');
   }
   kingdomRun.settled=true;
-  result.textContent=base+' ／ 報酬 '+receipt.crowns+' C・'+receipt.points+' 王国PT';
+  result.style.whiteSpace='pre-line';
+  const newNames=(receipt.newStills||[]).map(item=>item.title).filter(Boolean);
+  result.textContent=[base,'獲得クラウン：'+receipt.crowns+'C',
+   '獲得王国ポイント：'+receipt.points+'PT',
+   ...(newNames.length?['新しい思い出：'+newNames.join('、')]:[])].join('\n');
   persist();
   window.MiniGame?.refreshRanking?.();
  }catch{
@@ -106,23 +110,26 @@ const suits=['♠','♥','♣','♦'], ranks=['','A','2','3','4','5','6','7','8'
  ?serverDeck.map(card=>({s:Math.floor(card/13),r:card%13+1,up:false}))
  :suits.flatMap((_,s)=>Array.from({length:13},(_,i)=>({s,r:i+1,up:false})));
  if(!serverDeck)for(let i=d.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}g={stock:d,waste:[],f:[[],[],[],[]],t:Array.from({length:7},()=>[]),moves:0};for(let i=0;i<7;i++){for(let j=0;j<=i;j++)g.t[i].push(d.pop());last(g.t[i]).up=true}history=[];sel=null;marked=[];started=Date.now();finished=0;render('ゲーム開始！');if($('dead').hidden)window.MiniGame?.say('start')}
-function arr(p){return p.k==='t'?g.t[p.i]:p.k==='f'?g.f[p.i]:g.waste}function cards(p){return arr(p).slice(p.n)}function valid(p,q){if(!p||!q||p.k===q.k&&p.i===q.i)return false;let a=cards(p),c=a[0];if(!c||!c.up)return false;if(q.k==='f')return a.length===1&&c.s===q.i&&c.r===g.f[q.i].length+1;if(q.k==='t'){let b=last(g.t[q.i]);return b?b.up&&red(b)!==red(c)&&b.r===c.r+1:c.r===13}return false}function save(){lastTap=null;history.push(clone(g));g.moves++;marked=[]}function move(p,q){recordSolitaireAction({type:"move",from:{...p},to:{...q}});resetCycle();if(!autoRunning)save();let a=arr(p);arr(q).push(...a.splice(p.n));if(p.k==='t'&&a.length)last(a).up=true;sel=null;if(g.f.every(x=>x.length===13)){finished=autoAt||Date.now();render('クリア！ おめでとう！');if(!kingdomRun)window.MiniGame?.clear(g.moves,elapsed(),hints);
+function arr(p){return p.k==='t'?g.t[p.i]:p.k==='f'?g.f[p.i]:g.waste}function cards(p){return arr(p).slice(p.n)}function valid(p,q){if(!p||!q||p.k===q.k&&p.i===q.i)return false;let a=cards(p),c=a[0];if(!c||!c.up)return false;if(q.k==='f')return a.length===1&&c.s===q.i&&c.r===g.f[q.i].length+1;if(q.k==='t'){let b=last(g.t[q.i]);return b?b.up&&red(b)!==red(c)&&b.r===c.r+1:c.r===13}return false}function save(){lastTap=null;history.push(clone(g));g.moves++;marked=[]}function move(p,q){recordSolitaireAction({type:"move",from:{...p},to:{...q}});resetCycle();if(!autoRunning)save();let a=arr(p);arr(q).push(...a.splice(p.n));if(p.k==='t'&&a.length)last(a).up=true;sel=null;if(g.f.every(x=>x.length===13)){void updateSolitaireClock(true).catch(()=>{});finished=autoAt||Date.now();render('クリア！ おめでとう！');if(!kingdomRun)window.MiniGame?.clear(g.moves,elapsed(),hints);
  else window.MiniGame?.say('clear');
  showClear();
  if(kingdomRun){persist();void submitSolitaireResult()}}else {render('');if(!autoRunning&&$('dead').hidden)window.MiniGame?.say(q.k==='f'?'happy':'move')}}
 function tapCard(p,c){if(kingdomBusy)return;if(!sessionActive||awayAt||finished||autoRunning)return;const now=performance.now();const key=`${p.k}:${p.i}:${p.n}:${c.s}:${c.r}`;if(lastTap&&lastTap.key===key&&now-lastTap.time<=550){lastTap=null;const q={k:"f",i:c.s,n:0};if(valid(p,q)){move(p,q);return}pick(p);return}lastTap={key,time:now};if(!sel){sel=p;marked=[];document.querySelectorAll('.selected,.hint').forEach(e=>e.classList.remove('selected','hint'));const el=document.querySelector('[data-card-key="'+key+'"]');if(el)el.classList.add('selected');MiniGame.say('select');return}pick(p)}function pick(p){if(kingdomBusy)return;if(!sessionActive||awayAt||finished||autoRunning)return;marked=[];if(sel&&valid(sel,p)){move(sel,p);return}if(sel&&sel.k===p.k&&sel.i===p.i&&sel.n===p.n){sel=null;render('選択解除');return}let a=arr(p),c=a[p.n];if(c&&c.up){sel=p;render('移動先を選んでね')}else{render('そこは置けないよ');MiniGame.say('worried')}}function draw(){if(kingdomBusy)return;if(!sessionActive||awayAt||finished||autoRunning)return; if(!g.stock.length&&!g.waste.length)return;drawSeen.add(drawKey());recordSolitaireAction({type:"draw"});save();sel=null;if(g.stock.length){let c=g.stock.pop();c.up=true;g.waste.push(c)}else{g.stock=g.waste.reverse();g.stock.forEach(c=>c.up=false);g.waste=[]}trackDraw();render('')}
 function undo(){if(kingdomBusy)return;lastTap=null;if(!sessionActive||awayAt||finished||autoRunning||!history.length)return;recordSolitaireAction({type:'undo'});g=history.pop();resetCycle();sel=null;marked=[];finished=0;render('一手戻しました')}
-async function hint(){if(kingdomBusy)return;lastTap=null;if(!sessionActive||awayAt||finished||autoRunning)return;const plan=progressPlan();if(plan.status!=='progress'){render('');return}if(!unlocked){const current=run;pauseStart=Date.now();void updateSolitaireClock(true).catch(()=>{});MiniGame.unlockHint(()=>{if(run===current){unlocked=true;render("ヒント5回解放！")}});document.querySelector(".mg-dialog").addEventListener("close",()=>{if(run===current&&pauseStart){paused+=Date.now()-pauseStart;pauseStart=0;if(awayAt)awayAt=Date.now();else void updateSolitaireClock(false).catch(()=>{});stats();persist()}},{once:true});return}if(!plan.first){render('一手戻してみよう？');return}if(hints>=5)return;const hintKey=drawKey();if(lastHintKey!==hintKey){
- if(kingdomRun&&!kingdomRun.hintMarked){
+async function hint(){if(kingdomBusy)return;lastTap=null;if(!sessionActive||awayAt||finished||autoRunning)return;const plan=progressPlan();if(plan.status!=='progress'){render('');return}if(!unlocked){const current=run;pauseStart=Date.now();void updateSolitaireClock(true).catch(()=>{});MiniGame.unlockHint(()=>{if(run===current){unlocked=true;render("ヒント5回解放！")}});document.querySelector(".mg-dialog").addEventListener("close",()=>{if(run===current&&pauseStart){paused+=Date.now()-pauseStart;pauseStart=0;if(awayAt)awayAt=Date.now();else void updateSolitaireClock(false).catch(()=>{});stats();persist()}},{once:true});return}if(!plan.first){render('一手戻してみよう？');return}if(hints>=5)return;const hintKey=drawKey();
+ if(kingdomRun){
   kingdomBusy=true;
   const current=run;
-  try{await solitaireRequest('hint',{id:kingdomRun.id});kingdomRun.hintMarked=true;}
-  catch(error){render(error.message);return;}
+  try{await solitaireRequest('hint',{id:kingdomRun.id});}
+  catch(error){
+   if(error.status===409){unlocked=false;lastHintKey=null;persist();}
+   render(error.message);return;
+  }
   finally{kingdomBusy=false;}
   if(current!==run||finished||awayAt)return;
  }
- hints++;lastHintKey=hintKey;
-}const {p,q}=plan.first;sel=p||null;marked=[q];render(p?'金色の場所へ！':'山札を見てね');if($('dead').hidden)MiniGame.say(p?.k==='f'?'hintReturn':p?'hintPlace':'hintDraw');}
+ if(lastHintKey!==hintKey){hints++;lastHintKey=hintKey;}
+ const {p,q}=plan.first;sel=p||null;marked=[q];render(p?'金色の場所へ！':'山札を見てね');if($('dead').hidden)MiniGame.say(p?.k==='f'?'hintReturn':p?'hintPlace':'hintDraw');}
 
 function slot(label,fn){let e=document.createElement('div');e.className='slot';e.textContent=label;e.onclick=fn;return e}function card(c,p,fn){let e=document.createElement('div');if(p)e.dataset.cardKey=`${p.k}:${p.i}:${p.n}:${c.s}:${c.r}`;e.className='card '+(!c.up?'back':red(c)?'red':'');if(sel&&p&&sel.k===p.k&&sel.i===p.i&&sel.n===p.n)e.classList.add('selected');e.innerHTML=c.up?`<span class="rank">${ranks[c.r]}${suits[c.s]}</span><span class="suit">${suits[c.s]}</span>`:'<span class="suit">♛</span>';if(c.up&&[1,11,12,13].includes(c.r)){e.querySelector('.suit')?.remove();const art=document.createElement('img');art.className='portrait';art.alt='';art.src='assets/card_'+ranks[c.r].toLowerCase()+'.webp';e.append(art)}e.onclick=ev=>{ev.stopPropagation();if(p&&c.up&&(p.k==="t"||p.k==="w"))tapCard(p,c);else{lastTap=null;fn()}};return e}function mark(e,k,i){if(marked.some(p=>p.k===k&&p.i===i))e.classList.add('hint')}
 // Search reversible rearrangements and stock cycles without exposing hidden cards.

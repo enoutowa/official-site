@@ -24,14 +24,17 @@ function companionSelection(unlocked){
  status.setAttribute('role','status');
  select.onchange=async()=>{
   const character=select.value==='suguru'&&ownedSuguru?'suguru':'towa';
+  const previous=activeRunCharacter||selectedCharacter();
   select.disabled=true;
   status.textContent='';
+  setRunCharacter(character);
   try{
    await window.changeSolitaireCharacter(character);
    state.character=character;
    save();
    setRunCharacter(character);
   }catch(error){
+   setRunCharacter(previous);
    select.value=selectedCharacter();
    status.textContent=error.message;
   }finally{select.disabled=false;}
@@ -206,7 +209,7 @@ function init(c){cfg=c;state=defaults();
    if(!activeRunCharacter)say('start');
   }).catch(()=>{});
  }
-let h=document.getElementById('mg-header');h.replaceChildren();let bar=el('div','','mg-topbar'),home=el('a','公式サイトへ戻る');home.href='../';let menu=button('☰',()=>setMenu(nav.hidden));menu.className='mg-menu-toggle';menu.setAttribute('aria-label','メニュー');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','mg-nav');bar.append(menu);let brand=el('div','','mg-brand'),heading=el('h1',c.title);brand.append(el('div','♛ 鴛鴦王国 ♛','mg-caption'),heading);if(c.logo){let img=el('img');img.className='mg-logo';img.alt=c.title;img.hidden=true;img.onload=()=>{img.hidden=false;heading.hidden=true};img.src=c.logo;brand.append(img)}const account=window.kingdomFacilityAccount;
+let h=document.getElementById('mg-header');h.replaceChildren();let bar=el('div','','mg-topbar'),home=el('a','公式サイトへ戻る');home.href='https://enoutowa.github.io/official-site/';let menu=button('☰',()=>setMenu(nav.hidden));menu.className='mg-menu-toggle';menu.setAttribute('aria-label','メニュー');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','mg-nav');bar.append(menu);let brand=el('div','','mg-brand'),heading=el('h1',c.title);brand.append(el('div','♛ 鴛鴦王国 ♛','mg-caption'),heading);if(c.logo){let img=el('img');img.className='mg-logo';img.alt=c.title;img.hidden=true;img.onload=()=>{img.hidden=false;heading.hidden=true};img.src=c.logo;brand.append(img)}const account=window.kingdomFacilityAccount;
 const identity=el('div',account?account.name+' ｜ 王国クラウン：':'ゲスト ｜ クラウン：未接続','mg-caption');
 if(account){
  const balance=el('span',account.balance==null?'未登録':account.balance+' C');
@@ -289,4 +292,7 @@ function unlockHint(done){hintPaused=true;syncMusic();dialog.addEventListener('c
   content.append(link,check,status);
   return;
  }
- note('試作版：実際の楽曲視聴判定は未接続です。下のボタンは動作確認専用です。');content.append(button('視聴達成を仮テスト（5回解放）',()=>{done();dialog.close()}))})}return{init,say,characterReady,clear,unlockHint,beginMusic,endMusic,selectedCharacter,setRunCharacter,refreshRanking}})();
+ if(albumPreview){
+  note('管理者の確認用です。正式な視聴・報酬には反映されません。');
+  content.append(button('視聴達成を仮テスト（5回解放）',()=>{done();dialog.close()}));
+ }else note('王国にログインし、正式版を開くと利用できます。');})}return{init,say,characterReady,clear,unlockHint,beginMusic,endMusic,selectedCharacter,setRunCharacter,refreshRanking}})();
