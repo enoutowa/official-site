@@ -469,6 +469,7 @@ function readJewelResult(){
   if(run&&progress?.id===run.id){
    run.cursor=progress.cursor;
    run.pendingReceipt=progress.pendingReceipt;
+   run.verifySliceSize=progress.verifySliceSize;
   }
   return run?.id===unavailableJewelResult?null:run;
  }catch{return pendingJewelFinish;}
@@ -479,7 +480,7 @@ function saveJewelResult(run){
 }
 function saveJewelReceiptProgress(run){
  try{localStorage.setItem(jewelReceiptKey,JSON.stringify({
-  id:run.id,cursor:run.cursor??0,pendingReceipt:run.pendingReceipt??null
+  id:run.id,cursor:run.cursor??0,pendingReceipt:run.pendingReceipt??null,verifySliceSize:run.verifySliceSize??null
  }));}catch{}
 }
 function showJewelReceipt(result){
@@ -555,13 +556,16 @@ async function receiveJewelResult(run){
  $('rewardCrown').textContent='確認中';
  $('rewardPoint').textContent='確認中';
  $('rewardLimit').textContent='プレイを検証しています。';
- let sliceSize=128;
+ let sliceSize=Number.isInteger(run.verifySliceSize)
+  ?Math.max(1,Math.min(64,run.verifySliceSize))
+  :((run.cursor??0)>0?16:64);
  let retries=0;
  try{
   const initial=await readJewelReceipt(run.id);
   if(!initial){archiveJewelResult(run.id);return;}
   if(initial.finished_ms!==null){finishJewelReceipt(run,initial);return;}
   acceptJewelCursor(run,initial);
+  if(run.verifySliceSize==null&&initial.frame_cursor>0)sliceSize=16;
   while((run.cursor??0)<run.frames.length){
    const cursor=run.cursor??0;
    const frames=run.frames.slice(cursor,cursor+sliceSize);
@@ -571,14 +575,20 @@ async function receiveJewelResult(run){
    try{
     result=await jewelRequest('verify',{id:run.id,cursor,frames,receipt:run.pendingReceipt,owner:jewelOwnedRun===run.id?jewelSharedOwner:null});
    }catch(error){
-    const transient=error.status===undefined||error.status===409||error.status===429||error.status>=500;
-    if(!transient||++retries>4)throw error;
-    await new Promise(resolve=>setTimeout(resolve,250*retries));
+    const shrinkable=error.status===undefined||error.status===413||error.status>=500;
+    const transient=shrinkable||error.status===409||error.status===429;
+    if(!transient)throw error;
+    if(shrinkable&&sliceSize>1){
+     sliceSize=Math.max(1,Math.floor(sliceSize/2));
+     run.verifySliceSize=sliceSize;
+     saveJewelReceiptProgress(run);
+     retries=0;
+    }else if(++retries>3)throw error;
+    await new Promise(resolve=>setTimeout(resolve,250*Math.max(1,retries)));
     const saved=await readJewelReceipt(run.id);
     if(!saved){archiveJewelResult(run.id);return;}
     if(saved.finished_ms!==null){finishJewelReceipt(run,saved);return;}
     acceptJewelCursor(run,saved);
-    sliceSize=Math.max(8,Math.floor(sliceSize/2));
     continue;
    }
    if(result.finished_ms!==null){finishJewelReceipt(run,result);return;}
@@ -603,13 +613,7 @@ async function receiveJewelResult(run){
    scheduleJewelDelivery();
    return;
   }
-  const defer=document.createElement('button');
-  defer.textContent='結果を保留して新しいゲーム';
-  defer.onclick=()=>{
-   if(archiveJewelResult(run.id,false))void beginKingdomJewel();
-   else status.textContent='端末に保留できませんでした。終了結果はこの画面に残っています。';
-  };
-  status.replaceChildren(document.createTextNode(error.message+' '),defer);
+  status.textContent=error.message+' ／ 終了記録は保持しています。';
  }finally{jewelUploading=false;}
 }
 function snapshotLiveJewel(){
@@ -680,7 +684,29 @@ $('startGame').onclick=()=>{if(!jewelReady)return;if(readRun()&&!confirm('途中
   }
  }catch(error){statusEl.textContent=error.message;}
  finally{jewelBusy=false;if(readJewelResult())resumeJewelDelivery();}
-};$('retry').onclick=()=>{if(!over&&!confirm('現在のプレイを破棄しますか？'))return;void beginKingdomJewel()};$('suspend').onclick=()=>{stopLoop();suspendDialog.showModal()};$('cancelExit').onclick=()=>suspendDialog.close();suspendDialog.addEventListener('close',()=>startLoop());$('saveExit').onclick=async()=>{
+};$('retry').onclick=async()=>{
+ if(!over&&!confirm('現在のプレイを破棄しますか？'))return;
+ if(jewelLive&&over){
+  const pending=readJewelResult();
+  if(jewelBusy||jewelUploading){
+   statusEl.textContent='前回の正式結果を処理中です。確定後にリトライできます。';
+   return;
+  }
+  if(pending){
+   statusEl.textContent='前回の正式結果の確認を再開します。';
+   if(rejectedJewelRun===pending.id)rejectedJewelRun=null;
+   if(jewelShared?.id===pending.id&&jewelOwnedRun!==pending.id){
+    jewelBusy=true;
+    try{await claimJewelCloud();}
+    catch(error){statusEl.textContent=error.message;return;}
+    finally{jewelBusy=false;}
+   }
+   resumeJewelDelivery();
+   return;
+  }
+ }
+ await beginKingdomJewel();
+};$('suspend').onclick=()=>{stopLoop();suspendDialog.showModal()};$('cancelExit').onclick=()=>suspendDialog.close();suspendDialog.addEventListener('close',()=>startLoop());$('saveExit').onclick=async()=>{
  if(jewelBusy)return;
  jewelBusy=true;
  try{
