@@ -67,7 +67,7 @@ button:active,nav a:active{filter:brightness(1.25)}button:disabled{opacity:.5;cu
 button:not(:disabled),.menu nav button:not(:disabled),.start-overlay button{background-color:transparent}.profileInfo{text-align:left}.profileInfo h3{color:var(--bright)}
 
 .skinPager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;margin:0 0 8px}.skinPager button{margin:0;padding:8px 0;min-width:0;width:44px;min-height:44px;font-size:18px}.skinPager h3{margin:0;overflow-wrap:anywhere;font-size:clamp(14px,4vw,19px)}.skinPager small{display:block;margin-top:4px;color:#e5c88a;font-variant-numeric:tabular-nums}.skinPager button:disabled{opacity:.35}.skinCard{min-width:0}.skinCard .skinAction{min-height:44px;max-width:100%;margin:10px 0 0}.skinGrid img{height:auto}
-</style><main><div class="topbar"><details class="menu" id="menu"><summary aria-label="メニュー">☰</summary><nav><a href="https://enoutowa.github.io/official-site/">公式サイトへ戻る</a><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/gacha.html">ガチャへ戻る</a><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/care/play">育成へ戻る</a><button data-panel="settings">BGM・SE</button><button data-panel="profile">プロフィール</button><button data-panel="shop">商店</button><button data-panel="album">思い出アルバム</button><button data-panel="help">あそびかた</button><button data-panel="contact">お問い合わせ</button><a id="testLink" hidden href="?v=33&preview=1&test=1">開発テスト（仮）</a></nav></details></div><header class="royal"><small>♛ 鴛鴦王国 ♛</small><h1>宝石パズル</h1><p>Jewel Puzzle</p><p class="guest">ゲスト ｜ クラウン：未接続</p></header><div class="ornament" aria-hidden="true">・ ◆ ・</div><section id="testTools" hidden style="border:1px solid #e5b85e;padding:10px;border-radius:10px"><h2>開発テストモード</h2><p>記録・報酬・セーブへの反映なし</p><a href="?v=33">通常モードへ戻る</a><p><label>スコア <input id="testScore" type="number" min="0" max="9999999" value="990" style="width:100px"></label><button id="setScore">設定</button></p><p><label>宝石 <select id="testLevel"></select></label><button id="testSpawn">盤面に出す</button><button id="testNext">NEXTに設定</button></p><p><label>スチル <select id="testMemory"></select></label><button id="testUnlock">獲得演出</button><button id="testSE">SE確認</button></p><button id="testPair">手持ちとNEXTをLv.10にする</button><button id="testClear">Lv.10×2 全消し確認</button><button id="testDanger">ライン超過を作る</button><button id="testReset">テストデータ全初期化（スチル含む）</button><p id="testReady" role="status">初期化中…</p></section><section class="game"><div class="scorebar"><div><small>SCORE</small><b id="score">0</b></div><div><small>BEST</small><b id="best">0</b></div><div><small>NEXT</small><span id="next"></span></div></div><div class="board-wrap"><canvas id="board" width="360" height="500"></canvas><div id="unlockToast" class="toast" hidden role="status"></div><div class="start-overlay" id="startOverlay"><div><p id="resumeInfo" hidden></p><button id="resumeGame" hidden>前回の続き</button><button id="startGame">ゲームスタート</button></div></div></div><p id="status">好きな位置をタップして落とそう</p><button id="suspend" hidden>中断・保存</button><button id="retry" hidden>リトライ</button><div id="progress" aria-label="宝石の進化一覧"></div><small>最大進化 Lv.<b id="highest">0</b></small></section><section id="result" hidden aria-live="polite"><h2>プレイ結果</h2><p>最終スコア <b id="finalScore"></b></p><p>クラウン（仮） <b id="rewardCrown"></b></p><p>王国ポイント <b id="rewardPoint"></b></p><small id="rewardLimit"></small></section><section id="rankingSection"><h2>🏆 スコアランキング</h2><small>端末内の終了済みプレイ記録・住民ランキング未接続</small><div id="rankTabs"></div><p id="rankPeriod"></p><div id="rankScroll"><table id="rankList"><thead><tr><th>順位</th><th>スコア</th><th>進化</th><th>達成日</th></tr></thead><tbody></tbody></table></div><div id="rankSummary"></div></section><footer id="jewel-preview-footer">v34 · 独立テスト版（王国データ未接続）</footer></main><dialog id="panel"><h2 id="panelTitle"></h2><div id="panelBody"></div><button id="closePanel">閉じる</button></dialog><dialog id="suspendDialog"><h2>ゲームを中断</h2><button id="saveExit">保存して終了</button><button id="discardExit">保存せず終了</button><button id="cancelExit">戻る</button></dialog><dialog id="unlockDialog"><h2>新しい思い出を獲得！</h2><div class="memoryArt"><img id="unlockImage" alt=""></div><h3 id="unlockName"></h3><p id="unlockScore"></p><p id="unlockMessage">思い出アルバムに追加されました。</p><button id="unlockNext">閉じる</button></dialog><script>
+</style><main><div class="topbar"><details class="menu" id="menu"><summary aria-label="メニュー">☰</summary><nav><a href="https://enoutowa.github.io/official-site/">公式サイトへ戻る</a><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/gacha.html">ガチャへ戻る</a><a href="https://enou-towa-gacha.miyu-run-0220.workers.dev/care/play">育成へ戻る</a><button data-panel="settings">BGM・SE</button><button data-panel="profile">プロフィール</button><button data-panel="shop">商店</button><button data-panel="album">思い出アルバム</button><button data-panel="help">あそびかた</button><button data-panel="contact">お問い合わせ</button><a id="testLink" hidden href="?v=33&preview=1&test=1">開発テスト（仮）</a></nav></details></div><header class="royal"><small>♛ 鴛鴦王国 ♛</small><h1>宝石パズル</h1><p>Jewel Puzzle</p><p class="guest">ゲスト ｜ クラウン：未接続</p></header><div class="ornament" aria-hidden="true">・ ◆ ・</div><section id="testTools" hidden style="border:1px solid #e5b85e;padding:10px;border-radius:10px"><h2>開発テストモード</h2><p>記録・報酬・セーブへの反映なし</p><a href="?v=33">通常モードへ戻る</a><p><label>スコア <input id="testScore" type="number" min="0" max="9999999" value="990" style="width:100px"></label><button id="setScore">設定</button></p><p><label>宝石 <select id="testLevel"></select></label><button id="testSpawn">盤面に出す</button><button id="testNext">NEXTに設定</button></p><p><label>スチル <select id="testMemory"></select></label><button id="testUnlock">獲得演出</button><button id="testSE">SE確認</button></p><button id="testPair">手持ちとNEXTをLv.10にする</button><button id="testClear">Lv.10×2 全消し確認</button><button id="testDanger">ライン超過を作る</button><button id="testReset">テストデータ全初期化（スチル含む）</button><p id="testReady" role="status">初期化中…</p></section><section class="game"><div class="scorebar"><div><small>SCORE</small><b id="score">0</b></div><div><small>BEST</small><b id="best">0</b></div><div><small>NEXT</small><span id="next"></span></div></div><div class="board-wrap"><canvas id="board" width="360" height="500"></canvas><div id="unlockToast" class="toast" hidden role="status"></div><div class="start-overlay" id="startOverlay"><div><p id="resumeInfo" hidden></p><button id="resumeGame" hidden>前回の続き</button><button id="startGame">ゲームスタート</button></div></div></div><p id="status">好きな位置をタップして落とそう</p><button id="suspend" hidden>中断・保存</button><button id="retry" hidden>リトライ</button><div id="progress" aria-label="宝石の進化一覧"></div><small>最大進化 Lv.<b id="highest">0</b></small></section><section id="result" hidden aria-live="polite"><h2>プレイ結果</h2><p>最終スコア <b id="finalScore"></b></p><p>クラウン <b id="rewardCrown"></b></p><p>王国ポイント <b id="rewardPoint"></b></p><small id="rewardLimit"></small></section><section id="rankingSection"><h2>🏆 スコアランキング</h2><small>端末内の終了済みプレイ記録・住民ランキング未接続</small><div id="rankTabs"></div><p id="rankPeriod"></p><div id="rankScroll"><table id="rankList"><thead><tr><th>順位</th><th>スコア</th><th>進化</th><th>達成日</th></tr></thead><tbody></tbody></table></div><div id="rankSummary"></div></section><footer id="jewel-preview-footer">v34 · 独立テスト版（王国データ未接続）</footer></main><dialog id="panel"><h2 id="panelTitle"></h2><div id="panelBody"></div><button id="closePanel">閉じる</button></dialog><dialog id="suspendDialog"><h2>ゲームを中断</h2><button id="saveExit">保存して終了</button><button id="discardExit">保存せず終了</button><button id="cancelExit">戻る</button></dialog><dialog id="unlockDialog"><h2>新しい思い出を獲得！</h2><div class="memoryArt"><img id="unlockImage" alt=""></div><h3 id="unlockName"></h3><p id="unlockScore"></p><p id="unlockMessage">思い出アルバムに追加されました。</p><button id="unlockNext">閉じる</button></dialog><script>
 const adminJewelPreview=Boolean(document.querySelector('meta[name="kingdom-jewel-preview"]'));
 const integratedJewelPage=location.pathname.startsWith('/integration/');
 const requestedTest = (!integratedJewelPage||adminJewelPreview) && !document.querySelector('meta[name="kingdom-jewel"]') && (new URLSearchParams(location.search).get('test')==='1' || location.hash==='#test');
@@ -199,24 +199,12 @@ if(jewelLive&&typeof mountKingdomBgmPicker==='function'){
  });
 }let musicMessage='専用BGMはゲーム開始後に再生します。';function musicNote(msg){musicMessage=msg;const note=$('bgmNote');if(note)note.textContent=msg}music.addEventListener('playing',()=>musicNote('BGM再生中'));music.addEventListener('error',()=>musicNote('音源エラー：'+(music.error?.code||'不明')));function syncMusic(){if(!started||!saved.bgm||document.hidden){music.pause();musicNote(saved.bgm?'BGM待機中':'BGM OFF');return}music.volume=Math.max(0,Math.min(1,Number(saved.bgmVolume)||0));music.muted=false;if(music.paused){if(music.error)music.load();music.play().catch(e=>musicNote('再生できません：'+e.name+'。再生ボタンを押してください。'))}}let audio;function sound(l){if(!saved.se||saved.volume<=0)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=350+l*65;g.gain.setValueAtTime(saved.volume*.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.16)}catch{}}function periodStart(mode){const d=new Date();d.setHours(0,0,0,0);if(mode==='month')d.setDate(1);else if(mode==='week')d.setDate(d.getDate()-((d.getDay()+6)%7));else return 0;return +d}let rankMode='all';function renderRanking(mode=rankMode){rankMode=mode;$('rankTabs').replaceChildren();for(const [k,label] of (jewelLive?[['all','歴代'],['month','月間']]:[['all','総合'],['month','月間'],['week','週間']])){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(k===mode));b.onclick=()=>renderRanking(k);$('rankTabs').append(b)}if(jewelLive){$('rankTabs').previousElementSibling?.setAttribute('hidden','');void renderKingdomJewelRanking(mode);return;}const start=periodStart(mode);$('rankPeriod').textContent=mode==='all'?'全期間':new Date(start).toLocaleDateString('ja-JP')+' から現在まで（端末時刻）';const records=saved.records.filter(r=>r.at>=start).sort((a,b)=>b.score-a.score||a.at-b.at).slice(0,100);const tbody=$('rankList').querySelector('tbody');tbody.replaceChildren();if(!records.length){const td=tbody.insertRow().insertCell();td.colSpan=4;td.textContent='まだ記録がありません'}records.forEach((r,i)=>{const tr=tbody.insertRow();for(const v of [i+1,r.score.toLocaleString('ja-JP'),'Lv.'+r.level,new Date(r.at).toLocaleDateString('ja-JP')])tr.insertCell().textContent=v});$('rankSummary').textContent='終了済み自己ベスト '+saved.records.reduce((m,r)=>Math.max(m,r.score),0).toLocaleString('ja-JP')+' 点 ／ 最大進化 Lv.'+saved.highest;}function dayKey(at){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(at)}function calculateRewards(score,used){const units=Math.floor(Math.max(0,score)/500);return {crown:Math.min(100,Math.max(0,300-used),units*10),points:units*50}}function finish(){if(jewelLive&&jewelRun){jewelRun.displayScore=score;pendingJewelFinish=jewelRun;
  jewelRun.cloudRevision=jewelSharedRevision;
+ pendingJewelFinish=jewelRun;
  const backedUp=saveJewelResult(jewelRun);
- if(jewelOwnedRun===jewelRun.id){
-  const result=jewelRun;
-  $('result').hidden=false;
-  $('finalScore').textContent=result.displayScore.toLocaleString('ja-JP');
-  $('rewardCrown').textContent='確認中';$('rewardPoint').textContent='確認中';
-  $('rewardLimit').textContent='終了記録を王国へ保存しています。';
-  jewelBusy=true;
-  void Promise.resolve(jewelStage).then(()=>jewelCloud('save',result.id,{result})).catch(error=>{
-   if(error.status===409){statusEl.textContent='別端末で更新されました。結果はこの端末に保持しています。';return false;}
-  }).then(allowed=>{
-   jewelBusy=false;
-   if(allowed!==false)void receiveJewelResult(result);
-  });
- }else void receiveJewelResult(jewelRun);
+ void enqueueJewelResult(jewelRun);
  if(!backedUp){
   const warning=document.createElement('p');
-  warning.textContent='終了結果を端末に保存できませんでした。検証が終わるまでこの画面を閉じないでください。途中セーブは残っています。';
+  warning.textContent='終了結果を端末に保存できませんでした。王国への保存が完了するまでこの画面を閉じないでください。';
   $('result').append(warning);
  }
  return;}if(testMode){$('finalScore').textContent=score;$('rewardCrown').textContent='対象外';$('rewardPoint').textContent='対象外';$('rewardLimit').textContent='テスト結果は記録されません';$('result').hidden=false;return}const at=Date.now(),day=dayKey(at);if(saved.rewardDay!==day){saved.rewardDay=day;saved.dailyCrown=0}const reward=calculateRewards(score,Number(saved.dailyCrown)||0);saved.dailyCrown=(Number(saved.dailyCrown)||0)+reward.crown;saved.plays++;saved.records.push({score,level:runHighest,at,crown:reward.crown,points:reward.points});save();$('finalScore').textContent=score.toLocaleString('ja-JP');$('rewardCrown').textContent='+'+reward.crown;$('rewardPoint').textContent='+'+reward.points.toLocaleString('ja-JP')+' P';$('rewardLimit').textContent='本日の仮クラウン獲得 '+saved.dailyCrown+' / 300（日本時間0時リセット）';$('result').hidden=false;renderRanking()}renderRanking();const panel=$('panel');const memoryScores=[1000,3000,5000,7500,10000,15000,20000],memoryNames=['小さな輝き','紫水晶の夢','君に贈る永遠','蜂蜜色の鑑定士','星屑の庭園','王国の秘宝','二人だけの宝物'];function renderAlbum(refresh=true){
@@ -250,7 +238,7 @@ const jewelNow=now=>jewelClockOffset+Math.max(0,now-jewelClockOrigin);
 const jewelResultKey='jewelPuzzle.kingdom.result:'+jewelIdentity;
 const jewelReceiptKey=jewelResultKey+':receipt';
 const jewelLegacyIdentity=document.querySelector('meta[name="kingdom-jewel-legacy"]')?.content;
-let jewelReady=!jewelLive, unavailableJewelResult=null;
+let jewelReady=!jewelLive;
 async function verifyJewelSave(id){
  const response=await fetch('/api/kingdom/jewel/save-status?id='+encodeURIComponent(id),
   {cache:'no-store',signal:AbortSignal.timeout(5000)});
@@ -274,27 +262,6 @@ async function recoverJewelSaves(){
   const status=await verifyJewelSave(id);
   if(status&&(pendingResult||status.finished_ms===null))localStorage.setItem(destination,raw);
  }
-}
-function archiveJewelResult(id,unavailable=true){
- const stored=backupJewelResult(id);
- if(!unavailable&&!stored)return false;
- unavailableJewelResult=id;
- if(typeof pendingJewelFinish!=='undefined'&&pendingJewelFinish?.id===id)pendingJewelFinish=null;
- $('result').hidden=true;
- statusEl.textContent=unavailable?'以前の終了結果は王国に見つかりません。新しいゲームを開始できます。':'終了結果を端末に保留しました。';
- return true;
-}
-
-function backupJewelResult(id){
- try{
-  const buffered=typeof pendingJewelFinish!=='undefined'?pendingJewelFinish:null;
-  const stored=localStorage.getItem(jewelResultKey);
-  const result=buffered?.id===id?buffered:JSON.parse(stored);
-  if(result?.id!==id)return false;
-  localStorage.setItem(jewelResultKey+':unavailable:'+id,JSON.stringify(result));
-  if(JSON.parse(stored)?.id===id)localStorage.removeItem(jewelResultKey);
-  return true;
- }catch{return false;}
 }
 async function jewelRequest(action,payload){
  const response=await fetch('/api/kingdom/jewel/'+action,{
@@ -378,7 +345,6 @@ async function claimJewelCloud(){
  jewelOwnedRun=remote.id;
  const pending=readJewelResult();
  if(pending?.id===remote.id&&pending.cloudRevision===remote.revision){
-  try{await jewelCloud('save',pending.id,{result:pending});}catch(error){if(error.status===409)throw error;}
   jewelShared=null;
   return null;
  }
@@ -409,7 +375,7 @@ async function claimJewelCloud(){
  if(raw&&raw!==JSON.stringify(data.run))preserveJewelLocal(runKey,raw);
  return data.run;
 }
-let jewelStage=null,jewelStageAt=0;
+let jewelStage=null,jewelStageSave=null,jewelStageAt=0;
 function stageJewelVerification(){
  const run=jewelRun;
  if(!run||jewelOwnedRun!==run.id||jewelStage||jewelBusy||jewelUploading||
@@ -420,7 +386,9 @@ function stageJewelVerification(){
   const snapshot=readRun();
   if(snapshot?.jewelRun.id!==run.id)return;
   // Commit the resume snapshot before moving the authoritative cursor.
-  const reply=await jewelCloud('save',run.id,{run:snapshot});
+  jewelStageSave=jewelCloud('save',run.id,{run:snapshot});
+  let reply;
+  try{reply=await jewelStageSave;}finally{jewelStageSave=null;}
   const raw=readRun();
   if(raw?.jewelRun.id===run.id&&raw.jewelRun.frames.length>=snapshot.jewelRun.frames.length){
    try{localStorage.setItem(runKey,JSON.stringify({...raw,cloudRevision:reply.revision}));}catch{}
@@ -467,7 +435,7 @@ async function saveJewelCloudProgress(){
 
 async function beginKingdomJewel(){
  if(!jewelReady||jewelBusy||jewelUploading)return;
- if(jewelStage)await jewelStage;
+ if(jewelStage&&!over)await jewelStage;
  if(jewelBusy||jewelUploading)return;
  if(!jewelLive){
   if(jewelConnectionExpected){
@@ -520,7 +488,7 @@ function readJewelResult(){
    run.pendingReceipt=progress.pendingReceipt;
    run.verifySliceSize=progress.checkpointMode==='stored-gzip'?progress.verifySliceSize:null;
   }
-  return run?.id===unavailableJewelResult?null:run;
+  return run;
  }catch{return pendingJewelFinish;}
 }
 function saveJewelResult(run){
@@ -551,7 +519,6 @@ function finishJewelReceipt(run,receipt){
     !Number.isSafeInteger(receipt.crowns)||!Number.isSafeInteger(receipt.points)){
   throw new Error('王国の正式な受取結果を確認できませんでした。');
  }
- jewelRetryDelay=1500;
  sharedJewelAlbumBest=Math.max(sharedJewelAlbumBest,receipt.score);
  showJewelReceipt(receipt);
  clearCompletedJewelSave(run.id);
@@ -581,109 +548,100 @@ function acceptJewelCursor(run,receipt){
   saveJewelReceiptProgress(run);
  }
 }
-let jewelRetryTimer=null,jewelRetryDelay=1500,rejectedJewelRun=null;
+
 function resumeJewelDelivery(){
  const run=readJewelResult();
- if(run&&run.id!==rejectedJewelRun&&navigator.onLine!==false&&(!jewelShared||jewelOwnedRun===run.id)&&(!jewelOwnedRun||jewelOwnedRun===run.id))void receiveJewelResult(run);
-}
-function scheduleJewelDelivery(){
- if(jewelRetryTimer!==null)return;
- jewelRetryTimer=setTimeout(()=>{
-  jewelRetryTimer=null;
-  if(!document.hidden)resumeJewelDelivery();
- },jewelRetryDelay);
- jewelRetryDelay=Math.min(30000,jewelRetryDelay*2);
+ if(run&&navigator.onLine!==false&&(!jewelShared||jewelOwnedRun===run.id)&&(!jewelOwnedRun||jewelOwnedRun===run.id))void receiveJewelResult(run);
 }
 window.addEventListener('online',resumeJewelDelivery);
 window.addEventListener('pageshow',resumeJewelDelivery);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeJewelDelivery();});
 async function receiveJewelResult(run){
- if(jewelUploading||jewelBusy)return;
- clearTimeout(jewelRetryTimer);
- jewelRetryTimer=null;
+ return enqueueJewelResult(run);
+}
+let jewelQueueTimer=null,jewelQueueWorking=false;
+function scheduleJewelQueue(delay=250){
+ clearTimeout(jewelQueueTimer);
+ if(document.hidden)return;
+ jewelQueueTimer=setTimeout(workJewelQueue,delay);
+}
+async function workJewelQueue(){
+ if(jewelQueueWorking||document.hidden||navigator.onLine===false)return;
+ if(jewelBusy||jewelStage){scheduleJewelQueue(1000);return;}
+ jewelQueueWorking=true;
+ try{
+  const worked=await jewelRequest('queue',{action:'work'});
+  if(worked.settled){
+   void syncJewelProfile().catch(()=>{});
+   if($('panel').open&&$('panelTitle').textContent==='思い出アルバム')renderAlbum();
+   if(!started&&!$('result').hidden){
+    const receipt=await readJewelReceipt(worked.id);
+    if(!started&&receipt?.finished_ms!=null&&worked.id===jewelVisibleResultId){
+     showJewelReceipt(receipt);
+     statusEl.textContent='正式結果保存済み';
+    }
+   }
+  }
+  if(worked.idle){
+   const state=await jewelRead('queue');
+   if(state.blocked&&!$('result').hidden&&over)
+    $('rewardLimit').textContent='確認が必要な終了記録があります。王国に保存済みです。';
+   if(readJewelResult()&&state.pending<4&&!jewelBusy)void resumeJewelDelivery();
+   return;
+  }
+  scheduleJewelQueue(worked.busy?1500:250);
+ }catch(error){
+  if(![400,401,403,404].includes(error.status))scheduleJewelQueue(5500);
+ }finally{jewelQueueWorking=false;}
+}
+let jewelVisibleResultId=null;
+async function enqueueJewelResult(run){
+ if(jewelBusy||jewelUploading)return;
+ jewelBusy=true;
  jewelUploading=true;
+ jewelVisibleResultId=run.id;
  stopLoop();
  started=false;
  over=true;
  $('startOverlay').hidden=true;
- $('retry').hidden=false;
  $('suspend').hidden=true;
+ $('retry').hidden=false;
+ $('result').hidden=false;
  scoreEl.textContent=run.displayScore.toLocaleString('ja-JP');
  nextEl.textContent='—';
- $('result').hidden=false;
  $('finalScore').textContent=run.displayScore.toLocaleString('ja-JP');
- $('rewardCrown').textContent='確認中';
- $('rewardPoint').textContent='確認中';
- $('rewardLimit').textContent='プレイを検証しています。';
- let sliceSize=Number.isInteger(run.verifySliceSize)
-  ?Math.max(1,Math.min(64,run.verifySliceSize))
-  :((run.cursor??0)>0?16:64);
- let retries=0;
+ $('rewardCrown').textContent='確認待ち';
+ $('rewardPoint').textContent='確認待ち';
+ $('rewardLimit').textContent='終了記録を王国に保存しています。';
  try{
-  const initial=await readJewelReceipt(run.id);
-  if(!initial){archiveJewelResult(run.id);return;}
-  if(initial.finished_ms!==null){finishJewelReceipt(run,initial);return;}
-  acceptJewelCursor(run,initial);
-  if(run.verifySliceSize==null&&initial.frame_cursor>0)sliceSize=16;
-  while((run.cursor??0)<run.frames.length){
-   const cursor=run.cursor??0;
-   const frames=run.frames.slice(cursor,cursor+sliceSize);
-   run.pendingReceipt??=crypto.randomUUID();
-   saveJewelReceiptProgress(run);
-   let result;
-   try{
-    result=await jewelRequest('verify',{id:run.id,cursor,frames,receipt:run.pendingReceipt,owner:jewelOwnedRun===run.id?jewelSharedOwner:null});
-   }catch(error){
-    const shrinkable=error.status===undefined||error.status===413||error.status>=500;
-    const transient=shrinkable||error.status===409||error.status===429;
-    if(!transient)throw error;
-    if(shrinkable&&sliceSize>1){
-     sliceSize=Math.max(1,Math.floor(sliceSize/2));
-     run.verifySliceSize=sliceSize;
-     saveJewelReceiptProgress(run);
-     retries=0;
-    }else if(++retries>3)throw error;
-    await new Promise(resolve=>setTimeout(resolve,250*Math.max(1,retries)));
-    const saved=await readJewelReceipt(run.id);
-    if(!saved){archiveJewelResult(run.id);return;}
-    if(saved.finished_ms!==null){finishJewelReceipt(run,saved);return;}
-    acceptJewelCursor(run,saved);
-    continue;
-   }
-   if(result.finished_ms!==null){finishJewelReceipt(run,result);return;}
-   acceptJewelCursor(run,result);
-   if(run.cursor<=cursor)throw new Error('王国の検証位置が進みませんでした。');
-   retries=0;
-   $('rewardLimit').textContent='プレイを検証しています。 '+Math.floor(run.cursor/run.frames.length*100)+'%';
-  }
-  const incomplete=new Error('王国側でゲームの終了を確認できませんでした。');
-  incomplete.status=422;
-  throw incomplete;
+  if(jewelStageSave)await jewelStageSave;
+  const snapshot=await packJewelSave({result:run});
+  const result=await jewelRequest('queue',{
+   action:'enqueue',id:run.id,owner:jewelSharedOwner,revision:jewelSharedRevision,snapshot
+  });
+  if(!result.queued||result.id!==run.id)throw new Error('終了記録の保存を確認できませんでした。');
+  jewelOwnedRun=null;
+  jewelShared=null;
+  clearCompletedJewelSave(run.id);
+  statusEl.textContent='リトライできます。';
+  $('rewardLimit').textContent='プレイ結果を保存しました。報酬は確認完了後に反映されます。';
+  scheduleJewelQueue();
  }catch(error){
-  if(error.status===404){archiveJewelResult(run.id);return;}
-  if(error.status===412){
-   jewelOwnedRun=null;
-   rejectedJewelRun=run.id;
-   statusEl.textContent='終了結果を保持しています。';
-   $('rewardCrown').textContent='未確定';
-   $('rewardPoint').textContent='未確定';
-   $('rewardLimit').textContent='保存の操作権が変更されました。「リトライ」で王国の最新状態を確認できます。';
-   return;
+  if(error.status===409){
+   try{
+    const receipt=await readJewelReceipt(run.id);
+    if(receipt?.finished_ms!=null){finishJewelReceipt(run,receipt);return;}
+   }catch{}
   }
-  const retryable=error.status===undefined||error.status===409||error.status===429||error.status>=500;
-  if(!retryable)rejectedJewelRun=run.id;
-  statusEl.textContent=retryable?'正式結果の確認待ちです。通信が戻ると自動で確認します。':'正式結果を確定できませんでした。';
-  $('rewardCrown').textContent='未確定';
-  $('rewardPoint').textContent='未確定';
-  const status=$('rewardLimit');
-  if(retryable){
-   status.textContent=error.message+' ／ 自動で再確認します。';
-   scheduleJewelDelivery();
-   return;
-  }
-  status.textContent=error.message+' ／ 終了記録は保持しています。';
- }finally{jewelUploading=false;}
+  $('rewardLimit').textContent=error.status===429?
+   '王国の確認待ちが4件あります。この結果は端末に保持されています。':
+   '王国への保存を確認できませんでした。端末に残っている終了記録を「リトライ」から再送できます。';
+  if(error.status===429)scheduleJewelQueue();
+ }finally{jewelBusy=false;jewelUploading=false;}
 }
+window.addEventListener('online',()=>{if(jewelLive)scheduleJewelQueue();});
+document.addEventListener('visibilitychange',()=>{if(jewelLive&&!document.hidden)scheduleJewelQueue();});
+
 function snapshotLiveJewel(){
  return window.KingdomJewelCodec.encode({
   engine:{...engine,events:{}},active:[...active],nextId:Matter.Common._nextId,
@@ -778,7 +736,7 @@ $('resumeGame').onclick=async()=>{
  if(jewelLive&&over){
   const pending=readJewelResult();
   if(jewelBusy||jewelUploading){
-   statusEl.textContent='前回の正式結果を処理中です。確定後にリトライできます。';
+   statusEl.textContent='終了記録を保存しています。保存が完了するとリトライできます。';
    return;
   }
   if(pending){
@@ -793,7 +751,6 @@ $('resumeGame').onclick=async()=>{
     }else if(jewelShared&&jewelShared.id!==pending.id){
      throw new Error('王国に別のプレイが保存されています。終了記録はこの端末に保持しています。');
     }
-    rejectedJewelRun=null;
    }catch(error){$('rewardLimit').textContent=error.message;return;}
    finally{jewelBusy=false;}
    resumeJewelDelivery();
@@ -844,6 +801,7 @@ let raf=0,previous=0,acc=0;function stopLoop(){if(raf)cancelAnimationFrame(raf);
   $('resumeInfo').textContent='以前の途中保存を確認できませんでした。ページを開き直してください。';
  }).finally(()=>{
   jewelReady=true;
+  scheduleJewelQueue();
   $('startGame').disabled=false;
   $('resumeGame').disabled=false;
   const pending=readJewelResult();
