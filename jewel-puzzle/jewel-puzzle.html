@@ -104,6 +104,7 @@ async function jewelRead(action){
 async function syncJewelProfile(){
  jewelProfile=await jewelRead('profile');
  document.querySelector('.guest').textContent=jewelProfile.name+' ｜ クラウン：'+jewelProfile.wallet+' C';
+ // Keep the local best for still effects. The BEST display reads only the official profile.
  saved.best=Math.max(saved.best,Number(jewelProfile.best)||0);
  saved.highest=Math.max(saved.highest,Number(jewelProfile.highest)||0);
  stats();
@@ -149,7 +150,11 @@ function renderKingdomJewelProfile(root){
   skinCards(root,true,activeSkin);
  }).catch(error=>{summary.textContent=error.message;});
 }
-const key=jewelLive?'jewelPuzzle.kingdom.settings:'+jewelIdentity:'jewelPuzzle.preview.v2';const testMode=requestedTest;let saved={best:0,highest:0,plays:0,se:true,volume:0.3,bgm:true,bgmVolume:0.5,records:[]};if(!testMode){try{Object.assign(saved,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}}if(testMode){saved={best:0,highest:0,plays:0,se:saved.se,volume:saved.volume,bgm:saved.bgm,bgmVolume:saved.bgmVolume,records:[],bgmConfiguredV12:true}}if(!saved.bgmConfiguredV12){saved.bgm=true;saved.bgmConfiguredV12=true;saved.bgmVolume=0.5;save();}if(!Array.isArray(saved.records))saved.records=[];function save(){if(testMode)return;try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}function stats(){$('best').textContent=saved.best;$('highest').textContent=saved.highest}stats();let testWallet=2000,testOwned=false,activeSkin='jewels';
+const key=jewelLive?'jewelPuzzle.kingdom.settings:'+jewelIdentity:'jewelPuzzle.preview.v2';const testMode=requestedTest;let saved={best:0,highest:0,plays:0,se:true,volume:0.3,bgm:true,bgmVolume:0.5,records:[]};if(!testMode){try{Object.assign(saved,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}}if(testMode){saved={best:0,highest:0,plays:0,se:saved.se,volume:saved.volume,bgm:saved.bgm,bgmVolume:saved.bgmVolume,records:[],bgmConfiguredV12:true}}if(!saved.bgmConfiguredV12){saved.bgm=true;saved.bgmConfiguredV12=true;saved.bgmVolume=0.5;save();}if(!Array.isArray(saved.records))saved.records=[];function save(){if(testMode)return;try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}function stats(){
+ const best=jewelLive?jewelProfile?.best:saved.best;
+ $('best').textContent=Number.isFinite(best)?best:'—';
+ $('highest').textContent=saved.highest;
+}stats();let testWallet=2000,testOwned=false,activeSkin='jewels';
 function skinUrls(){return activeSkin==='residents'?residentUrls:imageUrls}
 function refreshProgress(){const root=$('progress');root.replaceChildren();skinUrls().forEach((url,i)=>{const el=document.createElement('span'),im=new Image();el.textContent=i+1;im.alt='Lv.'+(i+1);im.onload=()=>el.replaceChildren(im);im.src=url;root.append(el)})}
 refreshProgress();
