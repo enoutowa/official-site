@@ -376,13 +376,14 @@ async function claimJewelCloud(){
  jewelSharedRevision=remote.revision;
  const claimed=await jewelCloud('claim',remote.id);
  jewelOwnedRun=remote.id;
- jewelShared=null;
  const pending=readJewelResult();
  if(pending?.id===remote.id&&pending.cloudRevision===remote.revision){
   try{await jewelCloud('save',pending.id,{result:pending});}catch(error){if(error.status===409)throw error;}
+  jewelShared=null;
   return null;
  }
  if(!claimed.snapshot){
+  jewelShared=null;
   const local=readRun();
   if(local?.jewelRun.id===remote.id)return local;
   jewelRun={id:remote.id,seed:remote.seed,frames:[]};
@@ -396,10 +397,11 @@ async function claimJewelCloud(){
   if(raw&&raw!==JSON.stringify(data.result))preserveJewelLocal(jewelResultKey,raw);
   pendingJewelFinish=data.result;
   saveJewelResult(data.result);
-  void receiveJewelResult(data.result);
+  jewelShared=null;
   return null;
  }
  if(data.run?.jewelRun.id!==remote.id)throw new Error('王国の途中保存を確認できませんでした。');
+ jewelShared=null;
  const raw=localStorage.getItem(runKey);
  const local=readRun();
  if(local?.jewelRun.id===remote.id&&local.cloudRevision===remote.revision&&
@@ -484,6 +486,7 @@ function saveJewelReceiptProgress(run){
  }));}catch{}
 }
 function showJewelReceipt(result){
+ scoreEl.textContent=result.score.toLocaleString('ja-JP');
  $('finalScore').textContent=result.score.toLocaleString('ja-JP');
  $('rewardCrown').textContent='+'+result.crowns;
  $('rewardPoint').textContent='+'+result.points+' 王国PT';
@@ -551,6 +554,14 @@ async function receiveJewelResult(run){
  clearTimeout(jewelRetryTimer);
  jewelRetryTimer=null;
  jewelUploading=true;
+ stopLoop();
+ started=false;
+ over=true;
+ $('startOverlay').hidden=true;
+ $('retry').hidden=false;
+ $('suspend').hidden=true;
+ scoreEl.textContent=run.displayScore.toLocaleString('ja-JP');
+ nextEl.textContent='—';
  $('result').hidden=false;
  $('finalScore').textContent=run.displayScore.toLocaleString('ja-JP');
  $('rewardCrown').textContent='確認中';
@@ -663,27 +674,48 @@ if(saved.se&&saved.volume>0&&audio?.state==='running'){try{const t=audio.current
 }
 function merge(){for(const [a,b] of queue){if(!active.has(a)||!active.has(b))continue;if(a.level===9&&b.level===9){fullClear(a,b);break}active.delete(a);active.delete(b);World.remove(engine.world,[a,b]);const l=a.level+1,r=radii[l],g=gem(Math.max(r,Math.min(360-r,(a.position.x+b.position.x)/2)),Math.min(500-r,(a.position.y+b.position.y)/2),l);World.add(engine.world,g);active.add(g);g.lineTime=Math.max(a.lineTime||0,b.lineTime||0);g.lineGrace=g.lineTime>0?0:500;score+=10*l;runHighest=Math.max(runHighest,l+1);saved.highest=Math.max(saved.highest,l+1);const old=saved.best;saved.best=Math.max(saved.best,score);unlockCheck(old);stats();sound(l);update()}if(queue.length)checkpoint();queue=[]}
 function removeMax(e){const rect=c.getBoundingClientRect(),px=(e.clientX-rect.left-c.clientLeft)*360/c.clientWidth,py=(e.clientY-rect.top-c.clientTop)*500/c.clientHeight;for(const b of [...active].reverse()){if(b.level!==9||Math.hypot(px-b.position.x,py-b.position.y)>radii[9])continue;if(jewelLive)jewelAction={type:'remove',x:px,y:py,at:jewelNow(performance.now())};active.delete(b);World.remove(engine.world,b);for(let j=0;j<24;j++){const a=j*Math.PI/12;particles.push({x:b.position.x,y:b.position.y,vx:Math.cos(a)*(45+Math.random()*85),vy:Math.sin(a)*(45+Math.random()*85),life:650})}sound(9);checkpoint();return true}return false}function aim(e){const rect=c.getBoundingClientRect(),scale=c.clientWidth/360,left=rect.left+c.clientLeft;x=Math.max(radii[current],Math.min(360-radii[current],(e.clientX-left)/scale))}let gesture=null;c.addEventListener('pointerdown',e=>{if(!started||over||panel.open||!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};aim(e)});c.addEventListener('pointermove',e=>{if(!started||over||panel.open)return;if(gesture&&gesture.id===e.pointerId&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>10)gesture.moved=true;if(e.pointerType==='mouse')aim(e)});c.addEventListener('pointercancel',()=>{gesture=null});c.addEventListener('pointerleave',()=>{gesture=null});c.addEventListener('pointerup',e=>{const g0=gesture;gesture=null;if(!started||!g0||g0.id!==e.pointerId||g0.moved||Math.hypot(e.clientX-g0.x,e.clientY-g0.y)>10)return;syncMusic();aim(e);const now=performance.now();if(over||panel.open||clearFX>0||(jewelLive&&jewelAction))return;if(removeMax(e))return;if(now-lastDrop<550)return;if(saved.se){try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}}if(jewelLive)jewelAction={type:'drop',x,at:jewelNow(now)};const g=gem(x,35,current);World.add(engine.world,g);active.add(g);g.lineGrace=700;runHighest=Math.max(runHighest,current+1);saved.highest=Math.max(saved.highest,runHighest);stats();lastDrop=now;current=next;next=random();x=Math.max(radii[current],Math.min(360-radii[current],x));update();checkpoint()});function begin(r=null){gesture=null;stopLoop();clearTimeout(toastTimer);$('unlockToast').hidden=true;started=true;$('startOverlay').hidden=true;$('retry').hidden=false;$('suspend').hidden=testMode;reset();pending=[];if(r){score=r.score;runHighest=r.highest;current=r.current;next=r.next;x=r.x;pending=Array.isArray(r.pending)?r.pending.filter(i=>Number.isInteger(i)&&i>=0&&i<memoryScores.length):[];for(const v of r.bodies){const g=gem(v.x,v.y,v.l);Body.setAngle(g,v.a);Body.setVelocity(g,{x:v.vx,y:v.vy});Body.setAngularVelocity(g,v.av);World.add(engine.world,g);g.lineTime=Math.max(0,Math.min(3000,Number(v.lt)||0));g.lineGrace=Math.max(0,Math.min(500,Number(v.lg)||0));active.add(g)}if(jewelLive&&r.physics){jewelRun=r.jewelRun;restoreLiveJewel(r.physics);}update()}checkpoint();syncMusic();if(!document.hidden&&!panel.open&&!suspendDialog.open&&!unlockDialog.open){previous=performance.now();frame(previous)}else startLoop()}
-$('startGame').onclick=()=>{if(!jewelReady)return;if(readRun()&&!confirm('途中データを破棄して新しいゲームを始めますか？'))return;void beginKingdomJewel()};$('resumeGame').onclick=async()=>{
+$('startGame').onclick=()=>{
+ if(!jewelReady||jewelBusy||jewelUploading)return;
+ if(jewelShared){
+  $('resumeInfo').hidden=false;
+  $('resumeInfo').textContent='保存済みのプレイがあります。「前回の続き」で再開するか、終了結果を確認してください。';
+  return;
+ }
+ if(!readJewelResult()&&readRun()&&!confirm('途中データを破棄して新しいゲームを始めますか？'))return;
+ void beginKingdomJewel();
+};
+$('resumeGame').onclick=async()=>{
  if(!jewelReady||jewelBusy||jewelUploading)return;
  if(!jewelLive){const local=readRun();if(local)begin(local);return;}
+ const info=$('resumeInfo');
+ info.hidden=false;
+ info.textContent='王国の保存内容を確認しています。';
  jewelBusy=true;
+ $('resumeGame').disabled=true;
+ $('startGame').disabled=true;
  try{
   await refreshJewelCloud();
   if(jewelShared){
    const shared=await claimJewelCloud();
    if(shared)begin(shared);
-  }else{
-   const pending=readJewelResult();
-   if(pending)return;
+  }else if(!readJewelResult()){
    const local=readRun();
-   if(!local)return;
+   if(!local){home();return;}
    jewelSharedRevision=0;
    await jewelCloud('import',local.jewelRun.id,{run:local});
    jewelOwnedRun=local.jewelRun.id;
    begin(local);
   }
- }catch(error){statusEl.textContent=error.message;}
- finally{jewelBusy=false;if(readJewelResult())resumeJewelDelivery();}
+ }catch(error){
+  info.hidden=false;
+  info.textContent=error.message+' 保存内容を確認するには、もう一度「前回の続き」を押してください。';
+ }
+ finally{
+  jewelBusy=false;
+  $('resumeGame').disabled=false;
+  $('startGame').disabled=false;
+  if(readJewelResult())resumeJewelDelivery();
+ }
 };$('retry').onclick=async()=>{
  if(!over&&!confirm('現在のプレイを破棄しますか？'))return;
  if(jewelLive&&over){
@@ -739,10 +771,17 @@ let raf=0,previous=0,acc=0;function stopLoop(){if(raf)cancelAnimationFrame(raf);
  void syncJewelProfile().catch(()=>{});
  $('jewel-preview-footer').hidden=true;
  statusEl.textContent='保存データを確認しています。';
+ $('resumeInfo').hidden=false;
+ $('resumeInfo').textContent=statusEl.textContent;
+ $('startGame').disabled=true;
+ $('resumeGame').disabled=true;
  void recoverJewelSaves().then(async()=>{home();await refreshJewelCloud();}).catch(()=>{
-  statusEl.textContent='以前の途中保存を確認できませんでした。新しいゲームを始めるか、ページを開き直せます。';
+  $('resumeInfo').hidden=false;
+  $('resumeInfo').textContent='以前の途中保存を確認できませんでした。ページを開き直してください。';
  }).finally(()=>{
   jewelReady=true;
+  $('startGame').disabled=false;
+  $('resumeGame').disabled=false;
   const pending=readJewelResult();
   if(pending&&!jewelShared)void receiveJewelResult(pending);
  });
