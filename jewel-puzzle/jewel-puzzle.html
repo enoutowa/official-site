@@ -207,7 +207,7 @@ if(jewelLive&&typeof mountKingdomBgmPicker==='function'){
   $('rewardCrown').textContent='確認中';$('rewardPoint').textContent='確認中';
   $('rewardLimit').textContent='終了記録を王国へ保存しています。';
   jewelBusy=true;
-  void jewelCloud('save',result.id,{result}).catch(error=>{
+  void Promise.resolve(jewelStage).then(()=>jewelCloud('save',result.id,{result})).catch(error=>{
    if(error.status===409){statusEl.textContent='別端末で更新されました。結果はこの端末に保持しています。';return false;}
   }).then(allowed=>{
    jewelBusy=false;
@@ -409,7 +409,52 @@ async function claimJewelCloud(){
  if(raw&&raw!==JSON.stringify(data.run))preserveJewelLocal(runKey,raw);
  return data.run;
 }
+let jewelStage=null,jewelStageAt=0;
+function stageJewelVerification(){
+ const run=jewelRun;
+ if(!run||jewelOwnedRun!==run.id||jewelStage||jewelBusy||jewelUploading||
+    run.frames.length-(run.cursor??0)<96||performance.now()<jewelStageAt)return;
+ jewelStageAt=performance.now()+10000;
+ jewelStage=(async()=>{
+  if(!checkpoint())return;
+  const snapshot=readRun();
+  if(snapshot?.jewelRun.id!==run.id)return;
+  // Commit the resume snapshot before moving the authoritative cursor.
+  const reply=await jewelCloud('save',run.id,{run:snapshot});
+  const raw=readRun();
+  if(raw?.jewelRun.id===run.id&&raw.jewelRun.frames.length>=snapshot.jewelRun.frames.length){
+   try{localStorage.setItem(runKey,JSON.stringify({...raw,cloudRevision:reply.revision}));}catch{}
+  }
+  const stored=await readJewelReceipt(run.id);
+  if(!stored||stored.finished_ms!==null)return;
+  acceptJewelCursor(run,stored);
+  let size=run.verifySliceSize??64;
+  while(started&&!over&&!jewelBusy&&!document.hidden&&jewelOwnedRun===run.id&&
+        (run.cursor??0)<snapshot.jewelRun.frames.length){
+   const cursor=run.cursor??0;
+   const frames=snapshot.jewelRun.frames.slice(cursor,cursor+size);
+   const receipt=crypto.randomUUID();
+   try{
+    const progress=await jewelRequest('verify',{
+     id:run.id,cursor,frames,receipt,owner:jewelSharedOwner,progressOnly:true
+    });
+    if(progress.finished_ms!==null||progress.frame_cursor<=cursor)return;
+    acceptJewelCursor(run,progress);
+   }catch(error){
+    if(size>1&&(error.status===undefined||error.status===413||error.status>=500)){
+     size=Math.max(1,Math.floor(size/2));
+     run.verifySliceSize=size;
+     saveJewelReceiptProgress(run);
+    }
+    // End the background pass on network errors or a changed save owner.
+    return;
+   }
+  }
+ })().catch(()=>{}).finally(()=>{jewelStage=null;});
+}
+
 async function saveJewelCloudProgress(){
+ if(jewelStage)await jewelStage;
  if(!checkpoint())throw new Error('端末に保存できませんでした。');
  const saved=readRun();
  if(!saved?.jewelRun.id)throw new Error('途中保存を確認できませんでした。');
@@ -422,6 +467,8 @@ async function saveJewelCloudProgress(){
 
 async function beginKingdomJewel(){
  if(!jewelReady||jewelBusy||jewelUploading)return;
+ if(jewelStage)await jewelStage;
+ if(jewelBusy||jewelUploading)return;
  if(!jewelLive){
   if(jewelConnectionExpected){
    statusEl.textContent='正式プレイを開始できませんでした。王国にログインし、施設を開き直してください。';
@@ -471,7 +518,7 @@ function readJewelResult(){
   if(run&&progress?.id===run.id){
    run.cursor=progress.cursor;
    run.pendingReceipt=progress.pendingReceipt;
-   run.verifySliceSize=progress.verifySliceSize;
+   run.verifySliceSize=progress.checkpointMode==='stored-gzip'?progress.verifySliceSize:null;
   }
   return run?.id===unavailableJewelResult?null:run;
  }catch{return pendingJewelFinish;}
@@ -482,7 +529,8 @@ function saveJewelResult(run){
 }
 function saveJewelReceiptProgress(run){
  try{localStorage.setItem(jewelReceiptKey,JSON.stringify({
-  id:run.id,cursor:run.cursor??0,pendingReceipt:run.pendingReceipt??null,verifySliceSize:run.verifySliceSize??null
+  id:run.id,cursor:run.cursor??0,pendingReceipt:run.pendingReceipt??null,
+  checkpointMode:'stored-gzip',verifySliceSize:run.verifySliceSize??null
  }));}catch{}
 }
 function showJewelReceipt(result){
@@ -767,6 +815,7 @@ $('discardExit').onclick=async()=>{
  if(jewelBusy||!confirm('途中データを破棄しますか？'))return;
  jewelBusy=true;
  try{
+  if(jewelStage)await jewelStage;
   if(jewelOwnedRun){await jewelCloud('discard',jewelOwnedRun);jewelOwnedRun=null;}
   clearRun();suspendDialog.close();home();
  }catch(error){alert(error.message);}finally{jewelBusy=false;}
@@ -825,5 +874,5 @@ $('testReset').onclick=()=>{testWallet=2000;testOwned=false;activeSkin='jewels';
   jewelResetAccumulator=false;
   jewelAction=null;
  }
- acc+=dt;while(acc>=1000/60){Engine.update(engine,1000/60);merge();acc-=1000/60}danger=checkDanger(dt);if(danger>0)statusEl.textContent="⚠ ライン超過：残り "+Math.max(0,(3000-danger)/1000).toFixed(1)+" 秒";else statusEl.textContent="好きな位置をタップして落とそう";if(danger>=3000){over=true;if(!jewelLive||!jewelRun)clearRun();$('resumeGame').hidden=true;$('resumeInfo').hidden=true;$('suspend').hidden=true;finish();showUnlock();if(!jewelLive||!jewelRun)statusEl.textContent='ゲームオーバー！ スコア '+score}}if(!over&&now-lastAuto>=1000){lastAuto=now;checkpoint()}ctx.clearRect(0,0,360,500);ctx.strokeStyle=danger?(Math.floor(now/180)%2?'#ff4545':'#ffb0a0'):'#e3a0b4';ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(0,LIMIT_Y);ctx.lineTo(360,LIMIT_Y);ctx.stroke();ctx.setLineDash([]);for(const b of active)drawGem(b.position.x,b.position.y,b.level,b.angle);for(const p of particles){p.life-=dt;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;ctx.save();ctx.globalAlpha=Math.max(0,p.life/650);ctx.fillStyle="#ffdf88";ctx.translate(p.x,p.y);ctx.rotate(Math.PI/4);ctx.fillRect(-2,-2,4,4);ctx.restore()}particles=particles.filter(p=>p.life>0);if(!over){ctx.globalAlpha=.35;ctx.strokeStyle='#d8c4a0';ctx.beginPath();ctx.moveTo(x,35);ctx.lineTo(x,500);ctx.stroke();ctx.globalAlpha=1;drawGem(x,35,current)}else{ctx.fillStyle='#21192eee';ctx.fillRect(0,200,360,90);ctx.fillStyle='#f1d38c';ctx.textAlign='center';ctx.font='bold 24px system-ui';ctx.fillText('GAME OVER',180,238);ctx.font='18px system-ui';ctx.fillText('SCORE '+score,180,268)}if(runCleared&&score>=5000&&clearFX>0&&!over){const p=1-clearFX/1800;ctx.save();ctx.globalAlpha=Math.min(1,clearFX/350);ctx.strokeStyle='#ffe6a0';ctx.lineWidth=5;ctx.beginPath();ctx.arc(180,250,Math.max(1,p*340),0,Math.PI*2);ctx.stroke();ctx.fillStyle='#24142be8';ctx.fillRect(12,195,336,105);ctx.textAlign='center';ctx.fillStyle='#ffe7a0';ctx.font='bold 26px system-ui';ctx.fillText('PERFECT CLEAR!!',180,235);ctx.font='bold 24px system-ui';ctx.fillText('+5,000',180,272);ctx.restore()}if(!over&&!document.hidden&&!panel.open&&!suspendDialog.open&&!unlockDialog.open)raf=requestAnimationFrame(frame)}startLoop()}
+ acc+=dt;while(acc>=1000/60){Engine.update(engine,1000/60);merge();acc-=1000/60}danger=checkDanger(dt);if(danger>0)statusEl.textContent="⚠ ライン超過：残り "+Math.max(0,(3000-danger)/1000).toFixed(1)+" 秒";else statusEl.textContent="好きな位置をタップして落とそう";if(danger<3000&&jewelLive) stageJewelVerification();if(danger>=3000){over=true;if(!jewelLive||!jewelRun)clearRun();$('resumeGame').hidden=true;$('resumeInfo').hidden=true;$('suspend').hidden=true;finish();showUnlock();if(!jewelLive||!jewelRun)statusEl.textContent='ゲームオーバー！ スコア '+score}}if(!over&&now-lastAuto>=1000){lastAuto=now;checkpoint()}ctx.clearRect(0,0,360,500);ctx.strokeStyle=danger?(Math.floor(now/180)%2?'#ff4545':'#ffb0a0'):'#e3a0b4';ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(0,LIMIT_Y);ctx.lineTo(360,LIMIT_Y);ctx.stroke();ctx.setLineDash([]);for(const b of active)drawGem(b.position.x,b.position.y,b.level,b.angle);for(const p of particles){p.life-=dt;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;ctx.save();ctx.globalAlpha=Math.max(0,p.life/650);ctx.fillStyle="#ffdf88";ctx.translate(p.x,p.y);ctx.rotate(Math.PI/4);ctx.fillRect(-2,-2,4,4);ctx.restore()}particles=particles.filter(p=>p.life>0);if(!over){ctx.globalAlpha=.35;ctx.strokeStyle='#d8c4a0';ctx.beginPath();ctx.moveTo(x,35);ctx.lineTo(x,500);ctx.stroke();ctx.globalAlpha=1;drawGem(x,35,current)}else{ctx.fillStyle='#21192eee';ctx.fillRect(0,200,360,90);ctx.fillStyle='#f1d38c';ctx.textAlign='center';ctx.font='bold 24px system-ui';ctx.fillText('GAME OVER',180,238);ctx.font='18px system-ui';ctx.fillText('SCORE '+score,180,268)}if(runCleared&&score>=5000&&clearFX>0&&!over){const p=1-clearFX/1800;ctx.save();ctx.globalAlpha=Math.min(1,clearFX/350);ctx.strokeStyle='#ffe6a0';ctx.lineWidth=5;ctx.beginPath();ctx.arc(180,250,Math.max(1,p*340),0,Math.PI*2);ctx.stroke();ctx.fillStyle='#24142be8';ctx.fillRect(12,195,336,105);ctx.textAlign='center';ctx.fillStyle='#ffe7a0';ctx.font='bold 26px system-ui';ctx.fillText('PERFECT CLEAR!!',180,235);ctx.font='bold 24px system-ui';ctx.fillText('+5,000',180,272);ctx.restore()}if(!over&&!document.hidden&&!panel.open&&!suspendDialog.open&&!unlockDialog.open)raf=requestAnimationFrame(frame)}startLoop()}
 </script></html>
