@@ -178,7 +178,7 @@ function checkDead(){
  const el=$('dead');
  if(deadNoticeRun!==run){dismissDead();deadNoticeRun=run;deadNoticeStatus=null;}
  if(autoRunning||finished){dismissDead();el.hidden=true;deadNoticeStatus=null;return false;}
- const status=progressPlan().status,dead=status==='dead',stalled=status==='unknown';
+ const status=progressPlan().status,dead=status==='dead',stalled=status==='unknown'||cycleStalled;
  if(!dead&&!stalled){dismissDead();el.hidden=true;deadNoticeStatus=null;return false;}
  el.hidden=false;
  $('deadHeading').textContent=dead?'♠ 手詰まり ♠':'♠ 手詰まりの可能性 ♠';
