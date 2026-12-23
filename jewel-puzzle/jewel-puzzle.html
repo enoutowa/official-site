@@ -109,7 +109,7 @@ async function syncJewelProfile(){
  jewelProfile=await jewelRead('profile');
  const before=sharedJewelAlbumBest;
  sharedJewelAlbumBest=Math.max(before,jewelProfile.verified||0);
- if(jewelLastQueuePending>0&&!started&&!unlockDialog.open){
+ if(!started&&!unlockDialog.open){
   memoryScores.forEach((v,i)=>{if(before<v&&sharedJewelAlbumBest>=v)pending.push(i);});
   if(pending.length)showUnlock();
  }
@@ -182,7 +182,7 @@ if(jewelLive&&typeof mountKingdomBgmPicker==='function'){
   if(music.getAttribute('src')===source)return;
   music.src=source;syncMusic();
  });
-}let musicMessage='専用BGMはゲーム開始後に再生します。';function musicNote(msg){musicMessage=msg;const note=$('bgmNote');if(note)note.textContent=msg}music.addEventListener('playing',()=>musicNote('BGM再生中'));music.addEventListener('error',()=>musicNote('音源エラー：'+(music.error?.code||'不明')));function syncMusic(){if(!started||!saved.bgm||document.hidden){music.pause();musicNote(saved.bgm?'BGM待機中':'BGM OFF');return}music.volume=Math.max(0,Math.min(1,Number(saved.bgmVolume)||0));music.muted=false;if(music.paused){if(music.error)music.load();music.play().catch(e=>musicNote('再生できません：'+e.name+'。再生ボタンを押してください。'))}}let audio;function sound(l){if(!saved.se||saved.volume<=0)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=350+l*65;g.gain.setValueAtTime(saved.volume*.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.16)}catch{}}function periodStart(mode){const d=new Date();d.setHours(0,0,0,0);if(mode==='month')d.setDate(1);else if(mode==='week')d.setDate(d.getDate()-((d.getDay()+6)%7));else return 0;return +d}function renderRanking(){}function finish(){if(jewelLive&&jewelRun){jewelRun.displayScore=score;pendingJewelFinish=jewelRun;
+}let musicMessage='専用BGMはゲーム開始後に再生します。';function musicNote(msg){musicMessage=msg;const note=$('bgmNote');if(note)note.textContent=msg}music.addEventListener('playing',()=>musicNote('BGM再生中'));music.addEventListener('error',()=>musicNote('音源エラー：'+(music.error?.code||'不明')));function syncMusic(){if(!started||!saved.bgm||document.hidden){music.pause();musicNote(saved.bgm?'BGM待機中':'BGM OFF');return}music.volume=Math.max(0,Math.min(1,Number(saved.bgmVolume)||0));music.muted=false;if(music.paused){if(music.error)music.load();music.play().catch(e=>musicNote('再生できません：'+e.name+'。再生ボタンを押してください。'))}}let audio;function sound(l){if(!saved.se||saved.volume<=0)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=350+l*65;g.gain.setValueAtTime(saved.volume*.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.16)}catch{}}function periodStart(mode){const d=new Date();d.setHours(0,0,0,0);if(mode==='month')d.setDate(1);else if(mode==='week')d.setDate(d.getDate()-((d.getDay()+6)%7));else return 0;return +d}function renderRanking(){}function finish(){if(jewelLive&&jewelRun){jewelRun.displayScore=score;jewelRun.highest=runHighest;pendingJewelFinish=jewelRun;
  jewelRun.cloudRevision=jewelSharedRevision;
  pendingJewelFinish=jewelRun;
  const backedUp=saveJewelResult(jewelRun);
@@ -836,23 +836,15 @@ async function enqueueJewelResult(run,manual=false){
    run.collection=!!status.collection;
   }
   if(run.collection){
-   const payload={id:run.id,score:run.displayScore,revision:jewelSharedRevision,owner:jewelSharedOwner};
-   if(memoryScores.some(v=>v>sharedJewelAlbumBest&&v<=run.displayScore))
-    payload.snapshot=await packJewelSave({result:{id:run.id,frames:run.frames}});
-   let reply;
-   try{reply=await jewelRequest('collect',payload);}
-   catch(e){
-    if(e.status!==428&&!(e.code==='JEWEL_CONFLICT'&&!payload.snapshot))throw e;
-    payload.snapshot=await packJewelSave({result:{id:run.id,frames:run.frames}});
-    reply=await jewelRequest('collect',payload);
-   }
+   const payload={id:run.id,score:run.displayScore,highest:run.highest??0,revision:jewelSharedRevision,owner:jewelSharedOwner};
+   const reply=await jewelRequest('collect',payload);
    if(reply.id!==run.id||!reply.matched)throw Error('受付未確認');
    jewelOwnedRun=null;jewelShared=null;jewelConflictId=null;
    clearCompletedJewelSave(run.id,run);
    jewelVisibleResultId=reply.queued?run.id:null;
    jewelSaveDelay=350;jewelWaitingCapacity=false;sendTries=0;
    statusEl.textContent='リトライできます。';
-   $('rewardLimit').textContent=reply.queued?'スチル候補を王国に保存しました。確認中も遊べます。':'自己ベストを記録しました。';
+   $('rewardLimit').textContent='プレイ結果・思い出を王国に保存しました。';
    if(reply.queued){pollCount=0;jewelLastQueuePending=null;scheduleJewelQueue();}
    void syncJewelProfile().catch(()=>{});
    return;
@@ -1112,7 +1104,7 @@ $('testReset').onclick=()=>{testWallet=2000;testOwned=false;activeSkin='jewels';
  const dt=Math.max(0,Math.min(50,now-previous));previous=now;clearFX=runCleared&&score>=5000?Math.max(0,Math.min(1800,clearUntil-performance.now())):0;if(!over){
  if(jewelLive&&jewelRun){
   const at=Math.max(jewelNow(now),jewelAction?.at??0);
-  jewelRun.frames.push({dt,at,...(jewelAction?{action:jewelAction}:{}),
+  if(!jewelRun.collection)jewelRun.frames.push({dt,at,...(jewelAction?{action:jewelAction}:{}),
    ...(jewelResetAccumulator?{resetAccumulator:true}:{})});
   jewelResetAccumulator=false;
   jewelAction=null;
