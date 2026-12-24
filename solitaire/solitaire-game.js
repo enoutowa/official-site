@@ -238,7 +238,17 @@ function prepareNew(replaces){
  const ready=$('newGameReady');
  if(ready.open)return;
  ready.querySelector('p').textContent=replaces?'今の記録を終了して新しく始めます。準備ができたらゲーム開始を押してね。':'準備ができたら開始ボタンを押してね。';
- $('readyStart').onclick=()=>{ready.close();if(resumeDialog.open)resumeDialog.close();dismissDead();awayAt=0;void start();};
+ $('readyStart').onclick=async()=>{
+ if(kingdomBusy)return;
+ if(kingdomSolitaire&&sessionActive&&!finished){
+  kingdomBusy=true;
+  try{await solitaireRequest('discard',{id:kingdomRun.id,revision:sharedRevision});}
+  catch(error){ready.querySelector('p').textContent=error.message;return;}
+  finally{kingdomBusy=false;}
+  sessionActive=false;run++;
+ }
+ ready.close();if(resumeDialog.open)resumeDialog.close();dismissDead();awayAt=0;void start();
+ };
  $('readyCancel').onclick=()=>ready.close();
  ready.showModal();
 }
