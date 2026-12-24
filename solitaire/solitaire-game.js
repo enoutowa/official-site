@@ -224,7 +224,7 @@ function persist(){if(!sessionActive||!g)return true;try{if(finished&&(!kingdomR
 function readSave(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(x&&x.g?.t?.length===7&&x.g?.f?.length===4&&Array.isArray(x.history)&&Number.isFinite(x.ms)&&[...x.g.t.flat(),...x.g.f.flat(),...x.g.stock,...x.g.waste].length===52)return kingdomSolitaire&&(!x.kingdomRun?.id||!Array.isArray(x.kingdomRun.actions))?null:x;}catch{}return null;}
 function freeze(){if(sessionActive&&!awayAt){awayAt=Date.now();void updateSolitaireClock(true).catch(()=>{});persist();}}
 function thaw(){if(awayAt){if(!pauseStart&&!autoAt){paused+=Date.now()-awayAt;void updateSolitaireClock(false).catch(()=>{});}awayAt=0;}stats();}
-function choose(mode){const x=readSave();$('resumeTitle').textContent=mode==='stop'?'ゲームを中断しますか？':'ソリティア広場';$('resumeInfo').textContent=mode==='stop'?'ここまでの進行状況を保存しますか？':x?`前回の記録：${x.g.moves}手 ／ ${Math.floor(x.ms/60000)}分${Math.floor(x.ms/1000)%60}秒 ／ 組札 ${x.g.f.flat().length}/52 ／ ${x.unlocked?'ヒント残り '+(5-x.hints)+'回':'ヒント未解放'}`:'新しいゲームを始めよう！';const buttons=$('resumeButtons');buttons.replaceChildren();const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;buttons.append(b);};if(mode==='stop'){add('保存して終了',()=>{if(!persist()){alert('保存できませんでした。端末の空き容量や設定を確認してください。');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;resumeDialog.close();location.href='../';});add('保存せず終了',()=>{if(!confirm('途中の記録を削除しますか？'))return;try{localStorage.removeItem(SAVE_KEY)}catch{alert('記録を削除できませんでした');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;location.href='../';});add('キャンセル',()=>{resumeDialog.close();thaw();});}else{if(x)add(x.finished?'クリア報酬を受け取る':'前回の続きから',()=>{resumeDialog.close();restore(x);});if(!x?.finished)add('新しいゲーム',()=>{if(x&&!confirm('前回の途中記録を削除して新しく始めますか？'))return;resumeDialog.close();awayAt=0;start();});}if(!resumeDialog.open)resumeDialog.showModal();}
+function choose(mode){const x=readSave();$('resumeTitle').textContent=mode==='stop'?'ゲームを中断しますか？':'ソリティア広場';$('resumeInfo').textContent=mode==='stop'?'ここまでの進行状況を保存しますか？':x?`前回の記録：${x.g.moves}手 ／ ${Math.floor(x.ms/60000)}分${Math.floor(x.ms/1000)%60}秒 ／ 組札 ${x.g.f.flat().length}/52 ／ ${x.unlocked?'ヒント残り '+(5-x.hints)+'回':'ヒント未解放'}`:'新しいゲームを始めよう！';const buttons=$('resumeButtons');buttons.replaceChildren();const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;buttons.append(b);};if(mode==='stop'){add('保存して終了',()=>{if(!persist()){alert('保存できませんでした。端末の空き容量や設定を確認してください。');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;resumeDialog.close();location.href='../';});add('保存せず終了',()=>{if(!confirm('途中の記録を削除しますか？'))return;try{localStorage.removeItem(SAVE_KEY)}catch{alert('記録を削除できませんでした');return;}MiniGame.endMusic();sessionActive=false;run++;autoRunning=false;location.href='../';});add('キャンセル',()=>{resumeDialog.close();thaw();});}else{if(x)add(x.finished?'クリア報酬を受け取る':'前回の続きから',()=>{resumeDialog.close();restore(x);});if(!x?.finished)add('新しいゲーム',()=>{prepareNew(Boolean(x));});}if(!resumeDialog.open)resumeDialog.showModal();}
 function restore(x){
  kingdomRun=kingdomSolitaire?x.kingdomRun:null;
  window.MiniGame.setRunCharacter(kingdomRun?.character||(kingdomRun?'towa':selectedSolitaireCharacter()));lastHintKey=x.lastHintKey||null;resetCycle();resetEffects();MiniGame.beginMusic();run++;sessionActive=true;autoRunning=false;g=x.g;history=x.history;hints=x.hints;unlocked=x.unlocked;started=Date.now()-x.ms;paused=0;pauseStart=0;awayAt=0;finished=0;sel=null;marked=[];lastTap=null;
@@ -233,7 +233,16 @@ function restore(x){
   render('クリア！ おめでとう！');showClear();void submitSolitaireResult();
  }else{void updateSolitaireClock(false).catch(()=>{});render('おかえり！');}
 }
-function requestNew(){if(kingdomBusy)return;if(sessionActive&&!finished&&!confirm('今のゲームを終了して新しく始めますか？'))return;awayAt=0;start();}
+function prepareNew(replaces){
+ if(kingdomBusy||autoRunning||kingdomSubmitting)return;
+ const ready=$('newGameReady');
+ if(ready.open)return;
+ ready.querySelector('p').textContent=replaces?'今の記録を終了して新しく始めます。準備ができたらゲーム開始を押してね。':'準備ができたら開始ボタンを押してね。';
+ $('readyStart').onclick=()=>{ready.close();if(resumeDialog.open)resumeDialog.close();dismissDead();awayAt=0;void start();};
+ $('readyCancel').onclick=()=>ready.close();
+ ready.showModal();
+}
+function requestNew(){prepareNew(sessionActive&&!finished);}
 function interrupt(){if(kingdomBusy)return;if(!sessionActive||finished){MiniGame.endMusic();location.href='../';return;}freeze();choose('stop');}
 resumeDialog.addEventListener('cancel',e=>{e.preventDefault();if(sessionActive){resumeDialog.close();thaw();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)freeze();else if(!resumeDialog.open)thaw();});window.addEventListener('pagehide',freeze);window.addEventListener('pageshow',()=>{if(!resumeDialog.open&&!document.hidden)thaw();});
