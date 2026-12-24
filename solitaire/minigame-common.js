@@ -229,7 +229,7 @@ function ranking(){
   const tabs=el('div','','mg-rank-tabs'), result=el('div');
   result.setAttribute('aria-live','polite');
   const monthly=button('月間',()=>show('month')), all=button('歴代',()=>show('all'));
-  const format=ms=>(ms/1000).toFixed(3)+'秒';
+  const format=ms=>{const t=Math.floor(ms/1000);return Math.floor(t/60)+'分'+String(t%60).padStart(2,'0')+'秒';};
   let period='month', request=0;
   async function show(next){
    period=next;
