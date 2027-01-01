@@ -546,7 +546,7 @@ async function saveJewelCloudProgress(){
  return true;
 }
 
-let jewelNextRunId=null;
+let jewelNextRunId=null,jewelStartRetries=0;
 async function beginKingdomJewel(){
  if(!jewelReady||jewelBusy||jewelUploading)return;
  if(jewelStage&&!over)await jewelStage;
@@ -563,6 +563,7 @@ async function beginKingdomJewel(){
  if(pendingResult){await receiveJewelResult(pendingResult);return;}
  jewelBusy=true;
  try{
+  if(jewelRetryRequested)statusEl.textContent='次のゲームを開始しています…';
   const id=jewelNextRunId??=crypto.randomUUID();
   if(jewelShared&&jewelShared.id!==id)throw new Error('王国の途中保存を「続きから」で開いてください。');
   const protectedRaw=localStorage.getItem(runKey);
@@ -586,8 +587,17 @@ async function beginKingdomJewel(){
   begin();
  }catch(error){
   if(error.status===409)await refreshJewelCloud().catch(()=>{});
-  if(jewelRetryRequested&&isJewelTemporary(error))scheduleJewelRetry();
-  else if(jewelRetryRequested&&error.status===409&&jewelShared?.id===jewelNextRunId)scheduleJewelRetry();
+  if(jewelRetryRequested&&(isJewelTemporary(error)||(error.status===409&&jewelShared?.id===jewelNextRunId))){
+   const transient=error instanceof TypeError||['TimeoutError','AbortError'].includes(error.name)||error.status===408||error.status>=500||error.status===409;
+   if(transient&&jewelStartRetries++<2&&!document.hidden&&navigator.onLine!==false){
+    statusEl.textContent='開始を確認できません。自動で再試行します…';
+    scheduleJewelRetry();
+   }else{
+    jewelRetryRequested=false;
+    statusEl.textContent=jewelStorageError(error)?jewelMessage(error):
+     error.status==null&&!transient?jewelMessage(error):'開始を確認できませんでした。通信を確認し、リトライしてください。';
+   }
+  }
   else{jewelRetryRequested=false;jewelNextRunId=null;statusEl.textContent=jewelMessage(error);}
  }
  finally{jewelBusy=false;}
@@ -776,9 +786,14 @@ function scheduleJewelRetry(delay=jewelSaveDelay){
  jewelSaveDelay=Math.min(5000,jewelSaveDelay*2);
 }
 function requestJewelRetry(){
- if(jewelRetryRequested)return;
+ if(jewelBusy||jewelUploading){
+  if(jewelUploading){jewelRetryRequested=true;statusEl.textContent='終了記録の保存後に開始します…';}
+  return;
+ }
+ if(!jewelReady){statusEl.textContent='保存先を確認しています。少し待ってからリトライしてください。';return;}
+ if(jewelRetryRequested&&jewelSaveTimer!==null)return;
+ jewelStartRetries=0;
  jewelRetryRequested=true;
- if(jewelBusy||jewelUploading)return;
  const pending=readJewelResult();
  if(pending)void enqueueJewelResult(pending,true);
  else void beginKingdomJewel();
@@ -923,7 +938,7 @@ async function enqueueJewelResult(run,manual=false){
  }
 }
 window.addEventListener('online',()=>{if(jewelLive){scheduleJewelQueue();if(readJewelResult()||jewelRetryRequested)scheduleJewelRetry(0);}});
-document.addEventListener('visibilitychange',()=>{if(jewelLive&&!document.hidden)scheduleJewelQueue();});
+document.addEventListener('visibilitychange',()=>{if(jewelLive&&!document.hidden){scheduleJewelQueue();if(over&&jewelRetryRequested&&!jewelBusy&&!jewelUploading&&!readJewelResult())scheduleJewelRetry(0);}});
 
 function snapshotLiveJewel(){
  return window.KingdomJewelCodec.encode({
